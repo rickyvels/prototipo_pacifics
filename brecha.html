@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Brecha? Reportar incidente — Pacifics</title>
+  <meta name="description" content="Si sospechas de un incidente de seguridad activo, contacta con el equipo de respuesta a incidentes de Pacifics de inmediato.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="https://pacifics.in/icons/app/light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <div class="focus-page">
+    <div class="container focus-page__top">
+      <a class="brand" href="index.html" aria-label="Inicio de Pacifics">
+        <img class="brand__mark" src="https://pacifics.in/icons/app/light.png" alt="" width="26" height="26">
+        <span>Pacifics</span>
+      </a>
+      <a class="close-btn" href="index.html" aria-label="Volver al inicio"><span class="ico" data-icon="close"></span></a>
+    </div>
+
+    <main class="container focus-page__main">
+      <div class="focus-page__grid" style="align-items:start">
+        <div>
+          <h1 class="focus-page__title">¿Estás sufriendo una brecha?</h1>
+          <p class="focus-page__intro">Si sospechas de un incidente de seguridad activo, contacta con soporte de inmediato. Comparte lo que estás observando y nuestro equipo te ayudará a contener, investigar y verificar.</p>
+
+          <form class="form" data-single data-done="breach-done" novalidate>
+            <p class="form__lead">Reportar un incidente de seguridad</p>
+            <div class="form__row">
+              <div class="field">
+                <label for="b-name">Nombre <span class="req">*</span></label>
+                <input class="input" id="b-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="b-email">Correo de trabajo <span class="req">*</span></label>
+                <input class="input" id="b-email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="b-phone">Teléfono (para contacto urgente)</label>
+                <input class="input" id="b-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="b-sev">Gravedad <span class="req">*</span></label>
+                <select class="select" id="b-sev" name="severity" required>
+                  <option value="critical">Crítica — brecha activa</option>
+                  <option value="high" selected>Alta — compromiso sospechado</option>
+                  <option value="medium">Media — actividad anómala</option>
+                  <option value="low">Baja — preguntas / fortalecimiento</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-systems">Sistemas o entorno afectados</label>
+              <input class="input" id="b-systems" name="systems" type="text" placeholder="Por ejemplo: cuenta AWS de producción, Okta, web-prod-02">
+            </div>
+            <div class="field">
+              <label for="b-what">¿Qué estás observando? <span class="req">*</span></label>
+              <textarea class="textarea" id="b-what" name="details" required></textarea>
+            </div>
+            <p class="form__error" hidden>Revisa los campos marcados.</p>
+            <div class="form__actions">
+              <button class="btn btn--light btn--lg" type="submit">Reportar incidente <span class="ico" data-icon="arrow"></span></button>
+            </div>
+          </form>
+
+          <div class="form__done" id="breach-done" tabindex="-1" hidden>
+            <h2><span class="ico" data-icon="check-circle"></span>Incidente reportado</h2>
+            <p>Nuestro equipo de respuesta a incidentes recibe la notificación de inmediato y se pondrá en contacto para ayudarte a contenerlo. <em>(Prototipo: este formulario aún no envía datos.)</em></p>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-labelledby="next-title">
+          <h2 class="side-card__title" id="next-title"><span class="grad">Qué pasa después</span></h2>
+          <p class="side-card__sub">Nuestro equipo de respuesta a incidentes recibe la notificación de inmediato y se pondrá en contacto para ayudarte a contenerlo.</p>
+          <p class="side-card__label">Cómo te ayudamos</p>
+          <div class="side-list">
+            <div class="side-item"><span class="icon-box"><span class="ico" data-icon="shield"></span></span><div><h3>Contener</h3><p>Limitamos el alcance del incidente con acciones aprobadas por tu equipo.</p></div></div>
+            <div class="side-item"><span class="icon-box"><span class="ico" data-icon="search"></span></span><div><h3>Investigar</h3><p>Reconstruimos qué ocurrió y qué rutas de ataque siguen abiertas.</p></div></div>
+            <div class="side-item"><span class="icon-box"><span class="ico" data-icon="shield-check"></span></span><div><h3>Verificar</h3><p>Confirmamos que la amenaza está contenida y documentamos qué cambió.</p></div></div>
+          </div>
+          <div class="urgent"><span class="ico" data-icon="phone"></span><span>Si la brecha está activa, elige la gravedad <strong>Crítica</strong> e incluye un teléfono para que podamos llamarte.</span></div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="container focus-page__foot">© 2026 Pacifics</div>
+  </div>
+</body>
+</html>

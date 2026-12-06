@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar demo — Pacifics</title>
+  <meta name="description" content="Mira Pacifics en acción: cómo encuentra rutas de ataque, coordina la defensa aprobada por humanos y verifica lo que cambió.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="https://pacifics.in/icons/app/light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <div class="focus-page">
+    <div class="hero__glow" aria-hidden="true" style="position:fixed;top:-200px;opacity:.55"></div>
+    <div class="container focus-page__top">
+      <a class="brand" href="index.html" aria-label="Inicio de Pacifics">
+        <img class="brand__mark" src="https://pacifics.in/icons/app/light.png" alt="" width="26" height="26">
+        <span>Pacifics</span>
+      </a>
+      <a class="close-btn" href="index.html" aria-label="Volver al inicio"><span class="ico" data-icon="close"></span></a>
+    </div>
+
+    <main class="container focus-page__main">
+      <div class="focus-page__grid">
+        <div>
+          <h1 class="focus-page__title">Mira Pacifics en acción.</h1>
+          <p class="focus-page__intro">Recorre cómo Pacifics encuentra rutas de ataque, coordina la defensa aprobada por humanos y verifica lo que cambió, pensando en tu stack.</p>
+
+          <div class="progress" aria-hidden="true">
+            <div class="progress__labels"><span class="progress__count">Paso 1 de 3</span><span class="progress__step-label">Tu correo</span></div>
+            <div class="progress__bars"><i class="is-done"></i><i></i><i></i></div>
+          </div>
+
+          <form class="form" data-steps data-done="demo-done" novalidate>
+            <div class="form__step" data-label="Tu correo">
+              <p class="form__lead">Empecemos con tu correo de trabajo.</p>
+              <div class="field">
+                <label for="d-email">Correo de trabajo <span class="req">*</span></label>
+                <input class="input" id="d-email" name="email" type="email" placeholder="tu@empresa.com" autocomplete="email" required>
+              </div>
+              <p class="form__error" hidden>Revisa los campos marcados.</p>
+              <div class="form__actions">
+                <button class="btn btn--light btn--lg" type="button" data-next>Siguiente <span class="ico" data-icon="arrow-right"></span></button>
+              </div>
+            </div>
+
+            <div class="form__step" data-label="Tu equipo" hidden>
+              <p class="form__lead">Cuéntanos sobre tu equipo.</p>
+              <div class="form__row">
+                <div class="field">
+                  <label for="d-name">Nombre <span class="req">*</span></label>
+                  <input class="input" id="d-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="d-company">Empresa <span class="req">*</span></label>
+                  <input class="input" id="d-company" name="company" type="text" autocomplete="organization" required>
+                </div>
+              </div>
+              <fieldset class="field" style="border:0;padding:0;margin:0 0 16px">
+                <legend style="font-size:13px;font-weight:500;color:#dfe2e6;margin-bottom:8px">Tamaño del equipo</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="size" value="1-10" checked><span>1–10</span></label>
+                  <label class="chip"><input type="radio" name="size" value="11-50"><span>11–50</span></label>
+                  <label class="chip"><input type="radio" name="size" value="51-200"><span>51–200</span></label>
+                  <label class="chip"><input type="radio" name="size" value="201+"><span>201+</span></label>
+                </div>
+              </fieldset>
+              <p class="form__error" hidden>Revisa los campos marcados.</p>
+              <div class="form__actions">
+                <button class="btn btn--dark btn--lg" type="button" data-back>Atrás</button>
+                <button class="btn btn--light btn--lg" type="button" data-next>Siguiente <span class="ico" data-icon="arrow-right"></span></button>
+              </div>
+            </div>
+
+            <div class="form__step" data-label="Tu demo" hidden>
+              <p class="form__lead">¿Qué te gustaría ver?</p>
+              <div class="field">
+                <label for="d-notes" class="sr-only">¿Qué te gustaría ver?</label>
+                <textarea class="textarea" id="d-notes" name="notes" placeholder="Por ejemplo: rutas de ataque en AWS, flujo de aprobaciones, integración con Jira…"></textarea>
+              </div>
+              <div class="form__actions">
+                <button class="btn btn--dark btn--lg" type="button" data-back>Atrás</button>
+                <button class="btn btn--light btn--lg" type="submit">Solicitar demo <span class="ico" data-icon="arrow"></span></button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form__done" id="demo-done" tabindex="-1" hidden>
+            <h2><span class="ico" data-icon="check-circle"></span>Solicitud recibida</h2>
+            <p>Gracias. Coordinaremos una sesión adaptada a tu entorno y prioridades. <em>(Prototipo: este formulario aún no envía datos.)</em></p>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-labelledby="expect-title">
+          <h2 class="side-card__title" id="expect-title"><span class="grad">Qué esperar de la demo</span></h2>
+          <p class="side-card__sub">Una sesión enfocada en tu entorno, sin presentaciones genéricas.</p>
+          <p class="side-card__label">En la sesión</p>
+          <div class="side-list">
+            <div class="side-item"><span class="icon-box"><span class="ico" data-icon="route"></span></span><div><h3>Recorrido guiado</h3><p>Una sesión enfocada que conecta tu exposición cloud con rutas de ataque reales.</p></div></div>
+            <div class="side-item"><span class="icon-box"><span class="ico" data-icon="plug"></span></span><div><h3>Adaptado a tu stack</h3><p>Conectamos el recorrido con las herramientas y proveedores que ya utilizas.</p></div></div>
+            <div class="side-item"><span class="icon-box"><span class="ico" data-icon="shield-check"></span></span><div><h3>Defensa controlada por humanos</h3><p>Observa cómo las acciones sensibles permanecen sujetas a aprobación humana explícita.</p></div></div>
+          </div>
+          <div class="side-card__cta">
+            <div><strong>¿Prefieres hablar primero?</strong><span>Escríbenos y adaptaremos una sesión a tu entorno y prioridades.</span></div>
+            <a class="btn btn--outline" href="#">Contáctanos</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="container focus-page__foot">© 2026 Pacifics</div>
+  </div>
+</body>
+</html>

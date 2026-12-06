@@ -66,7 +66,19 @@
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     phone: '<path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/>',
-    play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>'
+    play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>',
+    graph: '<circle cx="5.5" cy="6" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="18.5" cy="15" r="1.8"/><path d="M8 6h8M7 8.2l3.8 7.6M17.2 8.3 13.3 15.8M14.4 17.3l2.5-1.3"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    leaf: '<path d="M5 19c0-8 5-13 15-14-.5 9.5-5.5 15-13.5 15"/><path d="M5 19c3-4 6-6.5 9.5-8"/>',
+    scale: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0L5 7ZM19 7l-2.5 6a3 3 0 0 0 5 0L19 7Z"/>',
+    database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>',
+    alert: '<path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    "x-circle": '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+    "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    upload: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>'
   };
 
   const renderIcons = (root = document) => {
@@ -80,6 +92,7 @@
     });
   };
   renderIcons();
+  window.Pacifics = { renderIcons, ICONS };
 
   /* ------------------------------------------------------------------------
      Header: borde al hacer scroll
@@ -210,41 +223,41 @@
      Stack interactivo: fuentes -> Pacifics -> mensaje
      ------------------------------------------------------------------------ */
   const SOURCES = {
-    cloud: {
-      name: "Cloud",
-      desc: "Cuentas, recursos y configuraciones cloud muestran qué activos están expuestos y cómo se conectan entre sí.",
-      msg: "Encontré un bucket de almacenamiento público vinculado a un rol con permisos excesivos. Desde ahí existe una <b>ruta de ataque hacia la base de datos de clientes</b>.<br><br>Preparé la corrección: bloquear el acceso público y reducir los permisos del rol. <b>¿La aplico?</b>",
-      actions: ["Aprobar", "Ver evidencia"]
-    },
-    identity: {
-      name: "Identidad",
-      desc: "Usuarios, roles y sesiones revelan quién puede llegar a cada activo crítico.",
-      msg: "Una <b>sesión de admin inactiva</b> desde hace 43 días conserva acceso a producción. Ningún flujo legítimo la utiliza.<br><br>Recomiendo revocarla y exigir reautenticación. <b>¿Revoco la sesión?</b>",
-      actions: ["Revocar", "Ver evidencia"]
-    },
     vulns: {
       name: "Vulnerabilidades",
-      desc: "Hallazgos priorizados por explotabilidad real e impacto en el negocio, no solo por severidad.",
-      msg: "De 342 exposiciones, solo <b>9 forman parte de una ruta explotable</b> hacia activos críticos. Empezaría por las dos que afectan al servicio de pagos.<br><br><b>¿Abro la investigación?</b>",
-      actions: ["Investigar", "Ver ruta"]
+      desc: "Resultados de escáneres como Tenable y Qualys. La severidad técnica es el punto de partida, no la prioridad final.",
+      msg: "Tenable reporta <b>1.284 hallazgos</b>. Solo <b>3 forman parte de una ruta</b> hacia datos críticos, y uno de ellos es de severidad media en <b>api-pagos-staging</b>.<br><br><b>¿Vemos la ruta y su evidencia?</b>",
+      actions: ["Ver ruta", "Ver evidencia"]
     },
-    observability: {
-      name: "Observabilidad",
-      desc: "Logs y telemetría confirman qué está ocurriendo realmente en tus sistemas.",
-      msg: "Los logs muestran <b>claves de acceso expuestas</b> usadas desde una IP desconocida en las últimas 2 horas.<br><br>Preparé la rotación de las claves y la lista de servicios afectados. <b>¿Roto las claves ahora?</b>",
-      actions: ["Rotar claves", "Ver logs"]
+    assets: {
+      name: "Activos",
+      desc: "Inventarios con nombres distintos para la misma cosa. La correlación los resuelve como una sola entidad.",
+      msg: "Resolví <b>10.0.4.21</b> (escáner), <b>i-0a7f3c2e</b> (cloud) y <b>api.pagos-stg</b> (pentest) como una sola entidad: <b>api-pagos-staging</b>.<br><br>Está expuesta a internet mediante un balanceador.",
+      actions: ["Ver entidad", "Ver relaciones"]
     },
-    endpoint: {
-      name: "Endpoints",
-      desc: "Señales de EDR que indican un compromiso activo en hosts y cargas de trabajo.",
-      msg: "El EDR reporta actividad anómala en <b>web-prod-02</b>. Ese host tiene credenciales hacia la base de datos de pagos.<br><br>Propongo <b>aislar el host</b> mientras investigamos. <b>¿Lo aíslo?</b>",
-      actions: ["Aislar host", "Ver evidencia"]
+    identity: {
+      name: "Identidades",
+      desc: "Roles, cuentas de servicio y permisos: quién puede llegar a cada activo crítico, y por qué camino.",
+      msg: "El rol <b>rol-pagos-exec</b> de api-pagos-staging puede leer un bucket con <b>exportaciones de transacciones</b>. Es más permiso del que el servicio necesita.<br><br><b>¿Propongo una reducción de privilegio?</b>",
+      actions: ["Proponer", "Ver permisos"]
     },
-    workflow: {
-      name: "Flujos de trabajo",
-      desc: "Tickets, repositorios y canales donde tu equipo coordina, aprueba y verifica cada acción.",
-      msg: "Abrí un ticket con la evidencia, la corrección propuesta y los pasos de verificación. El equipo de plataforma ya está asignado.<br><br><b>Te aviso cuando la ruta de ataque quede interrumpida.</b>",
-      actions: ["Ver ticket", "Seguir"]
+    cloud: {
+      name: "Cloud",
+      desc: "Recursos, configuraciones y etiquetas cloud: qué está expuesto y qué datos contiene cada almacén.",
+      msg: "La configuración muestra que <b>api-pagos-staging</b> está publicada en internet a través de <b>alb-public-stg</b>, y que su rol alcanza <b>s3://andina-exports-tx</b>.<br><br>Cada relación queda registrada con su fuente.",
+      actions: ["Ver grafo", "Ver evidencia"]
+    },
+    redteam: {
+      name: "Red Team",
+      desc: "Hallazgos de pentests y evaluaciones ofensivas que dejan de ser un PDF y se vinculan a activos e identidades.",
+      msg: "El último pentest había señalado un <b>endpoint de la API de pagos sin autenticación adecuada</b>. Ese hallazgo quedó vinculado a la entidad y a su ruta.<br><br><b>¿Vemos cómo cambia la prioridad?</b>",
+      actions: ["Ver prioridad", "Ver hallazgo"]
+    },
+    blueteam: {
+      name: "Blue Team",
+      desc: "Alertas de SIEM y EDR que ganan contexto de activo, identidad y rutas conocidas en el momento del triaje.",
+      msg: "Llegó una alerta de <b>inicio de sesión inusual</b> sobre una cuenta que puede alcanzar un sistema crítico y que, según una evaluación previa, <b>no tiene segundo factor</b>.<br><br>Subí su prioridad y adjunté el contexto.",
+      actions: ["Asignar", "Ver contexto"]
     }
   };
 
@@ -258,7 +271,7 @@
     const actionsEl = $(".chat__actions", stage);
     const descName = $(".stack__desc strong");
     const descText = $(".stack__desc span");
-    let active = "cloud";
+    let active = "vulns";
     let paths = {};
     let outPath;
 
@@ -379,16 +392,17 @@
   /* ------------------------------------------------------------------------
      Consola: contadores y barras al entrar en pantalla
      ------------------------------------------------------------------------ */
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const animateConsole = (consoleEl) => {
     $$("[data-count]", consoleEl).forEach((el) => {
       const target = parseInt(el.dataset.count, 10);
-      if (reduceMotion) { el.textContent = target; return; }
+      if (reduceMotion) { el.textContent = fmt(target); return; }
       const start = performance.now();
       const dur = 1100;
       const step = (now) => {
         const t = Math.min(1, (now - start) / dur);
         const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = Math.round(target * eased);
+        el.textContent = fmt(Math.round(target * eased));
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -412,12 +426,62 @@
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    $$(".reveal").forEach((el) => io.observe(el));
+    $$(".reveal, .chart").forEach((el) => io.observe(el));
     if (consoleEl) io.observe(consoleEl);
   } else {
-    $$(".reveal").forEach((el) => el.classList.add("is-in"));
+    $$(".reveal, .chart").forEach((el) => el.classList.add("is-in"));
     if (consoleEl) animateConsole(consoleEl);
   }
+
+  /* ------------------------------------------------------------------------
+     Filtro de capacidades por estado
+     ------------------------------------------------------------------------ */
+  $$("[data-filter-group]").forEach((group) => {
+    const target = $(`[data-filter-target="${group.dataset.filterGroup}"]`);
+    if (!target) return;
+    const buttons = $$("[data-filter]", group);
+    const status = $("[data-filter-status]", group);
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        let shown = 0;
+        $$("[data-status]", target).forEach((card) => {
+          const on = f === "all" || card.dataset.status === f;
+          card.hidden = !on;
+          if (on) shown++;
+        });
+        if (status) status.textContent = `${shown} capacidades visibles`;
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Gráfico de barras: tooltip al pasar el puntero o enfocar con teclado
+     ------------------------------------------------------------------------ */
+  $$(".chart__plot").forEach((plot) => {
+    const tip = $(".chart__tip", plot);
+    if (!tip) return;
+    const show = (bar) => {
+      $("strong", tip).textContent = bar.dataset.tipTitle || "";
+      $("span", tip).textContent = bar.dataset.tip || "";
+      tip.hidden = false;
+      const p = plot.getBoundingClientRect();
+      const b = bar.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      let left = b.right - p.left + 10;
+      if (left + w > p.width) left = Math.max(0, b.right - p.left - w - 10);
+      tip.style.left = left + "px";
+      tip.style.top = (b.top - p.top + b.height / 2 - tip.offsetHeight / 2) + "px";
+    };
+    const hide = () => { tip.hidden = true; };
+    $$(".bar", plot).forEach((bar) => {
+      bar.addEventListener("pointerenter", () => show(bar));
+      bar.addEventListener("pointerleave", hide);
+      bar.addEventListener("focus", () => show(bar));
+      bar.addEventListener("blur", hide);
+    });
+  });
 
   /* ------------------------------------------------------------------------
      Formularios (demo multipaso y reporte de incidente)

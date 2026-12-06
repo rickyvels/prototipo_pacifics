@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo interactiva — Pacifics</title>
+  <meta name="description" content="Recorre la consola de Pacifics con el caso ficticio de Andina Pay: conecta fuentes, correlaciona activos, descubre una ruta de ataque y verifica la remediación.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="https://pacifics.in/icons/app/light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/app-demo.js" defer></script>
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#app-main">Saltar al contenido</a>
+
+  <div class="demo-banner">
+    <p><span class="demo-banner__tag">DEMO</span>Datos ficticios de «Andina Pay», una fintech imaginaria. Nada de lo que hagas aquí sale de tu navegador.</p>
+    <div class="demo-banner__links">
+      <a href="index.html">Volver al sitio</a>
+      <button type="button" data-action="reset">Reiniciar demo</button>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- Barra lateral -->
+    <aside class="app-side" id="app-side" aria-label="Navegación de la consola">
+      <div class="app-side__top">
+        <a class="brand brand--sm" href="index.html" aria-label="Inicio de Pacifics">
+          <img class="brand__mark" src="https://pacifics.in/icons/app/light.png" alt="" width="22" height="22">
+          <span>Pacifics</span>
+        </a>
+        <button class="app-side__close" type="button" data-action="close-side" aria-label="Cerrar menú"><span class="ico" data-icon="close"></span></button>
+      </div>
+
+      <div class="org">
+        <button class="org__btn" type="button" aria-expanded="false" aria-controls="org-menu">
+          <span class="org-av" aria-hidden="true">AP</span>
+          <span>Andina Pay<small>Organización de demo</small></span>
+          <span class="ico" data-icon="chevron"></span>
+        </button>
+        <div class="org__menu" id="org-menu" hidden>
+          <button class="org__opt" type="button" data-action="close-org">
+            <span class="org-av" aria-hidden="true">AP</span>
+            <span>Andina Pay<small>Fintech · 4 personas en seguridad</small></span>
+            <span class="ico" data-icon="check"></span>
+          </button>
+          <div class="org__sep"></div>
+          <button class="org__opt" type="button" aria-disabled="true" data-action="noop-org">
+            <span class="ico" data-icon="plus"></span>
+            <span>Crear organización<small>Disponible en la consola real</small></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Secciones">
+        <a href="#inicio" data-view-link="inicio"><span class="ico" data-icon="grid"></span>Inicio</a>
+        <p class="app-nav__label">Contexto</p>
+        <a href="#fuentes" data-view-link="fuentes"><span class="ico" data-icon="plug"></span>Fuentes<span class="app-nav__count" data-badge="fuentes"></span></a>
+        <a href="#activos" data-view-link="activos"><span class="ico" data-icon="server"></span>Activos<span class="app-nav__count" data-badge="activos"></span></a>
+        <a href="#vulnerabilidades" data-view-link="vulnerabilidades"><span class="ico" data-icon="bug"></span>Vulnerabilidades<span class="app-nav__count" data-badge="vulnerabilidades"></span></a>
+        <a href="#rutas" data-view-link="rutas"><span class="ico" data-icon="route"></span>Rutas de ataque<span class="app-nav__count app-nav__count--alert" data-badge="rutas"></span></a>
+        <p class="app-nav__label">Acción</p>
+        <a href="#remediacion" data-view-link="remediacion"><span class="ico" data-icon="wrench"></span>Remediación<span class="app-nav__count" data-badge="remediacion"></span></a>
+        <a href="#evidencia" data-view-link="evidencia"><span class="ico" data-icon="file-check"></span>Evidencia</a>
+        <a href="#ajustes" data-view-link="ajustes"><span class="ico" data-icon="settings"></span>Ajustes</a>
+      </nav>
+
+      <div class="app-side__foot">
+        <button class="mini-steps" type="button" data-action="show-onboarding">
+          Primeros pasos · <b data-steps-done>0</b> de 4
+          <span class="mini-steps__bar"><i data-steps-bar></i></span>
+        </button>
+        <div class="me">
+          <span class="me__av" aria-hidden="true">TÚ</span>
+          <span>Analista de seguridad<small>Andina Pay · demo</small></span>
+        </div>
+      </div>
+    </aside>
+    <div class="app-scrim" data-action="close-side" hidden></div>
+
+    <div class="app-main-wrap">
+      <header class="app-top">
+        <button class="app-menu-btn" type="button" data-action="open-side" aria-controls="app-side" aria-expanded="false" aria-label="Abrir menú"><span class="ico" data-icon="menu"></span></button>
+        <div class="crumbs" aria-label="Ubicación">
+          <span class="crumbs__org">Andina Pay</span><span class="sep" aria-hidden="true">/</span><strong data-crumb>Inicio</strong>
+        </div>
+        <span class="app-top__spacer"></span>
+        <button class="search-btn" type="button" data-action="palette" aria-label="Buscar (Ctrl K)">
+          <span class="ico" data-icon="search"></span><span class="search-btn__text">Buscar o ejecutar…</span><kbd>Ctrl K</kbd>
+        </button>
+        <a class="btn btn--outline btn--sm" href="demo.html"><span class="ico" data-icon="calendar"></span>Reservar demo</a>
+        <button class="btn btn--light btn--sm" type="button" data-action="connect" aria-label="Conectar fuente"><span class="ico" data-icon="plus"></span><span class="btn__text">Conectar fuente</span></button>
+      </header>
+
+      <main class="app-main" id="app-main" tabindex="-1">
+        <noscript><p class="view__sub">Esta demo necesita JavaScript para funcionar.</p></noscript>
+
+        <section class="view" data-view="inicio" aria-labelledby="v-inicio" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-inicio">Inicio</h1>
+              <p class="view__sub">El contexto de seguridad de Andina Pay, en un solo lugar.</p>
+            </div>
+          </div>
+          <div data-render="onboarding"></div>
+          <div data-render="kpis"></div>
+          <div class="cards2">
+            <div class="card">
+              <div class="card__head"><div><h2 class="card__title">Prioridades con contexto</h2><p class="card__sub">Ordenadas por ruta, exposición y evidencia</p></div><a class="linkish" href="#rutas">Ver rutas</a></div>
+              <div class="card__body" data-render="priorities"></div>
+            </div>
+            <div class="card">
+              <div class="card__head"><div><h2 class="card__title">Actividad reciente</h2><p class="card__sub">Cada evento queda como evidencia</p></div><a class="linkish" href="#evidencia">Ver todo</a></div>
+              <div class="card__body" data-render="activity"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view="fuentes" aria-labelledby="v-fuentes" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-fuentes">Fuentes</h1>
+              <p class="view__sub">Pacifics trae los datos que ya existen, con credenciales de solo lectura y alcance limitado.</p>
+            </div>
+            <button class="btn btn--light btn--sm" type="button" data-action="connect-all"><span class="ico" data-icon="plug"></span>Conectar las fuentes de ejemplo</button>
+          </div>
+          <div class="src-grid" data-render="sources"></div>
+        </section>
+
+        <section class="view" data-view="activos" aria-labelledby="v-activos" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-activos">Activos</h1>
+              <p class="view__sub">La correlación resuelve que el mismo servidor, con nombres distintos en cada fuente, es una sola entidad.</p>
+            </div>
+          </div>
+          <div data-render="assets"></div>
+        </section>
+
+        <section class="view" data-view="vulnerabilidades" aria-labelledby="v-vulns" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-vulns">Vulnerabilidades</h1>
+              <p class="view__sub">La severidad técnica es el punto de partida. El contexto decide el orden.</p>
+            </div>
+          </div>
+          <div data-render="vulns"></div>
+        </section>
+
+        <section class="view" data-view="rutas" aria-labelledby="v-rutas" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-rutas">Rutas de ataque</h1>
+              <p class="view__sub">Cadenas de exposición, vulnerabilidad, identidad y permisos que llegan a datos críticos, con la fuente de cada eslabón.</p>
+            </div>
+          </div>
+          <div data-render="routes"></div>
+        </section>
+
+        <section class="view" data-view="remediacion" aria-labelledby="v-remed" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-remed">Remediación</h1>
+              <p class="view__sub">Acciones ordenadas por efecto. Cada una necesita la aprobación de una persona, y después se verifica.</p>
+            </div>
+          </div>
+          <div data-render="remediation"></div>
+        </section>
+
+        <section class="view" data-view="evidencia" aria-labelledby="v-evid" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-evid">Evidencia</h1>
+              <p class="view__sub">Registro de lo que ocurrió, quién lo aprobó y de qué fuente proviene cada dato.</p>
+            </div>
+          </div>
+          <div class="card"><div class="card__body" data-render="log"></div></div>
+        </section>
+
+        <section class="view" data-view="ajustes" aria-labelledby="v-ajustes" hidden>
+          <div class="view__head">
+            <div>
+              <h1 class="view__title" id="v-ajustes">Ajustes</h1>
+              <p class="view__sub">Organización de demo. En la consola real, cada organización es una frontera de aislamiento.</p>
+            </div>
+          </div>
+          <div class="settings">
+            <div class="setting"><div><h3>Organización</h3><p>Andina Pay · fintech mediana con operación en la nube · 4 personas en seguridad.</p></div><span class="status status--impl" style="text-transform:none">Demo</span></div>
+            <div class="setting"><div><h3>Acceso a las fuentes</h3><p>Solo lectura y alcance limitado en todas las conexiones. Sin credenciales compartidas.</p></div><span class="sev-chip sev-chip--ok">Solo lectura</span></div>
+            <div class="setting"><div><h3>API, CLI y MCP</h3><p>Interfaces para integrar Pacifics con tickets, pipelines y asistentes de IA, con permisos acotados y auditoría.</p></div><span class="status status--dev">En desarrollo</span></div>
+            <div class="setting"><div><h3>Primeros pasos</h3><p>Muestra de nuevo la guía en la página de inicio.</p></div><button class="btn btn--outline btn--sm" type="button" data-action="show-onboarding">Mostrar guía</button></div>
+            <div class="setting"><div><h3>Reiniciar la demo</h3><p>Desconecta las fuentes y vuelve al estado inicial.</p></div><button class="btn btn--outline btn--sm" type="button" data-action="reset"><span class="ico" data-icon="refresh"></span>Reiniciar</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Diálogo: conectar fuente -->
+  <dialog class="modal" id="connect-dialog" aria-labelledby="connect-title">
+    <form class="modal__form" method="dialog">
+      <div class="modal__head">
+        <h2 id="connect-title">Conectar una fuente</h2>
+        <button class="modal__x" type="submit" value="cancel" formnovalidate aria-label="Cerrar"><span class="ico" data-icon="close"></span></button>
+      </div>
+      <p class="modal__sub">Pacifics se conecta con credenciales de solo lectura y alcance limitado. En esta demo los datos son ficticios.</p>
+      <fieldset class="src-pick" data-render="source-options">
+        <legend>Tipo de fuente</legend>
+      </fieldset>
+      <div class="field">
+        <label for="src-name">Nombre de la conexión</label>
+        <input class="input" id="src-name" name="name" type="text" autocomplete="off" required>
+      </div>
+      <label class="check"><input type="checkbox" checked disabled> Solo lectura (obligatorio)</label>
+      <div class="modal__actions">
+        <button class="btn btn--outline" type="submit" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn btn--light" type="submit" value="connect">Conectar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Paleta de comandos -->
+  <dialog class="palette" id="palette" aria-label="Buscar o ejecutar">
+    <div class="palette__row">
+      <span class="ico" data-icon="search"></span>
+      <input class="palette__input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Buscar vistas o acciones…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette__list" id="palette-list" role="listbox" aria-label="Resultados"></div>
+    <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd>moverse</span><span><kbd>Enter</kbd>ejecutar</span></div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"><span class="ico" data-icon="check-circle"></span><span data-toast-text></span></div>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pacifics — Inteligencia autónoma. Defensa controlada por humanos.</title>
-  <meta name="description" content="Pacifics es una plataforma de seguridad cloud asistida por IA que encuentra rutas de ataque, coordina la defensa aprobada por humanos y verifica lo que cambió.">
+  <title>Pacifics — Intelligent Security. Efficient by Design.</title>
+  <meta name="description" content="Pacifics es una startup de inteligencia de seguridad que conecta, correlaciona y analiza la información de seguridad que ya tienes para convertirla en contexto, rutas de ataque y prioridades accionables.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="https://pacifics.in/icons/app/light.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,10 +18,10 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <!-- Barra de anuncio -->
-  <a class="announce" href="brecha.html">
-    <span class="announce__dot" aria-hidden="true"></span>
-    <span>¿Sospechas de una brecha activa? Nuestro equipo de respuesta te ayuda a contenerla.</span>
-    <span class="announce__cta">Reportar incidente <span class="ico" data-icon="arrow"></span></span>
+  <a class="announce" href="plataforma.html">
+    <span class="announce__dot announce__dot--new" aria-hidden="true"></span>
+    <span>Nuevo: recorre la plataforma en una demo interactiva con datos ficticios.</span>
+    <span class="announce__cta">Abrir la demo <span class="ico" data-icon="arrow"></span></span>
   </a>
 
   <!-- Header -->
@@ -34,25 +34,25 @@
 
       <nav class="nav" aria-label="Principal">
         <div class="nav__item" data-dropdown>
-          <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-soluciones">
-            Soluciones <span class="ico" data-icon="chevron"></span>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-plataforma">
+            Plataforma <span class="ico" data-icon="chevron"></span>
           </button>
-          <div class="dropdown" id="dd-soluciones">
-            <a class="dropdown__link" href="#plataforma">
+          <div class="dropdown" id="dd-plataforma">
+            <a class="dropdown__link" href="#como-funciona">
               <span class="dropdown__icon"><span class="ico" data-icon="route"></span></span>
-              <span><span class="dropdown__title">Inteligencia de ataques</span><span class="dropdown__desc">Descubre rutas de ataque entre cloud, vulnerabilidades y telemetría.</span></span>
+              <span><span class="dropdown__title">Cómo funciona</span><span class="dropdown__desc">Connect, Correlate, Discover, Prioritize, Remediate &amp; Verify.</span></span>
             </a>
-            <a class="dropdown__link" href="#plataforma">
-              <span class="dropdown__icon"><span class="ico" data-icon="shield"></span></span>
-              <span><span class="dropdown__title">Defensa autónoma</span><span class="dropdown__desc">Investigación y remediación con IA y aprobación humana.</span></span>
+            <a class="dropdown__link" href="#capacidades">
+              <span class="dropdown__icon"><span class="ico" data-icon="grid"></span></span>
+              <span><span class="dropdown__title">Capacidades y estado</span><span class="dropdown__desc">Nueve componentes, con un estado honesto para cada uno.</span></span>
             </a>
-            <a class="dropdown__link" href="#plataforma">
-              <span class="dropdown__icon"><span class="ico" data-icon="shield-check"></span></span>
-              <span><span class="dropdown__title">Seguridad verificada</span><span class="dropdown__desc">Qué cambió, qué rutas se interrumpieron y qué riesgo queda.</span></span>
+            <a class="dropdown__link" href="plataforma.html">
+              <span class="dropdown__icon"><span class="ico" data-icon="play"></span></span>
+              <span><span class="dropdown__title">Demo interactiva</span><span class="dropdown__desc">Explora la consola con el caso ficticio de Andina Pay.</span></span>
             </a>
-            <a class="dropdown__link" href="#plataforma">
-              <span class="dropdown__icon"><span class="ico" data-icon="target"></span></span>
-              <span><span class="dropdown__title">Priorización de riesgos</span><span class="dropdown__desc">Explotabilidad real e impacto en el negocio, primero.</span></span>
+            <a class="dropdown__link" href="#ia">
+              <span class="dropdown__icon"><span class="ico" data-icon="bot"></span></span>
+              <span><span class="dropdown__title">Seguridad de IA</span><span class="dropdown__desc">Agentes, herramientas e identidades: nuestra visión.</span></span>
             </a>
           </div>
         </div>
@@ -62,40 +62,43 @@
             Casos de uso <span class="ico" data-icon="chevron"></span>
           </button>
           <div class="dropdown" id="dd-casos">
-            <a class="dropdown__link" href="#equipos">
-              <span class="dropdown__icon"><span class="ico" data-icon="users"></span></span>
-              <span><span class="dropdown__title">Equipos de seguridad</span><span class="dropdown__desc">Red Team, Blue Team, SOC y seguridad cloud, unificados.</span></span>
+            <a class="dropdown__link" href="#casos">
+              <span class="dropdown__icon"><span class="ico" data-icon="target"></span></span>
+              <span><span class="dropdown__title">Priorizar parches</span><span class="dropdown__desc">Una lista corta de lo que forma parte de una ruta real.</span></span>
             </a>
-            <a class="dropdown__link" href="#equipos">
-              <span class="dropdown__icon"><span class="ico" data-icon="cloud"></span></span>
-              <span><span class="dropdown__title">Defensores de la nube</span><span class="dropdown__desc">Prioriza la exposición y valida correcciones.</span></span>
+            <a class="dropdown__link" href="#casos">
+              <span class="dropdown__icon"><span class="ico" data-icon="key"></span></span>
+              <span><span class="dropdown__title">Auditoría de permisos cloud</span><span class="dropdown__desc">Qué roles alcanzan datos críticos y cuáles sobran.</span></span>
             </a>
-            <a class="dropdown__link" href="#equipos">
-              <span class="dropdown__icon"><span class="ico" data-icon="chart"></span></span>
-              <span><span class="dropdown__title">Líderes de seguridad</span><span class="dropdown__desc">Visibilidad del riesgo y resultados medibles.</span></span>
+            <a class="dropdown__link" href="#casos">
+              <span class="dropdown__icon"><span class="ico" data-icon="briefcase"></span></span>
+              <span><span class="dropdown__title">Consultoras y MSSP</span><span class="dropdown__desc">Del informe estático al valor continuo y verificable.</span></span>
             </a>
-            <a class="dropdown__link" href="#equipos">
-              <span class="dropdown__icon"><span class="ico" data-icon="code"></span></span>
-              <span><span class="dropdown__title">Equipos DevSecOps</span><span class="dropdown__desc">Correcciones claras y accionables para ingeniería.</span></span>
+            <a class="dropdown__link" href="#casos">
+              <span class="dropdown__icon"><span class="ico" data-icon="activity"></span></span>
+              <span><span class="dropdown__title">Triaje en el SOC</span><span class="dropdown__desc">Alertas con contexto de activo, identidad y ruta.</span></span>
             </a>
           </div>
         </div>
 
-        <div class="nav__item"><a class="nav__link" href="#servicios">Servicios</a></div>
-        <div class="nav__item"><a class="nav__link" href="#precios">Precios</a></div>
+        <div class="nav__item"><a class="nav__link" href="#roadmap">Roadmap</a></div>
 
         <div class="nav__item" data-dropdown>
           <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-empresa">
             Empresa <span class="ico" data-icon="chevron"></span>
           </button>
           <div class="dropdown dropdown--sm" id="dd-empresa">
-            <a class="dropdown__link" href="#confianza">
-              <span class="dropdown__icon"><span class="ico" data-icon="building"></span></span>
-              <span><span class="dropdown__title">Sobre Pacifics</span><span class="dropdown__desc">IA en la que puedes confiar, con humanos al mando.</span></span>
+            <a class="dropdown__link" href="#empresa">
+              <span class="dropdown__icon"><span class="ico" data-icon="compass"></span></span>
+              <span><span class="dropdown__title">Sobre Pacifics</span><span class="dropdown__desc">Misión, visión y los tres pilares.</span></span>
             </a>
-            <a class="dropdown__link" href="#empleo">
-              <span class="dropdown__icon"><span class="ico" data-icon="briefcase"></span></span>
-              <span><span class="dropdown__title">Empleo</span><span class="dropdown__desc">Únete al equipo que construye la defensa inteligente.</span></span>
+            <a class="dropdown__link" href="#confianza">
+              <span class="dropdown__icon"><span class="ico" data-icon="lock"></span></span>
+              <span><span class="dropdown__title">Confianza y seguridad</span><span class="dropdown__desc">Cómo protegemos la información que nos confías.</span></span>
+            </a>
+            <a class="dropdown__link" href="#latam">
+              <span class="dropdown__icon"><span class="ico" data-icon="globe"></span></span>
+              <span><span class="dropdown__title">Latinoamérica</span><span class="dropdown__desc">Por qué empezamos en la región más atacada.</span></span>
             </a>
             <a class="dropdown__link" href="https://www.linkedin.com/company/pacificsai" target="_blank" rel="noopener">
               <span class="dropdown__icon"><span class="ico" data-icon="linkedin"></span></span>
@@ -103,6 +106,8 @@
             </a>
           </div>
         </div>
+
+        <div class="nav__item"><a class="nav__link" href="#faq">Preguntas</a></div>
       </nav>
 
       <div class="header-actions">
@@ -120,28 +125,23 @@
   <!-- Navegación móvil (fuera del header: su backdrop-filter rompería position:fixed) -->
   <div class="mobile-nav" id="mobile-nav">
       <div class="mobile-nav__group">
-        <p class="mobile-nav__label">Soluciones</p>
-        <a class="mobile-nav__link" href="#plataforma">Inteligencia de ataques</a>
-        <a class="mobile-nav__link" href="#plataforma">Defensa autónoma</a>
-        <a class="mobile-nav__link" href="#plataforma">Seguridad verificada</a>
-        <a class="mobile-nav__link" href="#plataforma">Priorización de riesgos</a>
+        <p class="mobile-nav__label">Plataforma</p>
+        <a class="mobile-nav__link" href="#como-funciona">Cómo funciona</a>
+        <a class="mobile-nav__link" href="#capacidades">Capacidades y estado</a>
+        <a class="mobile-nav__link" href="plataforma.html">Demo interactiva</a>
+        <a class="mobile-nav__link" href="#ia">Seguridad de IA</a>
       </div>
       <div class="mobile-nav__group">
-        <p class="mobile-nav__label">Casos de uso</p>
-        <a class="mobile-nav__link" href="#equipos">Equipos de seguridad</a>
-        <a class="mobile-nav__link" href="#equipos">Defensores de la nube</a>
-        <a class="mobile-nav__link" href="#equipos">Líderes de seguridad</a>
-        <a class="mobile-nav__link" href="#equipos">Equipos DevSecOps</a>
-      </div>
-      <div class="mobile-nav__group">
-        <a class="mobile-nav__link" href="#servicios">Servicios</a>
-        <a class="mobile-nav__link" href="#precios">Precios</a>
-        <a class="mobile-nav__link" href="#confianza">Empresa</a>
-        <a class="mobile-nav__link" href="#empleo">Empleo</a>
+        <p class="mobile-nav__label">Empresa</p>
+        <a class="mobile-nav__link" href="#casos">Casos de uso</a>
+        <a class="mobile-nav__link" href="#roadmap">Roadmap</a>
+        <a class="mobile-nav__link" href="#empresa">Sobre Pacifics</a>
+        <a class="mobile-nav__link" href="#confianza">Confianza y seguridad</a>
+        <a class="mobile-nav__link" href="#faq">Preguntas frecuentes</a>
       </div>
       <div class="mobile-nav__actions">
         <a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
-        <a class="btn btn--dark btn--lg" href="http://app.pacifics.in/">Comenzar</a>
+        <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo interactiva</a>
         <a class="btn btn--outline btn--lg" href="brecha.html" style="color:#ff9aa0"><span class="ico" data-icon="shield-alert"></span> ¿Brecha? Reportar incidente</a>
       </div>
   </div>
@@ -153,25 +153,27 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="container">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>We pacify the chaos of security.</p>
         <h1 class="hero__title" id="hero-title">
-          <span>Inteligencia Autónoma.</span>
-          <span class="grad">Defensa Controlada por Humanos.</span>
+          <span>Seguridad inteligente.</span>
+          <span class="grad">Eficiente por diseño.</span>
         </h1>
         <p class="hero__lead">
-          Pacifics es una plataforma de seguridad cloud asistida por IA que encuentra rutas de ataque,
-          coordina la defensa aprobada por humanos y verifica lo que cambió.
+          Pacifics conecta, correlaciona y analiza la información de seguridad que ya tienes
+          —vulnerabilidades, activos, identidades y cloud— para convertirla en contexto,
+          rutas de ataque y prioridades que puedes explicar.
         </p>
         <div class="hero__ctas">
           <a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
-          <a class="btn btn--dark btn--lg" href="#plataforma">Cómo funciona <span class="ico ico--arrow" data-icon="arrow"></span></a>
+          <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
         </div>
 
         <div class="hero__try">
-          <p class="hero__try-title">Accede a la consola de Pacifics.</p>
+          <p class="hero__try-title">Recorre Pacifics sin crear una cuenta.</p>
           <div class="hero__try-row">
-            <a class="pill" href="http://app.pacifics.in/">
-              <span class="ico" data-icon="grid"></span> Abrir la consola
-              <span class="pill__status">Operativa</span>
+            <a class="pill" href="plataforma.html">
+              <span class="ico" data-icon="play"></span> Abrir la demo interactiva
+              <span class="pill__status">Datos ficticios</span>
             </a>
             <button class="pill pill--mono" type="button" data-copy="https://app.pacifics.in" aria-label="Copiar la dirección de la consola">
               https://app.pacifics.in
@@ -182,74 +184,82 @@
         </div>
       </div>
 
-      <!-- Mockup de la consola -->
+      <!-- Mockup de la consola (enlaza a la demo interactiva) -->
       <div class="showcase">
-        <div class="console" role="img" aria-label="Vista previa de la consola de Pacifics: 128 alertas abiertas, 342 exposiciones, 47 en remediación, 9 riesgos críticos y 3 aprobaciones pendientes.">
-          <div class="console__bar">
+        <a class="console console--link" href="plataforma.html" aria-label="Abrir la demo interactiva. Vista previa de la consola con el caso ficticio Andina Pay: 3 fuentes conectadas, 214 entidades correlacionadas, 1.307 hallazgos y 1 ruta hacia datos críticos.">
+          <div class="console__bar" aria-hidden="true">
             <span class="console__dots"><i></i><i></i><i></i></span>
-            <span class="console__url">app.pacifics.tech/console/home</span>
-            <span class="console__live"><i></i>En vivo</span>
+            <span class="console__url">app.pacifics.in/demo/andina-pay</span>
+            <span class="console__live console__live--demo">Demo</span>
           </div>
-          <div class="console__body">
-            <aside class="console__side">
-              <div class="console__brand">pacifics</div>
+          <div class="console__body" aria-hidden="true">
+            <div class="console__side">
+              <div class="console__org"><span class="console__org-av">AP</span><span>Andina Pay<small>Organización de demo</small></span><span class="ico" data-icon="chevron"></span></div>
               <div class="console__nav">
                 <span class="is-active"><span class="ico" data-icon="grid"></span>Inicio</span>
-                <span><span class="ico" data-icon="bell"></span>Alertas <em class="badge">128</em></span>
-                <span><span class="ico" data-icon="search"></span>Investigaciones</span>
-                <span><span class="ico" data-icon="route"></span>Rutas</span>
-                <span><span class="ico" data-icon="radar"></span>Exposición</span>
+                <span><span class="ico" data-icon="plug"></span>Fuentes <em class="badge badge--muted">3</em></span>
+                <span><span class="ico" data-icon="server"></span>Activos</span>
+                <span><span class="ico" data-icon="bug"></span>Vulnerabilidades</span>
+                <span><span class="ico" data-icon="route"></span>Rutas de ataque <em class="badge">1</em></span>
                 <span><span class="ico" data-icon="wrench"></span>Remediación</span>
-                <span><span class="ico" data-icon="shield-check"></span>Validación</span>
-                <span><span class="ico" data-icon="plug"></span>Conectores</span>
+                <span><span class="ico" data-icon="file-check"></span>Evidencia</span>
                 <span><span class="ico" data-icon="settings"></span>Ajustes</span>
               </div>
-            </aside>
+            </div>
             <div class="console__main">
               <div class="console__head">
                 <h3>Inicio</h3>
-                <span class="console__range">Últimas 24 h</span>
+                <div class="console__tools">
+                  <span class="console__search"><span class="ico" data-icon="search"></span>Buscar…<kbd>Ctrl K</kbd></span>
+                  <span class="console__cta"><span class="ico" data-icon="plus"></span>Conectar fuente</span>
+                </div>
+              </div>
+              <div class="onb-mini">
+                <div class="onb-mini__top"><strong>Primeros pasos</strong><span>3 de 4</span></div>
+                <div class="onb-mini__bar"><i></i></div>
+                <div class="onb-mini__next"><span class="ico" data-icon="shield-check"></span>Siguiente: verifica que la remediación cerró la ruta</div>
               </div>
               <div class="kpis">
-                <div class="kpi"><div class="kpi__label">Alertas abiertas</div><div class="kpi__row"><span class="kpi__value" data-count="128">128</span><span class="kpi__delta kpi__delta--up">+12</span></div></div>
-                <div class="kpi"><div class="kpi__label">Exposiciones</div><div class="kpi__row"><span class="kpi__value" data-count="342">342</span><span class="kpi__delta kpi__delta--down">−18</span></div></div>
-                <div class="kpi"><div class="kpi__label">En remediación</div><div class="kpi__row"><span class="kpi__value" data-count="47">47</span><span class="kpi__delta kpi__delta--up">+6</span></div></div>
-                <div class="kpi"><div class="kpi__label">Riesgos críticos</div><div class="kpi__row"><span class="kpi__value" data-count="9">9</span><span class="kpi__delta kpi__delta--down">−3</span></div></div>
+                <div class="kpi"><div class="kpi__label">Fuentes conectadas</div><div class="kpi__row"><span class="kpi__value" data-count="3">3</span><span class="kpi__delta">de 3</span></div></div>
+                <div class="kpi"><div class="kpi__label">Entidades correlacionadas</div><div class="kpi__row"><span class="kpi__value" data-count="214">214</span></div></div>
+                <div class="kpi"><div class="kpi__label">Hallazgos</div><div class="kpi__row"><span class="kpi__value" data-count="1307">1.307</span></div></div>
+                <div class="kpi"><div class="kpi__label">Rutas a datos críticos</div><div class="kpi__row"><span class="kpi__value" data-count="1">1</span><span class="kpi__delta kpi__delta--crit">crítica</span></div></div>
               </div>
               <div class="console__grid">
                 <div class="panel">
                   <div class="panel__head">
-                    <div><div class="panel__title">Resumen de riesgos</div><div class="panel__sub">Distribución por severidad</div></div>
+                    <div><div class="panel__title">Prioridades con contexto</div><div class="panel__sub">Ordenadas por ruta, exposición y evidencia</div></div>
+                    <span class="panel__count">3</span>
                   </div>
-                  <div class="sev">
-                    <div class="sev__row"><span>Crítica</span><span class="sev__track"><span class="sev__fill sev__fill--crit" data-width="12%"></span></span><span class="sev__num">9</span></div>
-                    <div class="sev__row"><span>Alta</span><span class="sev__track"><span class="sev__fill sev__fill--high" data-width="30%"></span></span><span class="sev__num">23</span></div>
-                    <div class="sev__row"><span>Media</span><span class="sev__track"><span class="sev__fill sev__fill--med" data-width="54%"></span></span><span class="sev__num">41</span></div>
-                    <div class="sev__row"><span>Baja</span><span class="sev__track"><span class="sev__fill sev__fill--low" data-width="100%"></span></span><span class="sev__num">76</span></div>
+                  <div class="approvals">
+                    <div class="approval"><span class="approval__dot" style="background:#e40014"></span><span class="approval__text">Ruta hacia datos de transacciones<span class="approval__meta">api-pagos-staging · 3 fuentes</span></span><span class="approval__btn">Ver ruta</span></div>
+                    <div class="approval"><span class="approval__dot" style="background:#0466c8"></span><span class="approval__text">Rol de consultora sin uso alcanza producción<span class="approval__meta">IAM · Alta</span></span><span class="approval__btn">Revisar</span></div>
+                    <div class="approval"><span class="approval__dot" style="background:#60a5fa"></span><span class="approval__text">Endpoint de exportación sin autenticación<span class="approval__meta">Pentest · Alta</span></span><span class="approval__btn">Revisar</span></div>
                   </div>
                 </div>
                 <div class="panel">
                   <div class="panel__head">
-                    <div><div class="panel__title">Aprobaciones pendientes</div><div class="panel__sub">Acciones que esperan tu revisión</div></div>
-                    <span class="panel__count">3</span>
+                    <div><div class="panel__title">Hallazgos por severidad</div><div class="panel__sub">Solo 3 forman parte de una ruta a datos críticos</div></div>
                   </div>
-                  <div class="approvals">
-                    <div class="approval"><span class="approval__dot" style="background:#e40014"></span><span class="approval__text">Aislar host comprometido<span class="approval__meta">web-prod-02 · Crítica</span></span><span class="approval__btn">Revisar</span></div>
-                    <div class="approval"><span class="approval__dot" style="background:#0466c8"></span><span class="approval__text">Rotar claves de acceso expuestas<span class="approval__meta">3 claves · Alta</span></span><span class="approval__btn">Revisar</span></div>
-                    <div class="approval"><span class="approval__dot" style="background:#60a5fa"></span><span class="approval__text">Revocar sesión de admin inactiva<span class="approval__meta">43 días inactiva · Media</span></span><span class="approval__btn">Revisar</span></div>
+                  <div class="sev">
+                    <div class="sev__row"><span>Crítica</span><span class="sev__track"><span class="sev__fill sev__fill--crit" data-width="6%"></span></span><span class="sev__num">38</span></div>
+                    <div class="sev__row"><span>Alta</span><span class="sev__track"><span class="sev__fill sev__fill--high" data-width="34%"></span></span><span class="sev__num">215</span></div>
+                    <div class="sev__row"><span>Media</span><span class="sev__track"><span class="sev__fill sev__fill--med" data-width="100%"></span></span><span class="sev__num">652</span></div>
+                    <div class="sev__row"><span>Baja</span><span class="sev__track"><span class="sev__fill sev__fill--low" data-width="62%"></span></span><span class="sev__num">402</span></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+          <span class="console__open" aria-hidden="true">Abrir la demo interactiva <span class="ico" data-icon="arrow"></span></span>
+        </a>
 
         <details class="walkthrough">
-          <summary><span class="ico" data-icon="chevron-right"></span>Qué verás en una demo</summary>
+          <summary><span class="ico" data-icon="chevron-right"></span>Qué verás en la demo</summary>
           <div class="walkthrough__grid">
-            <div class="walkthrough__item"><h3>Recorrido guiado</h3><p>Una sesión enfocada que conecta tu exposición cloud con rutas de ataque reales.</p></div>
-            <div class="walkthrough__item"><h3>Adaptado a tu stack</h3><p>Conectamos el recorrido con las herramientas y proveedores que ya utilizas.</p></div>
-            <div class="walkthrough__item"><h3>Defensa controlada por humanos</h3><p>Observa cómo las acciones sensibles permanecen sujetas a aprobación humana explícita.</p></div>
+            <div class="walkthrough__item"><h3>Conecta fuentes de ejemplo</h3><p>Un reporte de Tenable, el inventario de AWS en solo lectura y un informe de pentest.</p></div>
+            <div class="walkthrough__item"><h3>Descubre la ruta oculta</h3><p>Una vulnerabilidad «media» resulta ser el eslabón central de una ruta hacia datos de transacciones.</p></div>
+            <div class="walkthrough__item"><h3>Verifica la remediación</h3><p>Aprueba una corrección, reingesta los datos y comprueba que la ruta desapareció.</p></div>
           </div>
         </details>
       </div>
@@ -265,356 +275,709 @@
         <section class="trust" aria-labelledby="trust-title">
           <div class="trust__intro">
             <div>
-              <h2 class="trust__title" id="trust-title">Se conecta con <strong>las herramientas que ya utilizas.</strong></h2>
-              <p class="trust__note">Proveedores cloud, observabilidad, identidad, EDR, tickets y código.</p>
+              <h2 class="trust__title" id="trust-title">Pensado para conectarse con <strong>las herramientas que ya utilizas.</strong></h2>
+              <p class="trust__note">Pacifics no reemplaza tus herramientas: se ubica por encima de ellas como una capa de inteligencia. Primeros conectores en desarrollo: Tenable y Qualys. El resto son objetivos del roadmap.</p>
             </div>
             <div><a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a></div>
           </div>
           <div class="trust__grid">
-            <div class="logo-card" data-names="AWS:Cloud|CrowdStrike:EDR|Jira:Tickets"><span class="logo-card__name">AWS</span><span class="logo-card__cat">Cloud</span></div>
-            <div class="logo-card" data-names="Azure:Cloud|SentinelOne:EDR|ServiceNow:ITSM"><span class="logo-card__name">Azure</span><span class="logo-card__cat">Cloud</span></div>
-            <div class="logo-card" data-names="Google Cloud:Cloud|Microsoft Defender:EDR|Slack:Colaboración"><span class="logo-card__name">Google Cloud</span><span class="logo-card__cat">Cloud</span></div>
-            <div class="logo-card" data-names="Datadog:Observabilidad|Okta:Identidad|Microsoft Teams:Colaboración"><span class="logo-card__name">Datadog</span><span class="logo-card__cat">Observabilidad</span></div>
-            <div class="logo-card" data-names="Splunk:SIEM|Microsoft Entra ID:Identidad|GitHub:Código"><span class="logo-card__name">Splunk</span><span class="logo-card__cat">SIEM</span></div>
-            <div class="logo-card" data-names="Elastic:SIEM|Wiz:Seguridad cloud|GitLab:Código"><span class="logo-card__name">Elastic</span><span class="logo-card__cat">SIEM</span></div>
+            <div class="logo-card" data-names="Tenable:Vulnerabilidades · en desarrollo|Informes de pentest:Red Team|Jira:Tickets"><span class="logo-card__name">Tenable</span><span class="logo-card__cat">Vulnerabilidades · en desarrollo</span></div>
+            <div class="logo-card" data-names="Qualys:Vulnerabilidades · en desarrollo|Microsoft Entra ID:Identidad|ServiceNow:ITSM"><span class="logo-card__name">Qualys</span><span class="logo-card__cat">Vulnerabilidades · en desarrollo</span></div>
+            <div class="logo-card" data-names="AWS:Cloud|Okta:Identidad|Slack:Colaboración"><span class="logo-card__name">AWS</span><span class="logo-card__cat">Cloud</span></div>
+            <div class="logo-card" data-names="Azure:Cloud|CrowdStrike:EDR|GitHub:Código"><span class="logo-card__name">Azure</span><span class="logo-card__cat">Cloud</span></div>
+            <div class="logo-card" data-names="Google Cloud:Cloud|Splunk:SIEM|GitLab:Código"><span class="logo-card__name">Google Cloud</span><span class="logo-card__cat">Cloud</span></div>
+            <div class="logo-card" data-names="MCP:Agentes de IA · en desarrollo|API:Integración · en desarrollo|CLI:Automatización · en desarrollo"><span class="logo-card__name">MCP</span><span class="logo-card__cat">Agentes de IA · en desarrollo</span></div>
           </div>
         </section>
 
-        <!-- Problemas -->
-        <section class="sec" aria-labelledby="problemas-title">
+        <!-- Problema -->
+        <section class="sec" id="problema" aria-labelledby="problemas-title">
           <div class="sec-head reveal">
-            <h2 class="h2" id="problemas-title">Demasiadas señales.<span class="dim">Pocas respuestas.</span></h2>
-            <p class="lead">Alertas sin contexto, herramientas que no se hablan y correcciones que nadie puede demostrar. Esto es lo que escuchamos de los equipos de seguridad.</p>
+            <h2 class="h2" id="problemas-title">No falta información de seguridad.<span class="dim">Falta contexto.</span></h2>
+            <p class="lead">Las organizaciones acumulan herramientas, alertas e informes, pero no ven cómo se relacionan sus riesgos. Cada herramienta es experta en su dominio y ciega fuera de él.</p>
           </div>
           <div class="quotes reveal">
-            <figure class="quote" style="margin:0">
-              <div class="quote__head"><span class="icon-box"><span class="ico" data-icon="bell"></span></span>Sobrecarga de alertas</div>
-              <blockquote>«Recibimos miles de alertas al día y no sabemos cuáles importan de verdad.»</blockquote>
-            </figure>
-            <figure class="quote" style="margin:0">
-              <div class="quote__head"><span class="icon-box"><span class="ico" data-icon="eye-off"></span></span>Exposición oculta</div>
-              <blockquote>«No sabemos qué exposiciones podría encadenar un atacante para llegar a nuestros activos críticos.»</blockquote>
-            </figure>
-            <figure class="quote" style="margin:0">
-              <div class="quote__head"><span class="icon-box"><span class="ico" data-icon="unlink"></span></span>Herramientas desconectadas</div>
-              <blockquote>«Los datos de cloud, identidad y vulnerabilidades viven en herramientas separadas que nunca se conectan.»</blockquote>
-            </figure>
-            <figure class="quote" style="margin:0">
-              <div class="quote__head"><span class="icon-box"><span class="ico" data-icon="target"></span></span>Puntos ciegos de riesgo</div>
-              <blockquote>«Todo aparece como crítico, así que no sabemos qué conlleva un riesgo real para el negocio.»</blockquote>
-            </figure>
-            <figure class="quote" style="margin:0">
-              <div class="quote__head"><span class="icon-box"><span class="ico" data-icon="shield-question"></span></span>Correcciones sin verificar</div>
-              <blockquote>«Cerramos el ticket, pero no podemos demostrar que la ruta de ataque esté realmente interrumpida.»</blockquote>
-            </figure>
-            <figure class="quote" style="margin:0">
-              <div class="quote__head"><span class="icon-box"><span class="ico" data-icon="clock"></span></span>Investigación manual</div>
-              <blockquote>«Nuestros analistas dedican horas a unir hallazgos a mano antes de poder actuar.»</blockquote>
-            </figure>
+            <article class="quote">
+              <h3 class="quote__head"><span class="icon-box"><span class="ico" data-icon="unlink"></span></span>Herramientas fragmentadas</h3>
+              <p>Escáner, CSPM, EDR, SIEM e identidades viven en consolas distintas, sin una forma común de decir «este servidor» o «esta identidad».</p>
+            </article>
+            <article class="quote">
+              <h3 class="quote__head"><span class="icon-box"><span class="ico" data-icon="bell"></span></span>Fatiga de alertas</h3>
+              <p>Cuando cada herramienta alerta con su propio criterio, las señales importantes quedan enterradas entre cientos de irrelevantes.</p>
+            </article>
+            <article class="quote">
+              <h3 class="quote__head"><span class="icon-box"><span class="ico" data-icon="target"></span></span>Priorizar sin contexto</h3>
+              <p>Un puntaje CVSS mide la gravedad de una falla, no cuánto importa en tu entorno: exposición, datos, identidades y caminos.</p>
+            </article>
+            <article class="quote">
+              <h3 class="quote__head"><span class="icon-box"><span class="ico" data-icon="route"></span></span>Rutas de ataque invisibles</h3>
+              <p>Los atacantes piensan en caminos, no en listas. Las defensas organizadas por herramienta rara vez muestran la cadena completa.</p>
+            </article>
+            <article class="quote">
+              <h3 class="quote__head"><span class="icon-box"><span class="ico" data-icon="users"></span></span>Red Team y Blue Team, desconectados</h3>
+              <p>Los hallazgos ofensivos terminan en un informe estático que nunca se cruza con los datos de detección. La lección se paga y no se reutiliza.</p>
+            </article>
+            <article class="quote">
+              <h3 class="quote__head"><span class="icon-box"><span class="ico" data-icon="cloud"></span></span>Cloud e IA, nuevas superficies</h3>
+              <p>Un rol demasiado amplio abre caminos inesperados, y los agentes de IA suman identidades y permisos que los inventarios aún no capturan.</p>
+            </article>
+          </div>
+
+          <figure class="idea reveal">
+            <span class="idea__label">Idea central</span>
+            <blockquote class="idea__text">La cobertura mide lo que se observa. <span class="grad">El contexto mide lo que se entiende.</span></blockquote>
+          </figure>
+        </section>
+
+        <!-- Escenarios A–D -->
+        <section class="sec" id="escenarios" aria-labelledby="escenarios-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="escenarios-title">Cuando un riesgo «aislado»<span class="dim">deja de serlo.</span></h2>
+            <p class="lead">Cuatro señales aparentemente menores. En cada caso el problema no era la falta de datos, sino la falta de relaciones entre ellos. Escenarios ilustrativos.</p>
+          </div>
+
+          <div class="tabs reveal" role="tablist" aria-label="Escenarios">
+            <button class="tab" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" tabindex="0"><span class="ico" data-icon="bug"></span>A · La vulnerabilidad media</button>
+            <button class="tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1"><span class="ico" data-icon="user-x"></span>B · La identidad olvidada</button>
+            <button class="tab" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1"><span class="ico" data-icon="bell"></span>C · La alerta que nadie conectó</button>
+            <button class="tab" role="tab" id="tab-d" aria-controls="panel-d" aria-selected="false" tabindex="-1"><span class="ico" data-icon="bot"></span>D · El agente con demasiado poder</button>
+          </div>
+
+          <div class="scenario" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+            <div>
+              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió</div><div class="what__title">Un escáner reporta una vulnerabilidad de severidad media en un servidor interno.</div><div class="what__ctx">Señales: escáner + IAM + inventario de datos + exposición</div></div></div>
+              <h3 class="scenario__title">La vulnerabilidad media que resultó ser crítica.</h3>
+              <ol class="steps">
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Quedó en la cola</h4><p>Por su puntaje, el hallazgo esperaba detrás de cientos de «críticos».</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Lo que el escáner no sabía</h4><p>La cuenta de servicio del servidor puede escribir en un bucket con respaldos de la base de clientes.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Y estaba al alcance</h4><p>El servidor es alcanzable desde un portal expuesto a internet a través de una API mal restringida.</p></div></li>
+              </ol>
+            </div>
+            <div class="receive">
+              <div class="receive__head"><span class="ico" data-icon="route"></span>Con contexto: una sola historia de riesgo</div>
+              <ol class="chain">
+                <li class="chain__node"><span class="chain__name">Portal expuesto a internet</span><span class="src">Exposición</span></li>
+                <li class="chain__node"><span class="chain__name">API mal restringida</span><span class="src">Pentest</span></li>
+                <li class="chain__node chain__node--hl"><span class="chain__name">Servidor con vulnerabilidad «media»</span><span class="src">Escáner</span></li>
+                <li class="chain__node"><span class="chain__name">Cuenta de servicio con escritura</span><span class="src">IAM</span></li>
+                <li class="chain__node chain__node--end"><span class="chain__name">Respaldos de la base de clientes</span><span class="src">Datos</span></li>
+              </ol>
+              <div class="receive__foot">La vulnerabilidad «media» es el eslabón central de una ruta hacia datos sensibles. Cada pieza, mirada sola, parecía tolerable.</div>
+            </div>
+          </div>
+
+          <div class="scenario" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+            <div>
+              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió</div><div class="what__title">Una consultora recibió hace dos años un rol cloud para una migración. El proyecto terminó; el rol quedó.</div><div class="what__ctx">Señales: IAM + cloud + código</div></div></div>
+              <h3 class="scenario__title">La identidad olvidada.</h3>
+              <ol class="steps">
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>No parecía un riesgo</h4><p>No es una vulnerabilidad: es un permiso. Nadie lo revisa.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Pero puede escalar</h4><p>Ese rol puede asumir otro con acceso a producción.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Y basta una filtración</h4><p>Una credencial filtrada en un repositorio público convierte un permiso inactivo en un punto de entrada.</p></div></li>
+              </ol>
+            </div>
+            <div class="receive">
+              <div class="receive__head"><span class="ico" data-icon="route"></span>Con contexto: una sola historia de riesgo</div>
+              <ol class="chain">
+                <li class="chain__node"><span class="chain__name">Credencial filtrada en un repositorio público</span><span class="src">Código</span></li>
+                <li class="chain__node chain__node--hl"><span class="chain__name">Rol de consultora sin uso</span><span class="src">IAM</span></li>
+                <li class="chain__node"><span class="chain__name">Puede asumir un rol de producción</span><span class="src">Cloud</span></li>
+                <li class="chain__node chain__node--end"><span class="chain__name">Recursos de producción</span><span class="src">Inventario</span></li>
+              </ol>
+              <div class="receive__foot">Un permiso que nadie veía como riesgo se vuelve el punto de entrada. Reducirlo es la corrección más barata.</div>
+            </div>
+          </div>
+
+          <div class="scenario" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+            <div>
+              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió</div><div class="what__title">Una alerta de inicio de sesión inusual en una cuenta administrativa. Una de cuarenta similares ese día, clasificada como baja.</div><div class="what__ctx">Señales: SIEM + evaluación ofensiva + inventario</div></div></div>
+              <h3 class="scenario__title">La alerta que nadie conectó.</h3>
+              <ol class="steps">
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Un hallazgo previo</h4><p>Meses antes, una evaluación ofensiva señaló que esa cuenta no tenía segundo factor.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Con alcance crítico</h4><p>La misma evaluación mostró que la cuenta podía alcanzar el controlador de dominio.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>En documentos distintos</h4><p>Los dos hechos vivían separados. Juntos, cambian la prioridad de la alerta.</p></div></li>
+              </ol>
+            </div>
+            <div class="receive">
+              <div class="receive__head"><span class="ico" data-icon="route"></span>Con contexto: una sola historia de riesgo</div>
+              <ol class="chain">
+                <li class="chain__node chain__node--hl"><span class="chain__name">Inicio de sesión inusual (alerta «baja»)</span><span class="src">SIEM</span></li>
+                <li class="chain__node"><span class="chain__name">Cuenta administrativa sin segundo factor</span><span class="src">Red Team</span></li>
+                <li class="chain__node chain__node--end"><span class="chain__name">Controlador de dominio</span><span class="src">Inventario</span></li>
+              </ol>
+              <div class="receive__foot">La alerta sube de prioridad y llega a una persona analista con el contexto adjunto.</div>
+            </div>
+          </div>
+
+          <div class="scenario" role="tabpanel" id="panel-d" aria-labelledby="tab-d" hidden>
+            <div>
+              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió <span class="status status--vision">Visión futura</span></div><div class="what__title">Un asistente interno resume documentos y puede enviar correos para «agilizar tareas», con una credencial amplia.</div><div class="what__ctx">Señales: identidad del agente + permisos + herramienta conectada + contenido externo</div></div></div>
+              <h3 class="scenario__title">El agente con demasiado poder.</h3>
+              <ol class="steps">
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Instrucciones ocultas</h4><p>Un documento externo logra que el asistente reenvíe información sensible.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Invisible para un escáner</h4><p>Ninguna herramienta tradicional lo registra como vulnerabilidad.</p></div></li>
+                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Es una combinación</h4><p>Identidad, permisos, herramienta conectada y contenido no confiable, a la vez.</p></div></li>
+              </ol>
+            </div>
+            <div class="receive">
+              <div class="receive__head"><span class="ico" data-icon="route"></span>Con contexto: una sola historia de riesgo</div>
+              <ol class="chain">
+                <li class="chain__node"><span class="chain__name">Documento externo con instrucciones ocultas</span><span class="src">Contenido</span></li>
+                <li class="chain__node chain__node--hl"><span class="chain__name">Asistente de IA con credencial amplia</span><span class="src">Identidad de agente</span></li>
+                <li class="chain__node"><span class="chain__name">Herramienta de correo conectada</span><span class="src">Herramienta</span></li>
+                <li class="chain__node chain__node--end"><span class="chain__name">Información sensible reenviada</span><span class="src">Datos</span></li>
+              </ol>
+              <div class="receive__foot">Este escenario corresponde a nuestra visión de seguridad de IA. Pacifics no afirma proteger hoy agentes ni aplicaciones de IA.</div>
+            </div>
           </div>
         </section>
 
-        <!-- Stack interactivo + capacidades -->
+        <!-- Cómo funciona -->
+        <section class="sec" id="como-funciona" aria-labelledby="flujo-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="flujo-title">Cinco pasos para pasar<span class="dim">del ruido al contexto.</span></h2>
+            <p class="lead">Sin verificación, la remediación es una creencia; con ella, es un hecho medible. Por eso la verificación retroalimenta el modelo.</p>
+          </div>
+          <ol class="flow reveal" aria-label="Flujo de trabajo de Pacifics">
+            <li><span class="flow__n">01</span>Connect</li>
+            <li><span class="flow__n">02</span>Correlate</li>
+            <li><span class="flow__n">03</span>Discover</li>
+            <li><span class="flow__n">04</span>Prioritize</li>
+            <li><span class="flow__n">05</span>Remediate &amp; Verify</li>
+          </ol>
+          <div class="statements">
+            <div class="stmt reveal">
+              <span class="stmt__num">01</span>
+              <div>
+                <span class="stmt__label">CONNECT · Conectar</span>
+                <p class="stmt__text">Trae los datos que <span class="hl hl--blue">ya existen</span> —escáneres, inventarios, cloud, identidades y pentests— con <span class="hl hl--green">acceso de solo lectura.</span></p>
+              </div>
+            </div>
+            <div class="stmt reveal">
+              <span class="stmt__num">02</span>
+              <div>
+                <span class="stmt__label">CORRELATE · Correlacionar</span>
+                <p class="stmt__text">Resuelve que <span class="hl hl--sky">la IP del escáner, la instancia cloud y el servicio</span> son <span class="hl hl--blue">una sola entidad.</span></p>
+              </div>
+            </div>
+            <div class="stmt reveal">
+              <span class="stmt__num">03</span>
+              <div>
+                <span class="stmt__label">DISCOVER · Descubrir</span>
+                <p class="stmt__text">Responde <span class="hl hl--indigo">desde qué activos expuestos</span> se alcanza un dato crítico, y <span class="hl hl--blue">con qué evidencia.</span></p>
+              </div>
+            </div>
+            <div class="stmt reveal">
+              <span class="stmt__num">04</span>
+              <div>
+                <span class="stmt__label">PRIORITIZE · Priorizar</span>
+                <p class="stmt__text">Combina exposición, criticidad, privilegios y evidencia en <span class="hl hl--green">una lista corta y explicable.</span></p>
+              </div>
+            </div>
+            <div class="stmt reveal">
+              <span class="stmt__num">05</span>
+              <div>
+                <span class="stmt__label">REMEDIATE &amp; VERIFY · Remediar y verificar</span>
+                <p class="stmt__text">Ordena las acciones por efecto y <span class="hl hl--sky">vuelve a evaluar el modelo</span> para confirmar que <span class="hl hl--green">la ruta se cerró.</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stack interactivo -->
         <section class="sec" id="plataforma" aria-labelledby="stack-title">
           <div class="sec-head reveal">
-            <h2 class="h2" id="stack-title">Convierte datos de seguridad dispersos<span class="dim">en acciones decisivas.</span></h2>
-            <p class="lead">Pacifics conecta proveedores cloud, herramientas de observabilidad, inteligencia de vulnerabilidades y plataformas de seguridad. Cada fuente añade contexto a la siguiente investigación.</p>
+            <h2 class="h2" id="stack-title">Una capa de inteligencia<span class="dim">sobre lo que ya tienes.</span></h2>
+            <p class="lead">Pacifics se conecta a tus fuentes, modela el entorno como relaciones y responde la pregunta que ninguna herramienta aislada puede: ¿qué es realmente lo más riesgoso para nosotros, y por qué?</p>
           </div>
 
           <div class="stack reveal">
-            <div class="stack__top"><span>Tu stack, conectado.</span><span>Selecciona una fuente para explorar</span></div>
+            <div class="stack__top"><span>Tus fuentes, en relación.</span><span>Selecciona una fuente · ejemplo ilustrativo</span></div>
             <div class="stack__stage">
               <svg class="stack__svg" aria-hidden="true"></svg>
 
               <div class="sources" role="group" aria-label="Fuentes de datos">
-                <button class="source" type="button" data-source="cloud" aria-pressed="true">
-                  <span class="source__icon ico" data-icon="cloud"></span>
-                  <span class="source__name">Cloud</span>
-                  <span class="source__sub">AWS · Azure · Google Cloud</span>
-                </button>
-                <button class="source" type="button" data-source="identity" aria-pressed="false">
-                  <span class="source__icon ico" data-icon="user"></span>
-                  <span class="source__name">Identidad</span>
-                  <span class="source__sub">Okta · Entra ID</span>
-                </button>
-                <button class="source" type="button" data-source="vulns" aria-pressed="false">
+                <button class="source" type="button" data-source="vulns" aria-pressed="true">
                   <span class="source__icon ico" data-icon="bug"></span>
                   <span class="source__name">Vulnerabilidades</span>
-                  <span class="source__sub">Wiz · CVE</span>
+                  <span class="source__sub">Tenable · Qualys</span>
                 </button>
-                <button class="source" type="button" data-source="observability" aria-pressed="false">
-                  <span class="source__icon ico" data-icon="activity"></span>
-                  <span class="source__name">Observabilidad</span>
-                  <span class="source__sub">Datadog · Splunk · Elastic</span>
-                </button>
-                <button class="source" type="button" data-source="endpoint" aria-pressed="false">
+                <button class="source" type="button" data-source="assets" aria-pressed="false">
                   <span class="source__icon ico" data-icon="server"></span>
-                  <span class="source__name">Endpoints</span>
-                  <span class="source__sub">CrowdStrike · SentinelOne · Defender</span>
+                  <span class="source__name">Activos</span>
+                  <span class="source__sub">Inventarios · CMDB</span>
                 </button>
-                <button class="source" type="button" data-source="workflow" aria-pressed="false">
-                  <span class="source__icon ico" data-icon="branch"></span>
-                  <span class="source__name">Flujos de trabajo</span>
-                  <span class="source__sub">Jira · ServiceNow · Slack · GitHub</span>
+                <button class="source" type="button" data-source="identity" aria-pressed="false">
+                  <span class="source__icon ico" data-icon="key"></span>
+                  <span class="source__name">Identidades</span>
+                  <span class="source__sub">Roles · cuentas · permisos</span>
+                </button>
+                <button class="source" type="button" data-source="cloud" aria-pressed="false">
+                  <span class="source__icon ico" data-icon="cloud"></span>
+                  <span class="source__name">Cloud</span>
+                  <span class="source__sub">Recursos · configuración</span>
+                </button>
+                <button class="source" type="button" data-source="redteam" aria-pressed="false">
+                  <span class="source__icon ico" data-icon="target"></span>
+                  <span class="source__name">Red Team</span>
+                  <span class="source__sub">Pentests · evaluaciones</span>
+                </button>
+                <button class="source" type="button" data-source="blueteam" aria-pressed="false">
+                  <span class="source__icon ico" data-icon="shield"></span>
+                  <span class="source__name">Blue Team</span>
+                  <span class="source__sub">SIEM · EDR · alertas</span>
                 </button>
               </div>
 
               <div class="agent" aria-hidden="true">
                 <div class="agent__ring"><div class="agent__core"><img src="https://pacifics.in/icons/app/light.png" alt=""></div></div>
                 <div class="agent__name">Pacifics</div>
-                <div class="agent__sub">Agentes de seguridad autónomos</div>
-                <div class="agent__note">Contexto compartido<br>en cada investigación</div>
+                <div class="agent__sub">Security Context Graph</div>
+                <div class="agent__note">Activos · identidades · permisos<br>vulnerabilidades · rutas</div>
               </div>
 
               <div class="chat" aria-live="polite">
                 <div class="chat__head">
-                  <span class="chat__channel"><span class="ico" data-icon="hash"></span>seguridad</span>
+                  <span class="chat__channel"><span class="ico" data-icon="hash"></span>contexto · Andina Pay</span>
                   <span class="ico" data-icon="message"></span>
                 </div>
                 <div class="chat__body">
                   <span class="avatar"><img src="https://pacifics.in/icons/app/light.png" alt=""></span>
                   <div>
-                    <div class="chat__who">Pacifics <span class="tag">AGENTE</span></div>
+                    <div class="chat__who">Pacifics <span class="tag">CONTEXTO</span></div>
                     <p class="chat__msg"></p>
                     <div class="chat__actions" aria-hidden="true"></div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="stack__desc"><strong>Cloud</strong><span></span></div>
+            <div class="stack__desc"><strong>Vulnerabilidades</strong><span></span></div>
           </div>
         </section>
 
-        <section class="sec sec--tight" aria-label="Capacidades">
-          <div class="statements">
-            <div class="stmt reveal">
-              <span class="stmt__num">01</span>
-              <div>
-                <span class="stmt__label">Inteligencia agéntica</span>
-                <p class="stmt__text"><span class="hl hl--blue">Agentes impulsados por IA</span> correlacionan señales, investigan amenazas y ofrecen información <span class="hl hl--green">respaldada por evidencia.</span></p>
-              </div>
+        <!-- Caso Andina Pay -->
+        <section class="sec" id="ejemplo" aria-labelledby="ejemplo-title">
+          <div class="callout reveal">
+            <div class="callout__intro">
+              <span class="callout__tag">Caso ilustrativo y ficticio</span>
+              <h2 class="h2" id="ejemplo-title">Andina Pay:<span class="dim">la ruta que nadie veía.</span></h2>
+              <p class="lead">Una fintech mediana, con operación en la nube y un equipo de seguridad de cuatro personas, conecta tres fuentes que ya tenía. Ninguno de los eslabones de la ruta era «crítico» por separado.</p>
             </div>
-            <div class="stmt reveal">
-              <span class="stmt__num">02</span>
-              <div>
-                <span class="stmt__label">Correlación inteligente</span>
-                <p class="stmt__text">Conecta <span class="hl hl--sky">vulnerabilidades, activos cloud e identidades</span> para descubrir <span class="hl hl--blue">relaciones de ataque relevantes.</span></p>
-              </div>
-            </div>
-            <div class="stmt reveal">
-              <span class="stmt__num">03</span>
-              <div>
-                <span class="stmt__label">Remediación guiada</span>
-                <p class="stmt__text">Convierte los hallazgos priorizados en <span class="hl hl--indigo">correcciones accionables</span> manteniendo <span class="hl hl--green">el control de los analistas.</span></p>
-              </div>
-            </div>
-            <div class="stmt reveal">
-              <span class="stmt__num">04</span>
-              <div>
-                <span class="stmt__label">Validación continua</span>
-                <p class="stmt__text"><span class="hl hl--sky">Reevalúa la postura de seguridad</span> tras la remediación y verifica si se ha <span class="hl hl--green">reducido la exposición.</span></p>
-              </div>
+            <ol class="chain chain--h" aria-label="Ruta de ataque de ejemplo">
+              <li class="chain__node"><span class="chain__name">Internet</span><span class="src">Exposición</span></li>
+              <li class="chain__node"><span class="chain__name">Endpoint sin autenticación adecuada</span><span class="src">Pentest</span></li>
+              <li class="chain__node chain__node--hl"><span class="chain__name">Librería con vulnerabilidad media</span><span class="src">Tenable</span></li>
+              <li class="chain__node chain__node--cut"><span class="chain__name">Rol con permisos amplios</span><span class="src">AWS IAM</span></li>
+              <li class="chain__node chain__node--end"><span class="chain__name">Datos de transacciones</span><span class="src">Etiquetas AWS</span></li>
+            </ol>
+            <div class="callout__foot">
+              <p>Con una sola corrección —reducir el rol— la ruta ya no alcanza los datos. Tras reingestar, Pacifics verifica que la ruta desapareció y lo registra como evidencia de reducción de riesgo.</p>
+              <a class="btn btn--light btn--lg" href="plataforma.html">Recorre el caso en la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
             </div>
           </div>
         </section>
 
-        <!-- Plataforma: encontrar, defender, verificar -->
-        <section class="sec" id="servicios" aria-labelledby="plataforma-title">
-          <div class="split reveal">
-            <div>
-              <h2 class="h2" id="plataforma-title">Una plataforma para<span class="dim">encontrar, defender y verificar.</span></h2>
-              <p class="lead">La severidad es solo el punto de partida. Pacifics conecta la exposición cloud, las vulnerabilidades y la telemetría de seguridad para que tu equipo sepa qué corregir primero, cómo hacerlo y qué cambió después.</p>
-            </div>
-            <div class="points">
-              <div class="point">
-                <h3><span class="ico" data-icon="route"></span>Inteligencia de ataques</h3>
-                <p>Descubre posibles rutas de ataque conectando la exposición cloud, las vulnerabilidades y la telemetría de seguridad.</p>
-              </div>
-              <div class="point">
-                <h3><span class="ico" data-icon="shield"></span>Defensa autónoma</h3>
-                <p>Coordina flujos de investigación y remediación con asistencia de IA y acciones aprobadas por humanos.</p>
-              </div>
-              <div class="point">
-                <h3><span class="ico" data-icon="shield-check"></span>Seguridad verificada</h3>
-                <p>Registra qué cambió, qué rutas de ataque se interrumpieron y qué riesgos permanecen.</p>
-              </div>
-              <div class="point">
-                <h3><span class="ico" data-icon="target"></span>Priorización de riesgos</h3>
-                <p>Clasifica las vulnerabilidades por explotabilidad real e impacto en el negocio, para que los equipos corrijan primero lo que importa.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Escenarios con pestañas -->
-        <section class="sec" aria-labelledby="escenarios-title">
+        <!-- Capacidades con estado -->
+        <section class="sec" id="capacidades" aria-labelledby="cap-title">
           <div class="sec-head reveal">
-            <h2 class="h2" id="escenarios-title">De la señal a la acción.<span class="dim">Con humanos al mando.</span></h2>
-            <p class="lead">Un host comprometido. Una clave expuesta. Una sesión olvidada. Pacifics investiga, propone la corrección y espera tu aprobación antes de actuar.</p>
+            <h2 class="h2" id="cap-title">Nueve capacidades.<span class="dim">Un estado honesto para cada una.</span></h2>
+            <p class="lead">Separamos lo implementado, lo que está en desarrollo, lo planificado y la visión futura. Ninguna capacidad figura como implementada sin una demostración reproducible.</p>
           </div>
 
-          <div class="tabs reveal" role="tablist" aria-label="Escenarios">
-            <button class="tab" role="tab" id="tab-host" aria-controls="panel-host" aria-selected="true" tabindex="0"><span class="ico" data-icon="server"></span>Host comprometido</button>
-            <button class="tab" role="tab" id="tab-keys" aria-controls="panel-keys" aria-selected="false" tabindex="-1"><span class="ico" data-icon="key"></span>Claves expuestas</button>
-            <button class="tab" role="tab" id="tab-session" aria-controls="panel-session" aria-selected="false" tabindex="-1"><span class="ico" data-icon="user-x"></span>Sesión de admin inactiva</button>
+          <div class="filters reveal" role="group" aria-label="Filtrar capacidades por estado" data-filter-group="caps">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">Todas <span>9</span></button>
+            <button class="filter" type="button" data-filter="dev" aria-pressed="false"><i class="dot dot--dev"></i>En desarrollo <span>3</span></button>
+            <button class="filter" type="button" data-filter="plan" aria-pressed="false"><i class="dot dot--plan"></i>Planificado <span>4</span></button>
+            <button class="filter" type="button" data-filter="vision" aria-pressed="false"><i class="dot dot--vision"></i>Visión futura <span>2</span></button>
+            <span class="sr-only" role="status" aria-live="polite" data-filter-status></span>
           </div>
 
-          <div class="scenario" role="tabpanel" id="panel-host" aria-labelledby="tab-host">
+          <div class="caps reveal" data-filter-target="caps">
+            <article class="cap" data-status="dev">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="bug"></span></span><span class="status status--dev">En desarrollo</span></div>
+              <h3>Vulnerability Intelligence</h3>
+              <p>Ingesta y enriquecimiento de hallazgos de escáneres como Tenable y Qualys, con contexto de activo y exposición.</p>
+            </article>
+            <article class="cap" data-status="dev">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="server"></span></span><span class="status status--dev">En desarrollo</span></div>
+              <h3>Asset Intelligence</h3>
+              <p>Inventario enriquecido que reconcilia los identificadores de distintas fuentes. Es la base del resto de componentes.</p>
+            </article>
+            <article class="cap" data-status="dev">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="code"></span></span><span class="status status--dev">En desarrollo</span></div>
+              <h3>API, MCP y CLI</h3>
+              <p>API para integrar, CLI para automatizar y servidor MCP para que asistentes y agentes consulten la plataforma con permisos acotados.</p>
+            </article>
+            <article class="cap" data-status="plan">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="graph"></span></span><span class="status status--plan">Planificado</span></div>
+              <h3>Security Context Graph</h3>
+              <p>El entorno como grafo: activos, identidades, permisos y vulnerabilidades unidos por relaciones como «puede asumir» o «tiene acceso a».</p>
+            </article>
+            <article class="cap" data-status="plan">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="route"></span></span><span class="status status--plan">Planificado</span></div>
+              <h3>Attack Path Intelligence</h3>
+              <p>Rutas de ataque priorizadas con evidencia por eslabón y puntos de corte: dónde una sola corrección interrumpe el camino.</p>
+            </article>
+            <article class="cap" data-status="plan">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="key"></span></span><span class="status status--plan">Planificado</span></div>
+              <h3>Identity &amp; Permission Context</h3>
+              <p>Quién puede llegar a qué: roles, cuentas de servicio, privilegios efectivos y caminos de escalada.</p>
+            </article>
+            <article class="cap" data-status="plan">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="cloud"></span></span><span class="status status--plan">Planificado</span></div>
+              <h3>Cloud Security Context</h3>
+              <p>La relación entre recursos cloud, roles y exposición en entornos cambiantes y con múltiples cuentas.</p>
+            </article>
+            <article class="cap" data-status="vision">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="target"></span></span><span class="status status--vision">Visión futura</span></div>
+              <h3>Red Team Intelligence</h3>
+              <p>Convertir los hallazgos ofensivos en conocimiento persistente, vinculado a activos e identidades.</p>
+            </article>
+            <article class="cap" data-status="vision">
+              <div class="cap__top"><span class="icon-box"><span class="ico" data-icon="shield"></span></span><span class="status status--vision">Visión futura</span></div>
+              <h3>Blue Team Intelligence</h3>
+              <p>Alertas y detecciones con contexto de activo, identidad y rutas conocidas para un triaje con criterio.</p>
+            </article>
+          </div>
+
+          <dl class="legend reveal">
+            <div><dt><span class="status status--impl">Implementado</span></dt><dd>Existe y puede demostrarse.</dd></div>
+            <div><dt><span class="status status--dev">En desarrollo</span></dt><dd>Se está construyendo.</dd></div>
+            <div><dt><span class="status status--plan">Planificado</span></dt><dd>Está contemplado en el roadmap.</dd></div>
+            <div><dt><span class="status status--vision">Visión futura</span></dt><dd>Representa una oportunidad estratégica.</dd></div>
+          </dl>
+          <p class="fineprint reveal">Clasificación del documento maestro de Pacifics, noviembre de 2026. Arquitectura serverless sobre AWS (Lambda, API Gateway, Cognito, DynamoDB y S3), en desarrollo.</p>
+        </section>
+
+        <!-- Seguridad de IA -->
+        <section class="sec" id="ia" aria-labelledby="ia-title">
+          <div class="sec-head reveal">
             <div>
-              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió</div><div class="what__title">Actividad anómala en un host de producción</div><div class="what__ctx">Contexto: EDR + identidad + cloud</div></div></div>
-              <h3 class="scenario__title">De una alerta a una amenaza contenida.</h3>
-              <ol class="steps">
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Correlaciona las señales</h4><p>Une la alerta del EDR con las credenciales del host y los activos a los que puede llegar.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Investiga la ruta de ataque</h4><p>Confirma si un atacante podría usar el host para alcanzar datos críticos.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Contén con aprobación humana</h4><p>Propone aislar el host y espera la aprobación explícita de un analista.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Verifica el resultado</h4><p>Comprueba que la ruta de ataque quedó interrumpida y registra la evidencia.</p></div></li>
-              </ol>
+              <span class="status status--vision status--lg">Visión futura</span>
+              <h2 class="h2" id="ia-title">La IA es una nueva superficie de ataque.<span class="dim">Y también una aliada.</span></h2>
             </div>
-            <div class="receive">
-              <div class="receive__head"><span class="ico" data-icon="message"></span>Lo que recibe tu equipo</div>
-              <div class="receive__body">
-                <span class="avatar"><img src="https://pacifics.in/icons/app/light.png" alt=""></span>
-                <div class="receive__who">Pacifics <small>en #seguridad</small></div>
-                <p class="receive__msg">Aislé web-prod-02 tras tu aprobación. La ruta hacia la base de datos de pagos está interrumpida y no se detectan nuevas conexiones sospechosas.</p>
-                <span class="receive__ok"><span class="ico" data-icon="check"></span>Host aislado · Ruta de ataque interrumpida</span>
-              </div>
-              <div class="receive__foot">La evidencia, la aprobación y la verificación quedan registradas en la misma investigación.</div>
-            </div>
+            <p class="lead">Un agente que lee correos, consulta una base de datos y ejecuta acciones es, a la vez, una aplicación, una identidad con permisos y un nuevo camino hacia datos sensibles. Queremos extender a la IA el modelo de identidades y relaciones de Pacifics.</p>
           </div>
 
-          <div class="scenario" role="tabpanel" id="panel-keys" aria-labelledby="tab-keys" hidden>
-            <div>
-              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió</div><div class="what__title">Claves de acceso expuestas en un repositorio</div><div class="what__ctx">Contexto: código + cloud + logs</div></div></div>
-              <h3 class="scenario__title">De una filtración a claves seguras.</h3>
-              <ol class="steps">
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Correlaciona las señales</h4><p>Identifica a qué cuentas y servicios dan acceso las claves expuestas.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Investiga el uso</h4><p>Revisa los logs para detectar cualquier uso no autorizado de las claves.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Rota con aprobación humana</h4><p>Prepara la rotación y la actualización de los servicios afectados para tu aprobación.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Verifica el resultado</h4><p>Confirma que las claves antiguas ya no funcionan y que los servicios siguen sanos.</p></div></li>
-              </ol>
-            </div>
-            <div class="receive">
-              <div class="receive__head"><span class="ico" data-icon="message"></span>Lo que recibe tu equipo</div>
-              <div class="receive__body">
-                <span class="avatar"><img src="https://pacifics.in/icons/app/light.png" alt=""></span>
-                <div class="receive__who">Pacifics <small>en #seguridad</small></div>
-                <p class="receive__msg">Roté las 3 claves expuestas y actualicé los servicios que las usaban. Las claves antiguas ya no son válidas y no se detectó uso no autorizado.</p>
-                <span class="receive__ok"><span class="ico" data-icon="check"></span>Claves rotadas · Servicios verificados</span>
+          <div class="ai-grid reveal">
+            <div class="stats">
+              <div class="stat">
+                <div class="stat__value">13 %</div>
+                <p class="stat__label">de las organizaciones reportó brechas en modelos o aplicaciones de IA.</p>
               </div>
-              <div class="receive__foot">La evidencia, la aprobación y la verificación quedan registradas en la misma investigación.</div>
+              <div class="stat">
+                <div class="stat__value">97 %</div>
+                <p class="stat__label">de ellas carecía de controles de acceso adecuados para la IA.</p>
+              </div>
+              <p class="stat__src">Fuente: IBM, Cost of a Data Breach Report 2025.</p>
             </div>
+
+            <ol class="ai-steps">
+              <li><span class="ai-steps__n">1</span><div><h3>Inventariar la IA</h3><p>Aplicaciones, modelos, agentes, bases vectoriales y herramientas como tipos de activo en el grafo.</p></div></li>
+              <li><span class="ai-steps__n">2</span><div><h3>Dar identidad a los agentes</h3><p>Para cada agente: propietario, credenciales, permisos y herramientas habilitadas.</p></div></li>
+              <li><span class="ai-steps__n">3</span><div><h3>Relacionar</h3><p>Conectar agentes con los datos y sistemas que pueden alcanzar, y descubrir rutas que los atraviesan.</p></div></li>
+              <li><span class="ai-steps__n">4</span><div><h3>Evaluar contra marcos</h3><p>Mapear hallazgos a OWASP, NIST AI RMF y MITRE ATLAS para tener un lenguaje común.</p></div></li>
+              <li><span class="ai-steps__n">5</span><div><h3>Verificar controles</h3><p>Mínimo privilegio, límites de consumo y confirmación humana en los pasos críticos.</p></div></li>
+            </ol>
           </div>
 
-          <div class="scenario" role="tabpanel" id="panel-session" aria-labelledby="tab-session" hidden>
-            <div>
-              <div class="what"><span class="ico" data-icon="radar"></span><div><div class="what__label">Qué ocurrió</div><div class="what__title">Sesión de admin inactiva con acceso a producción</div><div class="what__ctx">Contexto: identidad + cloud</div></div></div>
-              <h3 class="scenario__title">De un acceso olvidado a una exposición menos.</h3>
-              <ol class="steps">
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Correlaciona las señales</h4><p>Detecta una sesión privilegiada sin actividad legítima reciente.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Investiga el alcance</h4><p>Analiza a qué activos críticos podría llegar esa sesión.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Revoca con aprobación humana</h4><p>Propone revocar la sesión y exigir reautenticación, a la espera de tu aprobación.</p></div></li>
-                <li class="step"><span class="ico" data-icon="check-circle"></span><div><h4>Verifica el resultado</h4><p>Confirma que la sesión ya no es válida y documenta el cambio.</p></div></li>
-              </ol>
-            </div>
-            <div class="receive">
-              <div class="receive__head"><span class="ico" data-icon="message"></span>Lo que recibe tu equipo</div>
-              <div class="receive__body">
-                <span class="avatar"><img src="https://pacifics.in/icons/app/light.png" alt=""></span>
-                <div class="receive__who">Pacifics <small>en #seguridad</small></div>
-                <p class="receive__msg">Revoqué la sesión de admin inactiva y exigí reautenticación. Esa identidad ya no tiene acceso a producción sin un nuevo inicio de sesión verificado.</p>
-                <span class="receive__ok"><span class="ico" data-icon="check"></span>Sesión revocada · Exposición reducida</span>
-              </div>
-              <div class="receive__foot">La evidencia, la aprobación y la verificación quedan registradas en la misma investigación.</div>
-            </div>
+          <div class="frameworks reveal" aria-label="Marcos de referencia">
+            <span>OWASP Top 10 for LLM Applications 2025</span>
+            <span>OWASP Top 10 for Agentic Applications</span>
+            <span>NIST AI RMF</span>
+            <span>MITRE ATLAS</span>
+          </div>
+
+          <div class="note reveal">
+            <span class="ico" data-icon="shield-check"></span>
+            <p><strong>Límite de honestidad.</strong> Pacifics no afirma proteger hoy modelos, agentes ni aplicaciones de IA. Un sistema que ayuda a gestionar el riesgo de la IA no debe ser, a su vez, un nuevo riesgo: toda función con IA en Pacifics debe operar con permisos mínimos, resultados explicables y supervisión humana en las decisiones de alto impacto.</p>
           </div>
         </section>
 
-        <!-- Equipos -->
-        <section class="sec" id="equipos" aria-labelledby="equipos-title">
+        <!-- Casos de uso -->
+        <section class="sec" id="casos" aria-labelledby="casos-title">
           <div class="split reveal">
             <div>
-              <h2 class="h2" id="equipos-title">Creado para los equipos<span class="dim">que defienden la nube.</span></h2>
-              <p class="lead">Del SOC a ingeniería, cada equipo trabaja sobre la misma evidencia y el mismo contexto.</p>
+              <h2 class="h2" id="casos-title">Para equipos que<span class="dim">no pueden permitirse más ruido.</span></h2>
+              <p class="lead">Segmentos que estamos validando con organizaciones piloto. Los beneficios describen lo que la propuesta busca generar.</p>
             </div>
             <div class="acc" data-single>
               <div class="acc__item is-open">
-                <button class="acc__btn" type="button" aria-expanded="true">Equipos de seguridad <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Unifica los flujos de trabajo de Red Team, Blue Team, SOC y seguridad cloud con inteligencia accionable.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="true">Priorizar parches con criterio de negocio <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Un informe con miles de vulnerabilidades se convierte en una lista corta: las que forman parte de rutas hacia datos sensibles. El equipo concentra su ventana de mantenimiento ahí y verifica después que las rutas desaparecen.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">Defensores de la nube <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Ayuda a los ingenieros de seguridad cloud a priorizar la exposición, investigar rutas de ataque y validar correcciones.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">Auditoría de permisos cloud <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>En la revisión trimestral de roles, Pacifics muestra qué roles pueden alcanzar datos críticos y cuáles no se han usado, y sugiere reducciones de privilegio. La reducción se verifica en la siguiente ingesta.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">Líderes de seguridad <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Obtén mayor visibilidad del riesgo, remediación responsable y resultados de seguridad medibles.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">Valor continuo para consultoras <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>En lugar de un PDF, los hallazgos de un pentest se vinculan a activos e identidades. Seis meses después se puede mostrar qué se cerró y qué rutas persisten: un servicio puntual se vuelve una relación continua.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">Equipos DevSecOps <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Convierte la exposición priorizada en correcciones claras y accionables para ingeniería, y confirma que cada corrección interrumpe la ruta de ataque.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">Triaje con contexto en el SOC <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Una alerta de inicio de sesión anómalo llega sobre una cuenta que puede alcanzar un sistema crítico y que no tiene segundo factor. La prioridad sube y se asigna a una persona analista con el contexto adjunto.</p></div></div>
               </div>
+              <div class="acc__item">
+                <button class="acc__btn" type="button" aria-expanded="false"><span>Gobierno de agentes de IA <span class="status status--vision">Visión</span></span> <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Los asistentes internos se inventarían como identidades: qué herramientas y datos pueden alcanzar y cuáles acumulan permisos excesivos. Corresponde a nuestra visión, no a una capacidad actual.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="segments reveal">
+            <div class="segment"><span class="ico" data-icon="building"></span><div><h3>Empresas medianas</h3><p>Prioridades claras y explicadas sin un gran equipo de analistas.</p></div></div>
+            <div class="segment"><span class="ico" data-icon="layers"></span><div><h3>Grandes organizaciones</h3><p>Una capa común de contexto entre equipos y unidades de negocio.</p></div></div>
+            <div class="segment"><span class="ico" data-icon="activity"></span><div><h3>SOC</h3><p>Alertas con contexto de activo, identidad y rutas conocidas.</p></div></div>
+            <div class="segment"><span class="ico" data-icon="cloud"></span><div><h3>Equipos de seguridad cloud</h3><p>Relación entre recursos, roles y exposición; caminos de escalada.</p></div></div>
+            <div class="segment"><span class="ico" data-icon="briefcase"></span><div><h3>Consultoras</h3><p>Hallazgos que se vuelven conocimiento persistente y verificable.</p></div></div>
+            <div class="segment"><span class="ico" data-icon="users"></span><div><h3>MSSP</h3><p>Vista multiorganización con aislamiento y reportes automatizados.</p></div></div>
+          </div>
+        </section>
+
+        <!-- Latinoamérica -->
+        <section class="sec" id="latam" aria-labelledby="latam-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="latam-title">Latinoamérica está bajo<span class="dim">más presión que nadie.</span></h2>
+            <p class="lead">Muchas empresas medianas de la región ya compran herramientas de seguridad, pero no tienen personal para integrarlas ni presupuesto para plataformas empresariales completas. Ahí queremos empezar.</p>
+          </div>
+
+          <div class="market reveal">
+            <figure class="chart" aria-labelledby="chart-title">
+              <figcaption class="chart__head">
+                <span class="chart__title" id="chart-title">Ataques semanales por organización, febrero de 2026</span>
+                <span class="chart__sub">Latinoamérica encabezó el ranking regional</span>
+              </figcaption>
+              <div class="chart__plot" style="--max:3500">
+                <div class="chart__grid" aria-hidden="true">
+                  <i style="--x:0"></i><i style="--x:1000"></i><i style="--x:2000"></i><i style="--x:3000"></i>
+                  <span class="chart__avg" style="--x:2086"><b>Promedio global 2.086</b></span>
+                </div>
+                <span class="chart__label">Latinoamérica</span>
+                <div class="chart__track" style="--v:3123"><span class="bar is-hl" tabindex="0" role="img" aria-label="Latinoamérica: 3.123 ataques semanales por organización, 50 % sobre el promedio global" data-tip-title="Latinoamérica" data-tip="3.123 ataques · +50 % sobre el promedio global"></span><span class="bar__val bar__val--in">3.123</span></div>
+                <span class="chart__label">APAC</span>
+                <div class="chart__track" style="--v:3040"><span class="bar" tabindex="0" role="img" aria-label="APAC: 3.040 ataques semanales por organización" data-tip-title="APAC" data-tip="3.040 ataques · +46 % sobre el promedio global"></span></div>
+                <span class="chart__label">África</span>
+                <div class="chart__track" style="--v:2993"><span class="bar" tabindex="0" role="img" aria-label="África: 2.993 ataques semanales por organización" data-tip-title="África" data-tip="2.993 ataques · +43 % sobre el promedio global"></span></div>
+                <span class="chart__label">Europa</span>
+                <div class="chart__track" style="--v:1764"><span class="bar" tabindex="0" role="img" aria-label="Europa: 1.764 ataques semanales por organización" data-tip-title="Europa" data-tip="1.764 ataques · −15 % frente al promedio global"></span></div>
+                <span class="chart__label">Norteamérica</span>
+                <div class="chart__track" style="--v:1456"><span class="bar" tabindex="0" role="img" aria-label="Norteamérica: 1.456 ataques semanales por organización" data-tip-title="Norteamérica" data-tip="1.456 ataques · −30 % frente al promedio global"></span><span class="bar__val">1.456</span></div>
+                <div class="chart__axis" aria-hidden="true"><span style="--x:0">0</span><span style="--x:1000">1.000</span><span style="--x:2000">2.000</span><span style="--x:3000">3.000</span></div>
+                <div class="chart__tip" role="tooltip" hidden><strong></strong><span></span></div>
+              </div>
+              <details class="chart__table">
+                <summary>Ver los datos en tabla</summary>
+                <table>
+                  <thead><tr><th scope="col">Región</th><th scope="col">Ataques semanales por organización</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Latinoamérica</th><td>3.123</td></tr>
+                    <tr><th scope="row">APAC</th><td>3.040</td></tr>
+                    <tr><th scope="row">África</th><td>2.993</td></tr>
+                    <tr><th scope="row">Europa</th><td>1.764</td></tr>
+                    <tr><th scope="row">Norteamérica</th><td>1.456</td></tr>
+                    <tr><th scope="row">Promedio global</th><td>2.086</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </figure>
+
+            <div class="stats stats--col">
+              <div class="stat">
+                <div class="stat__value">+39 %</div>
+                <p class="stat__label">más ataques por organización que el promedio global en el primer semestre de 2025 (2.716 frente a 1.955).</p>
+              </div>
+              <div class="stat">
+                <div class="stat__value">≈ 240.000 M USD</div>
+                <p class="stat__label">de gasto mundial en seguridad de la información proyectado para 2026, un 12,5 % más que en 2025.</p>
+              </div>
+              <div class="stat">
+                <div class="stat__value">4,44 M USD</div>
+                <p class="stat__label">fue el costo promedio global de una brecha en 2025.</p>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint reveal">Fuentes: Check Point Research (julio de 2025 y febrero de 2026), Gartner (29 de julio de 2025) e IBM, Cost of a Data Breach Report 2025. Las cifras describen volumen de ataques, no necesariamente su éxito.</p>
+        </section>
+
+        <!-- Empresa -->
+        <section class="sec" id="empresa" aria-labelledby="empresa-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="empresa-title">We pacify the chaos of security.<span class="dim">Calma, orden y dirección.</span></h2>
+            <p class="lead">«Pacific» evoca calma, amplitud y profundidad. Pacificar no es minimizar los riesgos: es devolver orden, claridad y proporción para decidir con serenidad. Nuestro logo lo dice con sobriedad: olas en calma frente a un timón, o un sol sobre el horizonte.</p>
+          </div>
+
+          <div class="mv reveal">
+            <div class="mv__card">
+              <span class="mv__label"><span class="ico" data-icon="compass"></span>Misión</span>
+              <p>Ayudar a las organizaciones a transformar la complejidad de su seguridad en inteligencia, contexto y decisiones accionables.</p>
+            </div>
+            <div class="mv__card">
+              <span class="mv__label"><span class="ico" data-icon="globe"></span>Visión</span>
+              <p>Ser una plataforma global de inteligencia de seguridad capaz de conectar distintos ecosistemas tecnológicos, donde la seguridad evolucione junto con la IA y use los recursos de forma responsable.</p>
+            </div>
+          </div>
+
+          <div class="pillars reveal">
+            <article class="pillar">
+              <span class="pillar__n">01</span>
+              <h3>Security Intelligence</h3>
+              <p>Comprender, relacionar y contextualizar riesgos. Es la base: sin un modelo de relaciones, nada de lo demás es posible.</p>
+              <div class="tags"><span>Activos</span><span>Identidades</span><span>Permisos</span><span>Vulnerabilidades</span></div>
+            </article>
+            <article class="pillar">
+              <span class="pillar__n">02</span>
+              <h3>AI Security</h3>
+              <p>Prepararnos para los riesgos de la era de la IA: agentes, modelos y herramientas cuya identidad y permisos también deben comprenderse.</p>
+              <div class="tags"><span>Agentes</span><span>Herramientas</span><span>Identidades</span><span>Flujos</span></div>
+            </article>
+            <article class="pillar">
+              <span class="pillar__n">03</span>
+              <h3>Sustainable Technology</h3>
+              <p>Cada correlación y cada análisis debe justificar el cómputo que consume. Procesar solo lo que cambió, deduplicar y medir antes de afirmar.</p>
+              <div class="tags"><span>Cómputo</span><span>Cloud</span><span>Métricas verificables</span></div>
+            </article>
+          </div>
+          <p class="pillars__foot reveal">Contexto · Inteligencia · Eficiencia</p>
+
+          <div class="split split--top reveal">
+            <div>
+              <h3 class="h3">Lo que queremos hacer distinto.<span class="dim">Hipótesis, no promesas.</span></h3>
+              <p class="lead">Los grandes proveedores ya avanzan hacia la gestión de exposición y las rutas de ataque. Nuestra diferencia no puede ser que «nadie lo hace»: son hipótesis que validamos con clientes piloto. Hasta entonces, no afirmamos superioridad sobre nadie.</p>
+            </div>
+            <div class="points">
+              <div class="point"><h3><span class="ico" data-icon="scale"></span>Neutralidad</h3><p>Una capa que no depende de un único proveedor de escaneo, endpoint o cloud.</p></div>
+              <div class="point"><h3><span class="ico" data-icon="users"></span>Accesibilidad</h3><p>Capacidades de contexto avanzadas para empresas sin grandes equipos ni presupuestos, especialmente en Latinoamérica.</p></div>
+              <div class="point"><h3><span class="ico" data-icon="bot"></span>Diseño para la era de los agentes</h3><p>API, CLI y MCP desde el origen, y agentes de IA como identidades de primera clase.</p></div>
+              <div class="point"><h3><span class="ico" data-icon="leaf"></span>Eficiencia como principio</h3><p>Medir y reducir el cómputo que la propia plataforma consume, y evitar esfuerzos innecesarios.</p></div>
+              <div class="point"><h3><span class="ico" data-icon="eye"></span>Explicabilidad</h3><p>Cada prioridad, acompañada de la ruta y la evidencia que la sustentan.</p></div>
             </div>
           </div>
         </section>
 
         <!-- Confianza -->
         <section class="sec" id="confianza" aria-labelledby="confianza-title">
-          <div class="split reveal">
-            <div>
-              <h2 class="h2" id="confianza-title">Una IA en la que puedes confiar,<span class="dim">con humanos al mando.</span></h2>
-              <p class="lead">La autonomía acelera la investigación. Las decisiones sensibles siguen siendo de tu equipo.</p>
-            </div>
-            <div class="points">
-              <div class="point">
-                <h3><span class="ico" data-icon="sparkles"></span>IA controlada por humanos</h3>
-                <p>Investigación y recomendaciones impulsadas por IA con aprobación humana para las acciones de seguridad sensibles.</p>
-              </div>
-              <div class="point">
-                <h3><span class="ico" data-icon="file-check"></span>Seguridad basada en evidencia</h3>
-                <p>Hallazgos transparentes, recomendaciones explicables y verificación continua para entender qué cambió y qué riesgos permanecen.</p>
-              </div>
-            </div>
+          <div class="sec-head reveal">
+            <h2 class="h2" id="confianza-title">Lo que nos confías es un mapa<span class="dim">valioso para un adversario.</span></h2>
+            <p class="lead">Pacifics reúne dónde están tus activos, qué vulnerabilidades tienen y por qué rutas podrían atacarse. Por eso la seguridad de la propia plataforma es una condición de existencia. Estos son nuestros principios de diseño.</p>
+          </div>
+          <div class="principles reveal">
+            <div class="principle"><span class="ico" data-icon="eye-off"></span><h3>Minimizar lo que se recolecta</h3><p>Solo los campos necesarios, con retención limitada.</p></div>
+            <div class="principle"><span class="ico" data-icon="lock"></span><h3>Cifrado de extremo a extremo</h3><p>TLS en tránsito y cifrado en reposo, con rotación de claves.</p></div>
+            <div class="principle"><span class="ico" data-icon="user"></span><h3>Identidades robustas</h3><p>Segundo factor, sesiones acotadas y roles por organización.</p></div>
+            <div class="principle"><span class="ico" data-icon="key"></span><h3>Mínimo privilegio</h3><p>Integraciones de solo lectura siempre que sea posible.</p></div>
+            <div class="principle"><span class="ico" data-icon="file-check"></span><h3>Auditoría y trazabilidad</h3><p>Quién, qué y cuándo; y de qué fuente viene cada dato.</p></div>
+            <div class="principle"><span class="ico" data-icon="shield"></span><h3>Secretos protegidos</h3><p>En un gestor de secretos, nunca en el código.</p></div>
+            <div class="principle"><span class="ico" data-icon="code"></span><h3>APIs y MCP seguros</h3><p>Autenticación, validación y límites de tasa en cada endpoint.</p></div>
+            <div class="principle"><span class="ico" data-icon="building"></span><h3>Aislamiento por organización</h3><p>Cada acceso se filtra por organización y se prueba contra fugas.</p></div>
+          </div>
+          <div class="note reveal">
+            <span class="ico" data-icon="file-check"></span>
+            <p><strong>Sin certificaciones, por ahora.</strong> Pacifics no afirma poseer ISO 27001, SOC 2 ni ninguna otra. Usamos el NIST Cybersecurity Framework y la norma ISO/IEC 27001 como guía para estructurar nuestras prácticas, no como credenciales.</p>
           </div>
         </section>
 
+        <!-- Roadmap -->
+        <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="roadmap-title">Seis etapas,<span class="dim">ordenadas por dependencia.</span></h2>
+            <p class="lead">Sin fechas comprometidas: cada etapa se considera completa cuando cumple sus criterios de validación, no cuando pasa un plazo.</p>
+          </div>
+
+          <div class="stages reveal" role="tablist" aria-label="Etapas del roadmap">
+            <button class="stage" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true" tabindex="0"><span class="stage__n">1</span><span class="stage__name">Consolidación del MVP</span><span class="stage__now">En curso</span></button>
+            <button class="stage" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1"><span class="stage__n">2</span><span class="stage__name">Integraciones y correlación</span></button>
+            <button class="stage" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1"><span class="stage__n">3</span><span class="stage__name">Context Graph y Attack Paths</span></button>
+            <button class="stage" role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1"><span class="stage__n">4</span><span class="stage__name">Automatización y remediación</span></button>
+            <button class="stage" role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1"><span class="stage__n">5</span><span class="stage__name">Cloud y AI Security</span></button>
+            <button class="stage" role="tab" id="st-6" aria-controls="sp-6" aria-selected="false" tabindex="-1"><span class="stage__n">6</span><span class="stage__name">Expansión y ecosistema</span></button>
+          </div>
+
+          <div class="stage-panel" role="tabpanel" id="sp-1" aria-labelledby="st-1">
+            <div><h3>Objetivo</h3><p>Un producto mínimo estable, demostrable y comprensible que valide la propuesta central.</p></div>
+            <div><h3>Entregables</h3><p>Autenticación y organizaciones, ingesta de al menos una fuente de vulnerabilidades, inventario básico de activos, vistas de consulta y documentación inicial.</p></div>
+            <div><h3>Validación</h3><p>Una demostración reproducible de extremo a extremo con datos de prueba, y revisión de usabilidad con personas del sector.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden>
+            <div><h3>Objetivo</h3><p>Conectar varias fuentes y relacionar sus datos de forma fiable.</p></div>
+            <div><h3>Entregables</h3><p>Conectores para Qualys y Tenable, resolución de entidades entre fuentes, deduplicación, enriquecimiento de activos y API documentada.</p></div>
+            <div><h3>Validación</h3><p>Tasa de correlación correcta medida sobre un conjunto etiquetado y pilotos con datos reales anonimizados.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden>
+            <div><h3>Objetivo</h3><p>Representar el entorno como grafo y descubrir rutas de ataque con evidencia.</p></div>
+            <div><h3>Entregables</h3><p>Modelo de grafo, consultas de alcance, rutas priorizadas con evidencia por eslabón, visualización y puntos de corte.</p></div>
+            <div><h3>Validación</h3><p>¿Encuentra las rutas ya probadas en evaluaciones ofensivas conocidas? Revisión por especialistas.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-4" aria-labelledby="st-4" hidden>
+            <div><h3>Objetivo</h3><p>Pasar de identificar a actuar y verificar, con las personas siempre en el circuito.</p></div>
+            <div><h3>Entregables</h3><p>Integración con tickets, flujos de aprobación, guías de remediación, reevaluación tras cambios y registro de reducción de riesgo.</p></div>
+            <div><h3>Validación</h3><p>Casos en los que una acción recomendada elimina la ruta y la verificación lo confirma.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-5" aria-labelledby="st-5" hidden>
+            <div><h3>Objetivo</h3><p>Profundizar el contexto cloud e incorporar agentes y aplicaciones de IA al modelo de riesgo.</p></div>
+            <div><h3>Entregables</h3><p>Conectores cloud adicionales, identidades de agentes, mapeo a OWASP, NIST AI RMF y MITRE ATLAS, y rutas que atraviesan agentes.</p></div>
+            <div><h3>Validación</h3><p>Pruebas con agentes reales en entornos controlados y revisión externa de la metodología.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-6" aria-labelledby="st-6" hidden>
+            <div><h3>Objetivo</h3><p>Llevar la plataforma a nuevos mercados y abrir un ecosistema de integraciones.</p></div>
+            <div><h3>Entregables</h3><p>Localización, programa de socios, SDK de conectores, mercado de integraciones y prácticas de cumplimiento regionales.</p></div>
+            <div><h3>Validación</h3><p>Adopción sostenida en un mercado inicial antes de replicar en otro.</p></div>
+          </div>
+
+          <div class="horizon reveal">
+            <div class="horizon__item"><span class="horizon__when">Hoy</span><p>MVP y primeras integraciones.</p></div>
+            <div class="horizon__item"><span class="horizon__when">A 5 años</span><p>Plataforma de contexto con grafo, rutas y automatización; presencia sólida en Latinoamérica y primeros pasos en seguridad de IA.</p></div>
+            <div class="horizon__item"><span class="horizon__when">A 10 años</span><p>Una plataforma global de inteligencia de seguridad con un ecosistema abierto de integraciones.</p></div>
+          </div>
+          <p class="fineprint reveal">Una visión a diez años en un campo que cambia cada trimestre es una brújula, no un mapa. La revisamos con regularidad.</p>
+        </section>
+
         <!-- FAQ -->
-        <section class="sec" id="precios" aria-labelledby="faq-title">
+        <section class="sec" id="faq" aria-labelledby="faq-title">
           <div class="split reveal">
             <h2 class="h2" id="faq-title">Preguntas frecuentes.</h2>
             <div class="acc">
               <div class="acc__item">
                 <button class="acc__btn" type="button" aria-expanded="false">¿Qué es Pacifics? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Una plataforma de seguridad agéntica que conecta la inteligencia de seguridad, descubre rutas de ataque y ayuda a los equipos a reducir el riesgo.</p></div></div>
+                <div class="acc__panel"><div><p>Una startup de inteligencia de seguridad que conecta, correlaciona y analiza información de seguridad para producir contexto y prioridades accionables.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">¿Cómo funciona Pacifics? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Correlaciona datos de seguridad, investiga posibles amenazas, recomienda acciones y ayuda a verificar la remediación.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">¿Reemplaza mis herramientas actuales? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>No. Pacifics se ubica por encima de ellas como una capa de inteligencia: aprovecha lo que ya tienes —escáneres, cloud, identidades, pentests y monitoreo— y lo pone en relación.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">¿Pacifics utiliza agentes de IA? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Sí. Los agentes de IA ayudan con la investigación, el análisis de riesgos y los flujos de remediación manteniendo a los humanos al mando.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">¿Qué está disponible hoy? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Estamos consolidando el MVP. La ingesta de vulnerabilidades (Tenable y Qualys), el inventario enriquecido de activos y las interfaces API, CLI y MCP están en desarrollo; el grafo de contexto y las rutas de ataque están planificados. Revisa el estado de cada capacidad más arriba.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">¿Con qué herramientas se integra Pacifics? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Pacifics está diseñado para conectar proveedores cloud, herramientas de observabilidad, inteligencia de vulnerabilidades y plataformas de seguridad.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">¿Pacifics protege agentes de IA? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Todavía no. La seguridad de IA es parte de nuestra visión futura: extender el modelo de identidades y permisos a agentes y aplicaciones de IA, alineado con OWASP, NIST AI RMF y MITRE ATLAS.</p></div></div>
               </div>
               <div class="acc__item">
-                <button class="acc__btn" type="button" aria-expanded="false">¿Pacifics puede corregir automáticamente los problemas de seguridad? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Pacifics se centra en la remediación guiada por IA con aprobación humana para las acciones sensibles y verificación tras los cambios.</p></div></div>
+                <button class="acc__btn" type="button" aria-expanded="false">¿Cuánto cuesta? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Aún no hemos definido precios. Decidiremos después de trabajar con clientes piloto, con un modelo comprensible para empresas medianas que no penalice la visibilidad que queremos fomentar.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__btn" type="button" aria-expanded="false">¿Cómo tratan los datos de mi organización? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Con conexiones de solo lectura siempre que sea posible, recolección mínima, cifrado en tránsito y en reposo, y aislamiento estricto por organización. No tenemos certificaciones todavía.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__btn" type="button" aria-expanded="false">¿Puedo ser cliente piloto? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Sí. Buscamos organizaciones, especialmente en Latinoamérica, que quieran validar la plataforma con nosotros. Reserva una demo y cuéntanos tu caso.</p></div></div>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Cierre -->
-        <section class="closing" id="empleo" aria-labelledby="closing-title">
+        <section class="closing" id="contacto" aria-labelledby="closing-title">
           <div>
-            <h2 id="closing-title">Activa la defensa inteligente.</h2>
-            <p>Despliega flujos de seguridad impulsados por IA que investigan amenazas, descubren rutas de ataque y orquestan la remediación aprobada por humanos con verificación continua.</p>
+            <h2 id="closing-title">Transformemos la complejidad en contexto.</h2>
+            <p>No queremos agregar más ruido a la ciberseguridad. Queremos transformar la complejidad en inteligencia, contexto y eficiencia. Buscamos organizaciones piloto.</p>
           </div>
           <div class="closing__ctas">
-            <a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
-            <a class="btn btn--dark btn--lg" href="http://app.pacifics.in/">Comenzar <span class="ico ico--arrow" data-icon="arrow"></span></a>
+            <a class="btn btn--light btn--lg" href="demo.html">Ser cliente piloto <span class="ico ico--arrow" data-icon="arrow"></span></a>
+            <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
           </div>
         </section>
       </div>
@@ -630,22 +993,23 @@
             <img class="brand__mark" src="https://pacifics.in/icons/app/light.png" alt="" width="26" height="26">
             <span>Pacifics</span>
           </a>
-          <p class="footer__tag">Inteligencia autónoma. Defensa controlada por humanos.</p>
+          <p class="footer__tag">Intelligent Security. Efficient by Design.</p>
         </div>
         <div>
           <h3 class="footer__heading">Plataforma</h3>
           <ul class="footer__list">
-            <li><a href="#plataforma">Soluciones</a></li>
-            <li><a href="#equipos">Casos de uso</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#precios">Precios</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#capacidades">Capacidades</a></li>
+            <li><a href="plataforma.html">Demo interactiva</a></li>
+            <li><a href="#ia">Seguridad de IA</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
           </ul>
         </div>
         <div>
           <h3 class="footer__heading">Empresa</h3>
           <ul class="footer__list">
-            <li><a href="#confianza">Empresa</a></li>
-            <li><a href="#empleo">Empleo</a></li>
+            <li><a href="#empresa">Sobre Pacifics</a></li>
+            <li><a href="#confianza">Confianza</a></li>
             <li><a href="demo.html">Reservar demo</a></li>
             <li><a href="brecha.html">¿Brecha?</a></li>
           </ul>
@@ -660,7 +1024,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 Pacifics. Todos los derechos reservados.</span>
+        <span>© 2026 Pacifics. We pacify the chaos of security.</span>
         <div class="footer__social">
           <a href="https://www.linkedin.com/company/pacificsai" target="_blank" rel="noopener" aria-label="Pacifics en LinkedIn"><span class="ico" data-icon="linkedin"></span></a>
         </div>

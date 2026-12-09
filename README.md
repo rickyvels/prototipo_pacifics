@@ -36,7 +36,7 @@ Y abre http://localhost:4321.
 
 ## Despliegue
 
-El sitio se publica en Vercel. `vercel.json`, en la raíz, indica que se sirva la carpeta `frontend/` tal cual, sin build.
+El sitio se publica en Vercel. Los proyectos de Vercel usan `frontend` como «Root Directory», y `frontend/vercel.json` indica que se sirva esa carpeta tal cual, sin build.
 
 - Cada pull request genera una vista previa.
 - Lo que se fusiona en `main` se publica en producción, así que los cambios van siempre por una rama y un pull request.

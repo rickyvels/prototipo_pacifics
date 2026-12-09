@@ -13,11 +13,31 @@ Set-Location backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe sever.py migrate
-.\.venv\Scripts\python.exe sever.py create-user operador@demo.example --org andina-demo --role admin
+```
+
+### Cuentas temporales para la demo local
+
+Desde `backend/`, crea las cuentas que quieras usar:
+
+```powershell
+.\.venv\Scripts\python.exe sever.py create-user admin@andina.example --org andina-demo --role admin
+.\.venv\Scripts\python.exe sever.py create-user analista-ae8b@andina.example --org andina-pruebas --role analyst
+```
+
+Cada comando te pide elegir y confirmar una contraseña. Si estás preparando una base nueva para una demo en tu equipo, puedes usar estas claves de ejemplo:
+
+| Usuario | Organización | Rol | Contraseña de ejemplo |
+| --- | --- | --- | --- |
+| `admin@andina.example` | `andina-demo` | `admin` | `PacificsDemo-Admin-2026!` |
+| `analista-ae8b@andina.example` | `andina-pruebas` | `analyst` | `PacificsDemo-Analista-2026!` |
+
+Las cuentas se crean en el SQLite de cada equipo. Si ya existen en tu copia, inicia sesión con la contraseña que les asignaste al crearlas. Reserva las claves de ejemplo para demos en `localhost`.
+
+```powershell
 .\.venv\Scripts\python.exe sever.py
 ```
 
-El comando `create-user` te pide elegir y confirmar una contraseña. Úsalo solo en el primer arranque o para crear otra cuenta. Si el puerto 8000 ya está ocupado, inicia el servidor con `sever.py --port 8001` y abre la consola en ese puerto.
+Si el puerto 8000 ya está ocupado, agrega `--port 8001` al comando y abre la consola en ese puerto.
 
 Abre [Pacifics](http://127.0.0.1:8000/) e inicia sesión. Aparecerá **Resumen cloud**. Para probar el recorrido, entra a **Prioridad crítica**, inspecciona un hallazgo y pulsa **Ver activo en el grafo**. Al volver a Hallazgos se conservan el filtro y la selección.
 
@@ -26,6 +46,20 @@ Abre [Pacifics](http://127.0.0.1:8000/) e inicia sesión. Aparecerá **Resumen c
 | `viewer` | Consultar el inventario, los hallazgos y el estado de su organización. |
 | `analyst` | Consultar, cargar muestras y verificar una acción aprobada del escenario. |
 | `admin` | Revisar y aprobar propuestas, además de las acciones del analista. |
+
+## Actualizar una copia existente
+
+Detén el servidor con `Ctrl+C`. Desde la raíz del repositorio, en la rama `main`, ejecuta:
+
+```powershell
+git pull --ff-only origin main
+Set-Location backend
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe sever.py migrate
+.\.venv\Scripts\python.exe sever.py
+```
+
+Si Git indica que `main` diverge o que hay cambios locales que se sobrescribirían, resuélvelos antes de continuar. `migrate` conserva las cuentas y el estado del escenario.
 
 ## Dónde está cada cosa
 
@@ -42,7 +76,7 @@ La API documentada se puede consultar en [Swagger](http://127.0.0.1:8000/docs). 
 
 ## Datos locales y pruebas
 
-SQLite se guarda en `.pacifics-data/demo.sqlite3` dentro de esta carpeta. La base, las contraseñas de prueba, el entorno virtual y la configuración privada se quedan en cada equipo. Puedes volver a ejecutar `migrate` para actualizar el esquema conservando las cuentas y el estado.
+SQLite se guarda en `.pacifics-data/demo.sqlite3` dentro de esta carpeta. La base, el entorno virtual y la configuración privada se quedan en cada equipo.
 
 Desde `backend/`, instala las dependencias de pruebas y ejecuta la suite:
 

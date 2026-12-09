@@ -1,0 +1,46 @@
+# Pacifics
+
+**Intelligent Security. Efficient by Design.**
+
+Sitio web y demo interactiva de Pacifics: una plataforma que conecta, correlaciona y analiza la información de seguridad que una organización ya tiene (vulnerabilidades, activos, identidades y cloud) para convertirla en contexto, rutas de ataque y prioridades explicables.
+
+## Estructura
+
+```
+prototipo_pacifics/
+├── frontend/   Sitio web y demo interactiva (HTML, CSS y JavaScript, sin paso de build)
+├── backend/    Pendiente: aún no hay código
+└── README.md
+```
+
+## Frontend
+
+Páginas principales:
+
+| Archivo | Qué es |
+| --- | --- |
+| `frontend/index.html` | Sitio principal |
+| `frontend/plataforma.html` | Demo interactiva de la consola, con datos ficticios de «Andina Pay» |
+| `frontend/demo.html` | Reservar una demo |
+| `frontend/brecha.html` | Respuesta ante una brecha |
+
+### Verlo en local
+
+Desde la raíz del repositorio:
+
+```bash
+python -m http.server 4321 --directory frontend
+```
+
+Y abre http://localhost:4321.
+
+## Despliegue
+
+El sitio se publica en Vercel. `vercel.json`, en la raíz, indica que se sirva la carpeta `frontend/` tal cual, sin build.
+
+- Cada pull request genera una vista previa.
+- Lo que se fusiona en `main` se publica en producción, así que los cambios van siempre por una rama y un pull request.
+
+## Backend
+
+Todavía no existe. Ver [`backend/README.md`](backend/README.md).

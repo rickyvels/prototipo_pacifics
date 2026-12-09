@@ -4,7 +4,7 @@
     {
       "name": "pacifics-web",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4321", "--bind", "127.0.0.1"],
+      "runtimeArgs": ["-m", "http.server", "4321", "--bind", "127.0.0.1", "--directory", "frontend"],
       "port": 4321
     }
   ]

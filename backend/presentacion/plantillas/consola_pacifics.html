@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Consola Pacifics</title><link rel="stylesheet" href="espacio_consola.css"><link rel="stylesheet" href="/consola/estilos.css">
+<link rel="stylesheet" href="/consola/animaciones/movimiento.css">
+<link rel="stylesheet" href="/consola/controles.css">
+<script src="/consola/animaciones/transiciones.js" defer></script>
+<script src="/consola/consola.js" defer></script>
+<script src="/consola/controles.js" defer></script>
+<script src="/consola/animaciones/globo.js" defer></script>
+</head><body data-motion="dynamic"><div id="landing" role="status" class="wrap">Cargando consola…</div>
+<div id="app" class="app" data-motion="dynamic"><aside id="sidebar" class="sidebar"><div class="brand"><img src="/marca_pacifics.png" alt="Pacifics"><div>PACIFICS<small>SECURITY INTELLIGENCE</small></div></div><div class="workspace"><div class="avatar">AP</div><div><b>Andina Pay</b><small>Escenario de demostración</small></div></div><div id="sidenav"></div><div class="bottom"><!-- console-account --><div class="profile"><div class="avatar">DA</div><div><b>Analista de demo</b></div></div><!-- /console-account --></div></aside><main class="main"><header class="topbar">
+  <div class="topbar-left"><button id="mobile-menu" class="mobile-nav" aria-label="Abrir menú de navegación" aria-controls="sidebar" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><div class="topbar-title"><span class="workspace-crumb-org">Andina Pay /</span><b id="crumb">Inicio</b></div></div>
+  <div class="console-switch" role="group" aria-label="Vistas de la consola">
+    <button id="view-soc" type="button" aria-pressed="true" onclick="switchConsole('soc')">Investigar</button>
+    <button id="view-cloud" type="button" aria-pressed="false" onclick="switchConsole('cloud')">Resumen cloud</button>
+  </div>
+  <div class="right"><button class="search-trigger" onclick="searchOpen()" aria-label="Buscar en la consola"><span id="search-label">Buscar</span><kbd>Ctrl K</kbd></button><button type="button" class="workspace-source" onclick="show('integrations')" aria-label="Abrir fuentes de datos"><span>Fuentes de datos</span></button></div>
+</header><div class="content" id="content" tabindex="-1"></div></main><div id="search-layer" class="search-layer hidden" onclick="if(event.target===this)searchClose()"><div class="search-box" role="dialog" aria-label="Buscar en la consola"><input id="global-search" placeholder="Buscar vistas, activos o hallazgos…" oninput="searchRender(this.value)"><div id="search-results" class="search-results"></div><div class="search-hint">ESC para cerrar · Datos de demostración</div></div></div></div><div id="toast" class="toast hidden" role="status"></div>
+
+
+
+
+
+
+</body></html>

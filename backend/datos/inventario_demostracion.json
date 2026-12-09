@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A-01",
+    "name": "Internet",
+    "type": "Exposición",
+    "owner": "External",
+    "critical": "Media",
+    "source": "Inventario demo"
+  },
+  {
+    "id": "A-02",
+    "name": "api-pagos-staging",
+    "type": "API",
+    "owner": "Payments",
+    "critical": "Alta",
+    "source": "AWS demo"
+  },
+  {
+    "id": "A-03",
+    "name": "app-payments",
+    "type": "Aplicación",
+    "owner": "Payments",
+    "critical": "Alta",
+    "source": "Tenable demo"
+  },
+  {
+    "id": "A-04",
+    "name": "svc-payment",
+    "type": "Identidad",
+    "owner": "IAM",
+    "critical": "Alta",
+    "source": "AWS demo"
+  },
+  {
+    "id": "A-05",
+    "name": "payment-read-role",
+    "type": "Rol",
+    "owner": "IAM",
+    "critical": "Alta",
+    "source": "AWS demo"
+  },
+  {
+    "id": "A-06",
+    "name": "transactions-backup",
+    "type": "Datos",
+    "owner": "Data",
+    "critical": "Crítica",
+    "source": "AWS demo"
+  },
+  {
+    "id": "A-07",
+    "name": "internal-reports",
+    "type": "Aplicación",
+    "owner": "Analytics",
+    "critical": "Media",
+    "source": "Inventario demo"
+  }
+]

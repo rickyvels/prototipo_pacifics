@@ -9,7 +9,7 @@ Sitio web y demo interactiva de Pacifics: una plataforma que conecta, correlacio
 ```
 prototipo_pacifics/
 ├── frontend/   Sitio web y demo interactiva (HTML, CSS y JavaScript, sin paso de build)
-├── backend/    Pendiente: aún no hay código
+├── backend/    Consola autenticada, API en Python y pruebas
 └── README.md
 ```
 
@@ -43,4 +43,4 @@ El sitio se publica en Vercel. Los proyectos de Vercel usan `frontend` como «Ro
 
 ## Backend
 
-Todavía no existe. Ver [`backend/README.md`](backend/README.md).
+La consola V6 y su API se ejecutan en local con FastAPI y SQLite. Para arrancarlas y crear una cuenta de prueba, consulta [la guía del backend](backend/README.md).

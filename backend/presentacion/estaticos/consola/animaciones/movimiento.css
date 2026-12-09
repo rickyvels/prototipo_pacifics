@@ -1,0 +1,22 @@
+/* Animaciones de la consola. */
+#app{--motion-fast:180ms;--motion-standard:480ms;--motion-ease:cubic-bezier(.2,.7,.25,1)}
+#app .dash{animation:none}
+#app[data-motion="dynamic"] .dash{animation:flow 2.6s linear infinite}
+#app[data-motion="dynamic"] button{transition:background-color 180ms,border-color 180ms,color 180ms,box-shadow 180ms,transform 120ms}
+#app[data-motion="dynamic"] button:active:not(:disabled){transform:translateY(2px) scale(.985)}
+#app[data-motion="dynamic"] .cloud-kpi,#app[data-motion="dynamic"] .cloud-card{transition:border-color 250ms,box-shadow 250ms}
+#app .cloud-card:focus-within{border-color:#4487aa;box-shadow:0 0 0 1px #69c9ff14}
+#app[data-motion="dynamic"] .search-layer:not(.hidden){animation:v3-overlay-enter 220ms ease-out}
+#app[data-motion="dynamic"] .search-layer:not(.hidden) .search-box{animation:v3-dialog-enter 360ms var(--motion-ease);transform-origin:top center}
+body[data-motion="dynamic"] .toast:not(.hidden){animation:v3-toast-enter 300ms ease-out}
+@keyframes v3-dialog-enter{from{opacity:0;transform:translateY(-18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes v3-overlay-enter{from{opacity:0}to{opacity:1}}
+@keyframes v3-toast-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v3-menu-enter{from{opacity:.3;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@media(hover:hover) and (pointer:fine){
+ #app[data-motion="dynamic"] .cloud-kpi:hover,#app[data-motion="dynamic"] .cloud-card:hover{border-color:#4487aa;box-shadow:0 0 18px #69c9ff0c}
+ #app[data-motion="dynamic"] button.primary:hover:not(:disabled){box-shadow:0 0 0 4px #69c9ff18}
+}
+@media(max-width:680px){
+ #app[data-motion="dynamic"] .sidebar.open{animation:v3-menu-enter 300ms var(--motion-ease)}
+}

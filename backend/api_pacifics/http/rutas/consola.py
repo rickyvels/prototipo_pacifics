@@ -1,4 +1,5 @@
 from html import escape
+from pathlib import PurePosixPath
 from typing import Annotated
 from urllib.parse import parse_qs
 
@@ -14,16 +15,28 @@ from ..solicitudes import SESSION_COOKIE, current_account, read_body, require_ac
 CONSOLE_PATH = "/consola_pacifics.html"
 CONSOLE_HOME = f"{CONSOLE_PATH}#view=cloud"
 CONSOLE_ASSETS = {
-    "/acceso_consola.css": "text/css; charset=utf-8",
-    "/espacio_consola.css": "text/css; charset=utf-8",
-    "/marca_pacifics.png": "image/png",
-    "/consola/estilos.css": "text/css; charset=utf-8",
-    "/consola/controles.css": "text/css; charset=utf-8",
-    "/consola/consola.js": "text/javascript; charset=utf-8",
-    "/consola/controles.js": "text/javascript; charset=utf-8",
-    "/consola/animaciones/movimiento.css": "text/css; charset=utf-8",
-    "/consola/animaciones/transiciones.js": "text/javascript; charset=utf-8",
-    "/consola/animaciones/globo.js": "text/javascript; charset=utf-8",
+    "/acceso_consola.css": "css/acceso_consola.css",
+    "/espacio_consola.css": "css/espacio_consola.css",
+    "/inicio_sesion.js": "js/inicio_sesion.js",
+    "/marca_pacifics.png": "imagenes/marca_pacifics.png",
+    "/consola/imagenes/mapa_globo.png": "imagenes/mapa_globo.png",
+    **{
+        f"/consola/{name}": f"css/{name}"
+        for name in ("estilos.css", "controles.css", "inventario.css", "animaciones/movimiento.css")
+    },
+    **{
+        f"/consola/{name}": f"js/{name}"
+        for name in (
+            "estado.js", "componentes.js", "resumenes.js", "grafo.js", "decisiones.js",
+            "simulacion.js", "busqueda.js", "hallazgos.js", "consola.js", "controles.js",
+            "inventario.js", "animaciones/transiciones.js", "animaciones/globo.js",
+        )
+    },
+}
+ASSET_MEDIA_TYPES = {
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".png": "image/png",
 }
 
 router = APIRouter(include_in_schema=False)
@@ -93,8 +106,12 @@ def get_console(request: Request, account: OptionalAccount):
 def console_asset(request: Request):
     path = request.url.path
     headers = {"Cache-Control": "private, no-cache"} if path.startswith("/consola/") else None
-    return FileResponse(DIRECTORIO_PRESENTACION / "estaticos" / path.lstrip("/"),
-                        media_type=CONSOLE_ASSETS[path], headers=headers)
+    relative_path = PurePosixPath(CONSOLE_ASSETS[path])
+    return FileResponse(
+        DIRECTORIO_PRESENTACION / "estaticos" / relative_path,
+        media_type=ASSET_MEDIA_TYPES[relative_path.suffix],
+        headers=headers,
+    )
 
 
 for path in CONSOLE_ASSETS:

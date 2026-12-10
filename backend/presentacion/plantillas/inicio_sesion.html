@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iniciar sesión | Pacifics</title>
   <link rel="stylesheet" href="/acceso_consola.css">
+  <script src="/inicio_sesion.js" defer></script>
 </head>
 <body>
   <main class="login-shell">
@@ -41,31 +42,5 @@
       </form>
     </section>
   </main>
-  <script>
-    const password = document.getElementById("password");
-    const togglePassword = document.getElementById("toggle-password");
-    const form = document.getElementById("login-form");
-    const submit = form.querySelector('button[type="submit"]');
-    const status = document.getElementById("login-status");
-
-    togglePassword.hidden = false;
-    togglePassword.addEventListener("click", () => {
-      const show = password.type === "password";
-      password.type = show ? "text" : "password";
-      togglePassword.textContent = show ? "Ocultar" : "Mostrar";
-      togglePassword.setAttribute("aria-label", show ? "Ocultar contraseña" : "Mostrar contraseña");
-    });
-
-    form.addEventListener("submit", () => {
-      submit.disabled = true;
-      submit.textContent = "Iniciando sesión…";
-      status.textContent = "Comprobando tus credenciales.";
-    });
-    window.addEventListener("pageshow", () => {
-      submit.disabled = false;
-      submit.textContent = "Iniciar sesión";
-      status.textContent = "";
-    });
-  </script>
 </body>
 </html>

@@ -41,6 +41,8 @@ Si el puerto 8000 ya está ocupado, agrega `--port 8001` al comando y abre la co
 
 Abre [Pacifics](http://127.0.0.1:8000/) e inicia sesión. Aparecerá **Resumen cloud**. Para probar el recorrido, entra a **Prioridad crítica**, inspecciona un hallazgo y pulsa **Ver activo en el grafo**. Al volver a Hallazgos se conservan el filtro y la selección.
 
+Desde **Resumen cloud**, **Activos críticos** abre **Inventario** con ese filtro aplicado. Pulsa **Limpiar filtros** y busca `api-pagos-staging` para abrir su ficha, consultar el hallazgo `F-001` o ver sus relaciones en el grafo.
+
 | Rol | Qué puede hacer |
 | --- | --- |
 | `viewer` | Consultar el inventario, los hallazgos y el estado de su organización. |
@@ -69,7 +71,8 @@ Si Git indica que `main` diverge o que hay cambios locales que se sobrescribirí
 | [`api_pacifics/http/`](api_pacifics/http/) | Rutas de FastAPI, validación de peticiones y control de sesión. |
 | [`api_pacifics/dominio/`](api_pacifics/dominio/) y [`api_pacifics/servicios/`](api_pacifics/servicios/) | Reglas del escenario y permisos para aplicar cada acción. |
 | [`api_pacifics/persistencia/`](api_pacifics/persistencia/) y [`migraciones/`](migraciones/) | Conexión, repositorios y esquema de SQLite. Los cambios del escenario guardan su auditoría en la misma transacción. |
-| [`presentacion/`](presentacion/) | Plantillas HTML, estilos, scripts de la consola y animaciones. |
+| [`presentacion/plantillas/`](presentacion/plantillas/) | HTML de inicio de sesión y de la consola. |
+| [`presentacion/estaticos/`](presentacion/estaticos/) | Estilos en `css/`, comportamiento en `js/` e imágenes en `imagenes/`. Las animaciones se organizan dentro de `css/animaciones/` y `js/animaciones/`. |
 | [`datos/`](datos/) y [`tests/`](tests/) | Inventario ficticio y pruebas automatizadas. |
 
 La API documentada se puede consultar en [Swagger](http://127.0.0.1:8000/docs). El inventario del escenario está disponible en `GET /api/v1/scenario/assets` con una sesión activa.
@@ -77,6 +80,8 @@ La API documentada se puede consultar en [Swagger](http://127.0.0.1:8000/docs). 
 ## Datos locales y pruebas
 
 SQLite se guarda en `.pacifics-data/demo.sqlite3` dentro de esta carpeta. La base, el entorno virtual y la configuración privada se quedan en cada equipo.
+
+El inventario de `datos/inventario_demostracion.json` alimenta el escenario de Andina Pay. Git ignora la base local y las cachés de Python.
 
 Desde `backend/`, instala las dependencias de pruebas y ejecuta la suite:
 

@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import struct
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -127,6 +128,7 @@ class ConsoleTest(unittest.TestCase):
         self.assertIn(b'src="/inicio_sesion.js" defer', login_page)
         self.assertNotIn(b"<script>", login_page)
         self.assertNotIn(b"plataforma.html", login_page)
+        self.assertIn(b'rel="icon" type="image/png" href="/marca_pacifics.png"', login_page)
         self.request("GET", "/acceso_consola.css")
         response, _ = self.request("GET", "/inicio_sesion.js")
         self.assertEqual(response.headers.get("Content-Type"), "text/javascript; charset=utf-8")
@@ -134,6 +136,8 @@ class ConsoleTest(unittest.TestCase):
         response, logo = self.request("GET", "/marca_pacifics.png")
         self.assertEqual(response.headers.get("Content-Type"), "image/png")
         self.assertTrue(logo.startswith(b"\x89PNG"))
+        width, height = struct.unpack(">II", logo[16:24])
+        self.assertEqual(width, height, "El logo de la consola debe ser cuadrado")
         self.request("GET", "/api/health")
         self.request("GET", "/sever.py", 404)
         self.request("GET", "/datos/inventario_demostracion.json", 404)
@@ -151,6 +155,7 @@ class ConsoleTest(unittest.TestCase):
         admin = self.cookie("admin")
         response, page = self.request("GET", "/consola_pacifics.html", cookie=admin)
         self.assertIn(b'name="pacifics-access"', page)
+        self.assertIn(b'rel="icon" type="image/png" href="/marca_pacifics.png"', page)
         self.assertIn(b'href="/espacio_consola.css"', page)
         self.assertIn(f'src="{animation}" defer'.encode(), page)
         self.assertNotIn(b"<script>", page)

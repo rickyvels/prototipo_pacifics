@@ -63,6 +63,44 @@ Set-Location backend
 
 Si Git indica que `main` diverge o que hay cambios locales que se sobrescribirían, resuélvelos antes de continuar. `migrate` conserva las cuentas y el estado del escenario.
 
+## Publicar la consola
+
+La consola se publica como un contenedor con el [`Dockerfile`](Dockerfile) de esta carpeta. Necesita un servicio que ejecute contenedores y ofrezca un **disco permanente**, porque las cuentas, las sesiones y el estado del escenario viven en SQLite. Vercel solo publica el sitio estático de `frontend/` y no sirve para esta parte.
+
+El contenedor prepara o actualiza la base con `migrate` en cada arranque, así que una nueva versión conserva las cuentas.
+
+### Variables de entorno
+
+| Variable | Valor | Para qué |
+| --- | --- | --- |
+| `PACIFICS_PUBLIC_ORIGIN` | `https://app.pacifics.in` | Dirección con la que se abre la consola. Es obligatoria fuera de `localhost`: activa la cookie solo por HTTPS, la cabecera HSTS y oculta la documentación interactiva de la API. |
+| `PACIFICS_PROXY_HOPS` | `1` | Proxies de confianza delante del contenedor. Permite limitar los intentos de inicio de sesión por visitante y no por la dirección del proxy. |
+| `PACIFICS_DB` | `/var/data/pacifics.sqlite3` | Ruta de la base. Ya viene así en la imagen; el disco se monta en `/var/data`. |
+| `PORT` | La asigna el servicio | Puerto en el que escucha el contenedor. |
+
+### Pasos en Render
+
+1. Crea el servicio en **New → Web Service** a partir de este repositorio, con **Language** `Docker`, **Branch** `main` y **Root Directory** `backend`.
+2. Elige un plan de pago: los planes gratuitos se duermen y no admiten discos.
+3. Añade las variables `PACIFICS_PUBLIC_ORIGIN` y `PACIFICS_PROXY_HOPS`.
+4. Añade un disco con **Mount Path** `/var/data` (1 GB es suficiente).
+5. En **Health Check Path** escribe `/api/health`.
+6. En **Custom Domains** añade `app.pacifics.in` y crea en el DNS de `pacifics.in` el registro `CNAME` que indique Render.
+
+Mientras el dominio no esté listo, puedes probar con la dirección `https://<servicio>.onrender.com`: ponla en `PACIFICS_PUBLIC_ORIGIN` y cámbiala por el dominio cuando funcione.
+
+### Cuentas en el servidor
+
+Crea las cuentas desde la pestaña **Shell** del servicio. Cada comando pide la contraseña dos veces:
+
+```sh
+python sever.py create-user persona@cliente.com --org cliente --role analyst
+```
+
+Usa contraseñas nuevas, de al menos 12 caracteres. Las claves de ejemplo de la demo local no deben usarse en el servidor publicado. Cada organización ve su propio estado del escenario y su auditoría.
+
+La consola publicada sigue mostrando el escenario ficticio de Andina Pay: todavía no importa datos reales de un cliente.
+
 ## Dónde está cada cosa
 
 | Ruta | Contenido |
@@ -75,7 +113,7 @@ Si Git indica que `main` diverge o que hay cambios locales que se sobrescribirí
 | [`presentacion/estaticos/`](presentacion/estaticos/) | Estilos en `css/`, comportamiento en `js/` e imágenes en `imagenes/`. Las animaciones se organizan dentro de `css/animaciones/` y `js/animaciones/`. |
 | [`datos/`](datos/) y [`tests/`](tests/) | Inventario ficticio y pruebas automatizadas. |
 
-La API documentada se puede consultar en [Swagger](http://127.0.0.1:8000/docs). El inventario del escenario está disponible en `GET /api/v1/scenario/assets` con una sesión activa.
+La API documentada se puede consultar en local en [Swagger](http://127.0.0.1:8000/docs); en la consola publicada está oculta. El inventario del escenario está disponible en `GET /api/v1/scenario/assets` con una sesión activa.
 
 ## Datos locales y pruebas
 
@@ -90,4 +128,4 @@ Desde `backend/`, instala las dependencias de pruebas y ejecuta la suite:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las pruebas cubren el acceso, el aislamiento entre organizaciones, las decisiones concurrentes y la reversión de un cambio cuando falla su auditoría. **Fuentes de datos**, el grafo y la verificación usan el escenario simulado de Andina Pay.
+Las pruebas cubren el acceso, el aislamiento entre organizaciones, las decisiones concurrentes, la reversión de un cambio cuando falla su auditoría y la consola publicada detrás de un proxy con HTTPS. **Fuentes de datos**, el grafo y la verificación usan el escenario simulado de Andina Pay.

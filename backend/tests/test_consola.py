@@ -1,6 +1,9 @@
 import json
+import os
 import sqlite3
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +14,7 @@ from urllib.parse import urlencode
 from fastapi.testclient import TestClient
 
 from api_pacifics.aplicacion import create_app
-from api_pacifics.configuracion import DIRECTORIO_MIGRACIONES
+from api_pacifics.configuracion import DIRECTORIO_MIGRACIONES, normalizar_origen_publico
 from api_pacifics.dominio.cuentas import LOGIN_ATTEMPTS
 from api_pacifics.dominio.escenario import AccionEscenario, apply_action
 from api_pacifics.persistencia.cuentas import Accounts
@@ -259,3 +262,85 @@ class RepositorioEscenarioTest(unittest.TestCase):
             with closing(sqlite3.connect(path)) as db:
                 self.assertEqual(db.execute("SELECT count(*) FROM organization_state").fetchone()[0], 0)
                 self.assertEqual(db.execute("SELECT count(*) FROM console_audit").fetchone()[0], 0)
+
+
+class PublicacionTest(unittest.TestCase):
+    """La consola publicada detrás de un proxy que termina HTTPS (Render, Railway, Fly.io…)."""
+
+    ORIGEN = "https://app.pacifics.in"
+
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.db = Path(directory) / "test.sqlite3"
+        migrate(self.db)
+        self.app = create_app(self.db, port=10000, public_origin=self.ORIGEN, proxy_hops=1)
+        self.password = "only a temporary test password"
+        self.app.state.accounts.create("admin@example.test", "andina", "admin", self.password)
+        # El proxy recibe HTTPS y reenvía la petición por HTTP conservando el Host.
+        self.client = self.enterContext(
+            TestClient(self.app, base_url="http://app.pacifics.in", follow_redirects=False)
+        )
+
+    def login(self, origin=ORIGEN, forwarded="203.0.113.10", password=None):
+        return self.client.post("/login", content=urlencode({
+            "email": "admin@example.test", "password": password or self.password,
+        }), headers={
+            "Origin": origin,
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-Forwarded-For": forwarded,
+        })
+
+    def test_login_through_https_proxy(self):
+        response = self.login()
+        self.assertEqual(response.status_code, 303, response.text)
+        self.assertEqual(response.headers["Location"], "/consola_pacifics.html#view=cloud")
+        cookie = response.headers["Set-Cookie"]
+        self.assertIn("Secure", cookie)
+        self.assertIn("HttpOnly", cookie)
+        self.assertEqual(response.headers.get("Strict-Transport-Security"), "max-age=31536000")
+        session = cookie.split(";")[0]
+        state = self.client.get("/api/state", headers={"Cookie": session})
+        self.assertEqual(state.status_code, 200, state.text)
+        for path in ("/docs", "/redoc", "/openapi.json"):
+            self.assertEqual(self.client.get(path).status_code, 404, path)
+        logout = self.client.post("/logout", headers={"Origin": self.ORIGEN, "Cookie": session})
+        self.assertEqual(logout.status_code, 303)
+        self.assertIn("Secure", logout.headers["Set-Cookie"])
+        self.assertEqual(self.client.get("/api/state", headers={"Cookie": session}).status_code, 401)
+
+    def test_rejects_other_origins(self):
+        for origin in ("https://evil.example", "http://app.pacifics.in", "http://127.0.0.1:10000", "null"):
+            self.assertEqual(self.login(origin=origin).status_code, 403, origin)
+
+    def test_login_limit_counts_each_visitor(self):
+        for _ in range(LOGIN_ATTEMPTS):
+            self.assertEqual(self.login(forwarded="198.51.100.7", password="wrong password here").status_code, 401)
+        self.assertEqual(self.login(forwarded="198.51.100.7").status_code, 429)
+        # Las entradas que escribe el visitante a la izquierda no cambian su dirección.
+        self.assertEqual(self.login(forwarded="10.0.0.1, 198.51.100.7").status_code, 429)
+        self.assertEqual(self.login(forwarded="198.51.100.8").status_code, 303)
+
+    def test_local_mode_keeps_api_docs(self):
+        local = create_app(self.db)
+        with TestClient(local, base_url="http://127.0.0.1:8000") as client:
+            self.assertEqual(client.get("/openapi.json").status_code, 200)
+            self.assertNotIn("Strict-Transport-Security", client.get("/login").headers)
+
+    def test_public_origin_must_be_https(self):
+        self.assertEqual(normalizar_origen_publico("https://APP.pacifics.in/"), "https://app.pacifics.in")
+        self.assertEqual(normalizar_origen_publico("http://localhost:8001"), "http://localhost:8001")
+        for invalid in ("http://app.pacifics.in", "https://app.pacifics.in/consola", "app.pacifics.in",
+                        "https://user:secret@app.pacifics.in", "ftp://app.pacifics.in"):
+            with self.assertRaises(ValueError, msg=invalid):
+                normalizar_origen_publico(invalid)
+        with self.assertRaises(ValueError):
+            create_app(self.db, proxy_hops=-1)
+
+    def test_server_refuses_public_interface_without_origin(self):
+        result = subprocess.run(
+            [sys.executable, "sever.py", "--host", "0.0.0.0", "--db", str(self.db)],
+            cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, timeout=60,
+            env={**os.environ, "PACIFICS_PUBLIC_ORIGIN": ""},
+        )
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("--public-origin", result.stderr)

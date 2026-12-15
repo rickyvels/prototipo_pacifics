@@ -9,7 +9,9 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 
 from ...configuracion import DIRECTORIO_PRESENTACION
 from ...dominio.cuentas import Account, LOGIN_WINDOW, SESSION_SECONDS
-from ..solicitudes import SESSION_COOKIE, current_account, read_body, require_account, require_origin, session_token
+from ..solicitudes import (
+    SESSION_COOKIE, client_address, current_account, read_body, require_account, require_origin, session_token,
+)
 
 
 CONSOLE_PATH = "/consola_pacifics.html"
@@ -69,14 +71,17 @@ async def login(request: Request):
     if not email or len(email) > 254 or not 0 < len(password) <= 128:
         return login_page(request, 400, "Revisa el correo y la contraseña.")
     accounts = request.app.state.accounts
-    address = request.client.host if request.client else "unknown"
+    address = client_address(request)
     result, token = await run_in_threadpool(accounts.sign_in, email, password, address, session_token(request))
     if result == "limited":
         return login_page(request, 429, "Demasiados intentos. Espera un minuto.")
     if result == "invalid":
         return login_page(request, 401, "Correo o contraseña incorrectos.")
     response = RedirectResponse(CONSOLE_HOME, status_code=303)
-    response.set_cookie(SESSION_COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="strict")
+    response.set_cookie(
+        SESSION_COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="strict",
+        secure=request.app.state.secure_cookies,
+    )
     return response
 
 
@@ -84,7 +89,7 @@ async def login(request: Request):
 def logout(request: Request):
     request.app.state.accounts.sign_out(session_token(request))
     response = RedirectResponse("/login", status_code=303)
-    response.delete_cookie(SESSION_COOKIE, httponly=True, samesite="strict")
+    response.delete_cookie(SESSION_COOKIE, httponly=True, samesite="strict", secure=request.app.state.secure_cookies)
     return response
 
 

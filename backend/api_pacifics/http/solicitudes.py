@@ -1,5 +1,6 @@
 from email.message import Message
 from typing import Annotated
+from urllib.parse import urlsplit
 
 from fastapi import Depends, Request
 from fastapi.security import APIKeyCookie
@@ -19,10 +20,32 @@ class RequestError(Exception):
 
 
 def require_origin(request: Request):
+    # El origen debe estar en la lista permitida y apuntar al mismo host que recibe la petición.
+    # No se compara el esquema de la URL interna: detrás de un proxy con HTTPS la aplicación
+    # recibe HTTP, pero el esquema ya está fijado por el origen permitido.
     origin = request.headers.get("origin")
     host = request.headers.get("host")
-    if origin not in request.app.state.origins or origin != f"{request.url.scheme}://{host}":
+    if origin not in request.app.state.origins or urlsplit(origin).netloc != host:
         raise RequestError(403, "Origen de solicitud inválido")
+
+
+def client_address(request: Request) -> str:
+    """Dirección del visitante para limitar los intentos de inicio de sesión.
+
+    Con proxies de confianza delante se toma la entrada de X-Forwarded-For que añadió el
+    proxy más externo de los configurados; las anteriores las puede escribir el visitante.
+    """
+    hops = request.app.state.proxy_hops
+    if hops:
+        forwarded = [
+            part.strip()
+            for header in request.headers.getlist("x-forwarded-for")
+            for part in header.split(",")
+            if part.strip()
+        ]
+        if len(forwarded) >= hops:
+            return forwarded[-hops]
+    return request.client.host if request.client else "unknown"
 
 
 def session_token(request: Request):

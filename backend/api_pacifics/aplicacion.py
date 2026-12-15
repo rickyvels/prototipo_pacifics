@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from .configuracion import DIRECTORIO_DATOS, DIRECTORIO_PRESENTACION, PUERTO_LOCAL
+from .configuracion import DIRECTORIO_DATOS, DIRECTORIO_PRESENTACION, PUERTO_LOCAL, normalizar_origen_publico
 from .dominio.escenario import ActionConflict, ActionForbidden, InvalidAction
 from .http.rutas import consola, escenario
 from .http.solicitudes import RequestError
@@ -18,9 +18,33 @@ from .servicios.escenario import ServicioEscenario
 logger = logging.getLogger("pacifics.api")
 
 
-def create_app(db_path: Path, *, port: int = PUERTO_LOCAL) -> FastAPI:
+def create_app(
+    db_path: Path,
+    *,
+    port: int = PUERTO_LOCAL,
+    public_origin: str | None = None,
+    proxy_hops: int = 0,
+) -> FastAPI:
+    """Crea la aplicación.
+
+    public_origin: dirección pública de la consola (https://...). Si se indica, se aceptan
+    formularios desde ese origen, la cookie de sesión exige HTTPS y se oculta la documentación
+    interactiva de la API.
+    proxy_hops: cuántos proxies de confianza hay delante (0 en local). Sirve para limitar los
+    intentos de inicio de sesión por visitante y no por la dirección del proxy.
+    """
     require_schema(db_path)
-    app = FastAPI(title="Pacifics", version="1.0.0")
+    if proxy_hops < 0:
+        raise ValueError("El número de proxies no puede ser negativo.")
+    public_origin = normalizar_origen_publico(public_origin) if public_origin else None
+    published = public_origin is not None
+    app = FastAPI(
+        title="Pacifics",
+        version="1.0.0",
+        docs_url=None if published else "/docs",
+        redoc_url=None if published else "/redoc",
+        openapi_url=None if published else "/openapi.json",
+    )
     app.state.accounts = Accounts(db_path)
     app.state.scenario = ServicioEscenario(
         RepositorioEscenario(db_path),
@@ -29,6 +53,10 @@ def create_app(db_path: Path, *, port: int = PUERTO_LOCAL) -> FastAPI:
     app.state.origins = {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
     if port == 80:
         app.state.origins.update({"http://127.0.0.1", "http://localhost"})
+    if public_origin:
+        app.state.origins.add(public_origin)
+    app.state.secure_cookies = bool(public_origin and public_origin.startswith("https://"))
+    app.state.proxy_hops = proxy_hops
     plantillas = DIRECTORIO_PRESENTACION / "plantillas"
     app.state.login_template = (plantillas / "inicio_sesion.html").read_text(encoding="utf-8")
     page = (plantillas / consola.CONSOLE_PATH.lstrip("/")).read_text(encoding="utf-8")
@@ -44,6 +72,8 @@ def create_app(db_path: Path, *, port: int = PUERTO_LOCAL) -> FastAPI:
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
+        if request.app.state.secure_cookies:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
         if request.url.path not in consola.CONSOLE_ASSETS:
             response.headers["Cache-Control"] = "no-store"
         return response

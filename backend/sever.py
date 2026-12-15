@@ -1,20 +1,38 @@
 """Command-line entry point for the PACIFICS API."""
 
 import argparse
+import os
 import sqlite3
 from getpass import getpass
 from pathlib import Path
 
-from api_pacifics.configuracion import BASE_DATOS_LOCAL, PUERTO_LOCAL
+from api_pacifics.configuracion import (
+    BASE_DATOS_LOCAL, HOST_LOCAL, HOSTS_LOCALES, PUERTO_LOCAL, VARIABLE_BASE_DATOS, VARIABLE_HOST,
+    VARIABLE_ORIGEN_PUBLICO, VARIABLE_PUERTO, VARIABLE_SALTOS_PROXY,
+)
 from api_pacifics.dominio.cuentas import ROLES
 from api_pacifics.persistencia.cuentas import Accounts
 from api_pacifics.persistencia.sqlite import migrate, require_schema
 
 
+def entero_de_entorno(nombre, predeterminado):
+    valor = os.environ.get(nombre, "").strip()
+    try:
+        return int(valor) if valor else predeterminado
+    except ValueError:
+        raise SystemExit(f"La variable {nombre} debe ser un número entero.") from None
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Servidor local de PACIFICS V6")
-    parser.add_argument("--port", type=int, default=PUERTO_LOCAL)
-    parser.add_argument("--db", type=Path, default=BASE_DATOS_LOCAL)
+    parser = argparse.ArgumentParser(description="Servidor de la consola PACIFICS V6")
+    parser.add_argument("--port", type=int, default=entero_de_entorno(VARIABLE_PUERTO, PUERTO_LOCAL))
+    parser.add_argument("--db", type=Path, default=Path(os.environ.get(VARIABLE_BASE_DATOS) or BASE_DATOS_LOCAL))
+    parser.add_argument("--host", default=os.environ.get(VARIABLE_HOST) or HOST_LOCAL,
+                        help="Interfaz de red. Fuera de 127.0.0.1 hace falta --public-origin.")
+    parser.add_argument("--public-origin", default=os.environ.get(VARIABLE_ORIGEN_PUBLICO) or None,
+                        help="Dirección pública de la consola, por ejemplo https://app.pacifics.in")
+    parser.add_argument("--proxy-hops", type=int, default=entero_de_entorno(VARIABLE_SALTOS_PROXY, 0),
+                        help="Proxies de confianza delante del servidor (0 en local)")
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("migrate", help="Preparar o actualizar el esquema SQLite")
     user = commands.add_parser("create-user", help="Crear una cuenta y asignarle una organización local")
@@ -51,11 +69,13 @@ def main():
 
     from api_pacifics.aplicacion import create_app
 
+    if args.host not in HOSTS_LOCALES and not args.public_origin:
+        parser.error("Para escuchar fuera de este equipo indica --public-origin (o PACIFICS_PUBLIC_ORIGIN).")
     try:
-        app = create_app(args.db, port=args.port)
+        app = create_app(args.db, port=args.port, public_origin=args.public_origin, proxy_hops=args.proxy_hops)
     except (OSError, sqlite3.Error, ValueError) as error:
         parser.error(str(error))
-    uvicorn.run(app, host="127.0.0.1", port=args.port, proxy_headers=False)
+    uvicorn.run(app, host=args.host, port=args.port, proxy_headers=False, server_header=False)
 
 
 if __name__ == "__main__":

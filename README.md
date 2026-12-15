@@ -43,4 +43,4 @@ El sitio se publica en Vercel. Los proyectos de Vercel usan `frontend` como «Ro
 
 ## Backend
 
-La consola V6 y su API se ejecutan en local con FastAPI y SQLite. La guía del backend explica cómo [instalar la consola](backend/README.md#levantar-la-consola), [crear cuentas de demo](backend/README.md#cuentas-temporales-para-la-demo-local) y [actualizar una copia existente](backend/README.md#actualizar-una-copia-existente).
+La consola V6 y su API usan FastAPI y SQLite. Se ejecutan en local o se publican como un contenedor de Docker con un disco permanente. La guía del backend explica cómo [instalar la consola](backend/README.md#levantar-la-consola), [crear cuentas de demo](backend/README.md#cuentas-temporales-para-la-demo-local), [actualizar una copia existente](backend/README.md#actualizar-una-copia-existente) y [publicarla](backend/README.md#publicar-la-consola).

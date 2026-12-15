@@ -1,0 +1,10 @@
+.venv/
+.pacifics-data/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+tests/
+requirements-dev.txt
+Dockerfile
+.dockerignore

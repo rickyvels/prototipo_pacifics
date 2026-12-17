@@ -8,14 +8,14 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 
 from ...configuracion import DIRECTORIO_PRESENTACION
-from ...dominio.cuentas import Account, LOGIN_WINDOW, SESSION_SECONDS
+from ...dominio.cuentas import FACTOR_WINDOW, LOGIN_WINDOW, SESSION_SECONDS, Account
 from ..solicitudes import (
     SESSION_COOKIE, client_address, current_account, read_body, require_account, require_origin, session_token,
 )
 
 
 CONSOLE_PATH = "/consola_pacifics.html"
-CONSOLE_HOME = f"{CONSOLE_PATH}#view=cloud"
+CONSOLE_HOME = f"{CONSOLE_PATH}#view=command"
 CONSOLE_ASSETS = {
     "/acceso_consola.css": "css/acceso_consola.css",
     "/espacio_consola.css": "css/espacio_consola.css",
@@ -24,14 +24,17 @@ CONSOLE_ASSETS = {
     "/consola/imagenes/mapa_globo.png": "imagenes/mapa_globo.png",
     **{
         f"/consola/{name}": f"css/{name}"
-        for name in ("estilos.css", "controles.css", "inventario.css", "animaciones/movimiento.css")
+        for name in (
+            "estilos.css", "controles.css", "inventario.css", "consola_v7.css", "animaciones/movimiento.css",
+        )
     },
     **{
         f"/consola/{name}": f"js/{name}"
         for name in (
             "estado.js", "componentes.js", "resumenes.js", "grafo.js", "decisiones.js",
             "simulacion.js", "busqueda.js", "hallazgos.js", "consola.js", "controles.js",
-            "inventario.js", "animaciones/transiciones.js", "animaciones/globo.js",
+            "inventario.js", "vistas_operacion.js", "vistas_respuesta.js", "vistas_gobernanza.js",
+            "vistas_cuenta.js", "vistas_core.js", "animaciones/transiciones.js", "animaciones/globo.js",
         )
     },
 }
@@ -41,15 +44,31 @@ ASSET_MEDIA_TYPES = {
     ".png": "image/png",
 }
 
+ROLE_NAMES = {"viewer": "Lectura", "analyst": "Analista", "admin": "Administración"}
+
 router = APIRouter(include_in_schema=False)
 OptionalAccount = Annotated[Account | None, Depends(current_account)]
 
 
-def login_page(request: Request, status=200, message=""):
+LOGIN_MESSAGES = {
+    "limited": (429, "Demasiados intentos. Espera un minuto."),
+    "invalid": (401, "Correo o contraseña incorrectos."),
+    "second-factor": (401, "Esta cuenta usa segundo factor. Escribe el código de tu app de autenticación "
+                           "o uno de tus códigos de recuperación."),
+    "invalid-code": (401, "Código incorrecto o ya utilizado."),
+    "factor-limited": (429, "Demasiados códigos incorrectos para esta cuenta. Espera 15 minutos."),
+}
+
+
+def login_page(request: Request, status=200, message="", *, email="", factor=False):
     page = request.app.state.login_template
     alert = f'<p role="alert">{escape(message)}</p>' if message else ""
-    headers = {"Retry-After": str(LOGIN_WINDOW)} if status == 429 else None
-    return HTMLResponse(page.replace("{{message}}", alert), status_code=status, headers=headers)
+    retry = FACTOR_WINDOW if "15 minutos" in message else LOGIN_WINDOW
+    headers = {"Retry-After": str(retry)} if status == 429 else None
+    page = (page.replace("{{message}}", alert)
+                .replace("{{email}}", escape(email, quote=True))
+                .replace("{{factor_open}}", " open" if factor else ""))
+    return HTMLResponse(page, status_code=status, headers=headers)
 
 
 @router.get("/login")
@@ -66,17 +85,20 @@ async def login(request: Request):
         form = parse_qs(body.decode("utf-8"), max_num_fields=4)
         email = form.get("email", [""])[0].strip().lower()
         password = form.get("password", [""])[0]
+        code = form.get("code", [""])[0]
     except ValueError:
         return login_page(request, 400, "Revisa el correo y la contraseña.")
-    if not email or len(email) > 254 or not 0 < len(password) <= 128:
+    if not email or len(email) > 254 or not 0 < len(password) <= 128 or len(code) > 32:
         return login_page(request, 400, "Revisa el correo y la contraseña.")
     accounts = request.app.state.accounts
     address = client_address(request)
-    result, token = await run_in_threadpool(accounts.sign_in, email, password, address, session_token(request))
-    if result == "limited":
-        return login_page(request, 429, "Demasiados intentos. Espera un minuto.")
-    if result == "invalid":
-        return login_page(request, 401, "Correo o contraseña incorrectos.")
+    result, token = await run_in_threadpool(
+        accounts.sign_in, email, password, address, session_token(request), code,
+    )
+    if result != "ok":
+        status, message = LOGIN_MESSAGES[result]
+        factor = result in {"second-factor", "invalid-code", "factor-limited"} or bool(code)
+        return login_page(request, status, message, email=email if factor else "", factor=factor)
     response = RedirectResponse(CONSOLE_HOME, status_code=303)
     response.set_cookie(
         SESSION_COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="strict",
@@ -101,9 +123,11 @@ def get_console(request: Request, account: OptionalAccount):
         return RedirectResponse("/login", status_code=303)
     before, after = request.app.state.console_template
     account_panel = (
-        f'<div class="console-account"><b>{escape(account.organization)}</b>'
-        f'<small>{escape(account.email)}</small>'
-        '<form action="/logout" method="post"><button type="submit">Cerrar sesión</button></form></div>'
+        f'<details class="account-menu"><summary class="account-chip">{escape(account.organization)}</summary>'
+        f'<div class="account-pop" role="group" aria-label="Tu cuenta"><b>{escape(account.email)}</b>'
+        f'<small>{escape(account.organization)} · {escape(ROLE_NAMES.get(account.role, account.role))}</small>'
+        '<button type="button" data-view="security">Mi seguridad</button>'
+        '<form action="/logout" method="post"><button type="submit">Cerrar sesión</button></form></div></details>'
     )
     return HTMLResponse(before + account_panel + after)
 

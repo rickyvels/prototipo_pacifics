@@ -2,11 +2,15 @@ const sessionRequired=Boolean(document.querySelector('meta[name="pacifics-access
 
 let allowedActions=[];
 
+// Cuenta con sesión y su registro de seguridad (solo con backend).
+let cuentaActual=null;
+let registroSeguridad=[];
+
 let assets=[{id:'A-01',name:'Internet',type:'Exposición',owner:'External',critical:'Media',source:'Inventario demo'},{id:'A-02',name:'api-pagos-staging',type:'API',owner:'Payments',critical:'Alta',source:'AWS demo'},{id:'A-03',name:'app-payments',type:'Aplicación',owner:'Payments',critical:'Alta',source:'Tenable demo'},{id:'A-04',name:'svc-payment',type:'Identidad',owner:'IAM',critical:'Alta',source:'AWS demo'},{id:'A-05',name:'payment-read-role',type:'Rol',owner:'IAM',critical:'Alta',source:'AWS demo'},{id:'A-06',name:'transactions-backup',type:'Datos',owner:'Data',critical:'Crítica',source:'AWS demo'},{id:'A-07',name:'internal-reports',type:'Aplicación',owner:'Analytics',critical:'Media',source:'Inventario demo'}];
 
 const findings=[['F-001','Endpoint con autenticación débil','api-pagos-staging','Alta','Alta','Informe de prueba ficticio'],['F-002','Dependencia desactualizada','app-payments','Media','Crítica','Tenable demo'],['F-003','Permisos de lectura amplios','payment-read-role','Alta','Crítica','AWS IAM demo'],['F-004','Configuración de registros incompleta','internal-reports','Media','Media','Inventario demo']];
 
-const edges=[['A-01','A-02','expuesto a','Inventario demo'],['A-02','A-03','ejecuta','Tenable demo'],['A-03','A-04','usa','AWS demo'],['A-04','A-05','asume','AWS IAM demo'],['A-05','A-06','lee','Política IAM ficticia']];
+const edges=[['A-01','A-02','expuesto a','Inventario demo'],['A-02','A-03','ejecuta','Tenable demo'],['A-03','A-04','usa','AWS demo'],['A-04','A-05','asume','AWS IAM demo'],['A-05','A-06','lee','Política IAM ficticia'],['A-02','A-04','usa','Variante de laboratorio · credencial directa']];
 
 const sources=[['AWS','Inventario e IAM'],['Tenable','Vulnerabilidades'],['Red Team','Hallazgos estructurados'],['SIEM / EDR','Eventos y detecciones']];
 
@@ -70,10 +74,16 @@ async function initialize() {
       location.replace('/login');
       return;
     }
+    if (response.status === 403) {
+      mostrarCambioObligatorio();
+      return;
+    }
     if (!response.ok) throw Error('No se pudo cargar la consola.');
     state = await response.json();
     assets = state.inventory;
     allowedActions = state.permissions;
+    cuentaActual = state.account;
+    registroSeguridad = state.securityLog || [];
     live = true;
     startConsole();
   } catch (error) {

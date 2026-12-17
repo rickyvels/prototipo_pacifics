@@ -39,9 +39,11 @@ Las cuentas se crean en el SQLite de cada equipo. Si ya existen en tu copia, ini
 
 Si el puerto 8000 ya está ocupado, agrega `--port 8001` al comando y abre la consola en ese puerto.
 
-Abre [Pacifics](http://127.0.0.1:8000/) e inicia sesión. Aparecerá **Resumen cloud**. Para probar el recorrido, entra a **Prioridad crítica**, inspecciona un hallazgo y pulsa **Ver activo en el grafo**. Al volver a Hallazgos se conservan el filtro y la selección.
+Abre [Pacifics](http://127.0.0.1:8000/) e inicia sesión. Aparecerá **Centro de mando**, con las dos rutas del escenario hacia `transactions-backup` y el punto de corte que comparten. Para probar el recorrido, pulsa **Investigar ruta**, revisa la evidencia de cada relación y sigue a **Remediación y verificación**: el plan R-001 se aprueba en **Decisión**, se compara en **Simulación** y se comprueba en **Verificación**.
 
-Desde **Resumen cloud**, **Activos críticos** abre **Inventario** con ese filtro aplicado. Pulsa **Limpiar filtros** y busca `api-pagos-staging` para abrir su ficha, consultar el hallazgo `F-001` o ver sus relaciones en el grafo.
+El menú agrupa las vistas en Operación, Investigación, Respuesta y Gobernanza. En **Seguridad cloud**, **Activos críticos** abre **Inventario de activos** con ese filtro aplicado. El selector de la barra superior cambia a **Core · Laboratorio**, que consulta `GET /api/v1/core/exposicion` y avisa que Core todavía no está configurado en esta consola.
+
+**Eficiencia operativa** usa datos ilustrativos y lo indica en la vista. **API, MCP y CLI** llama de verdad a la API con tu sesión; las respuestas de la CLI y del servidor MCP se calculan en el navegador porque aún no están publicados.
 
 | Rol | Qué puede hacer |
 | --- | --- |
@@ -101,11 +103,27 @@ Usa contraseñas nuevas, de al menos 12 caracteres. Las claves de ejemplo de la 
 
 La consola publicada sigue mostrando el escenario ficticio de Andina Pay: todavía no importa datos reales de un cliente.
 
+### Segundo factor y usuarios
+
+Cada persona activa su segundo factor en **Configuración → Mi seguridad** con cualquier app de autenticación (códigos TOTP de 6 cifras). Al activarlo recibe 10 códigos de recuperación de un solo uso. Con el segundo factor activo, el inicio de sesión pide el código en **Usar segundo factor o código de recuperación**. Tras 10 códigos incorrectos en 15 minutos, la cuenta espera antes de aceptar otro.
+
+Los administradores invitan personas desde **Configuración → Usuarios y accesos**. La consola no envía correos: muestra una contraseña temporal una sola vez y el administrador la comparte por un canal seguro. Quien entra con una contraseña temporal debe cambiarla antes de ver la consola. Desde la misma pantalla se cambia el rol, se desactiva una cuenta, se restablece su contraseña o se retira su segundo factor. Siempre queda al menos un administrador activo.
+
+Si el único administrador pierde su teléfono y sus códigos de recuperación, retira el segundo factor desde la pestaña **Shell**:
+
+```sh
+python sever.py reset-2fa persona@cliente.com
+```
+
+Los inicios de sesión, los cambios de contraseña, el segundo factor y la gestión de usuarios quedan en **Auditoría**, en la categoría **Accesos y cuentas**. Los administradores ven los de toda la organización; el resto de roles, solo los suyos.
+
+La clave de cada segundo factor se guarda en la base de SQLite sin cifrar, igual que el resto del estado. Protege el disco del servidor y sus copias de seguridad.
+
 ## Dónde está cada cosa
 
 | Ruta | Contenido |
 | --- | --- |
-| [`sever.py`](sever.py) | Arranque del servidor y comandos para preparar la base o crear cuentas. |
+| [`sever.py`](sever.py) | Arranque del servidor y comandos para preparar la base, crear cuentas o retirar un segundo factor. |
 | [`api_pacifics/http/`](api_pacifics/http/) | Rutas de FastAPI, validación de peticiones y control de sesión. |
 | [`api_pacifics/dominio/`](api_pacifics/dominio/) y [`api_pacifics/servicios/`](api_pacifics/servicios/) | Reglas del escenario y permisos para aplicar cada acción. |
 | [`api_pacifics/persistencia/`](api_pacifics/persistencia/) y [`migraciones/`](migraciones/) | Conexión, repositorios y esquema de SQLite. Los cambios del escenario guardan su auditoría en la misma transacción. |
@@ -128,4 +146,4 @@ Desde `backend/`, instala las dependencias de pruebas y ejecuta la suite:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las pruebas cubren el acceso, el aislamiento entre organizaciones, las decisiones concurrentes, la reversión de un cambio cuando falla su auditoría y la consola publicada detrás de un proxy con HTTPS. **Fuentes de datos**, el grafo y la verificación usan el escenario simulado de Andina Pay.
+Las pruebas cubren el acceso, el segundo factor y los códigos de recuperación, la contraseña temporal, la gestión de usuarios, el aislamiento entre organizaciones, las decisiones concurrentes, la reversión de un cambio cuando falla su auditoría y la consola publicada detrás de un proxy con HTTPS. **Conectores**, el grafo y la verificación usan el escenario simulado de Andina Pay.

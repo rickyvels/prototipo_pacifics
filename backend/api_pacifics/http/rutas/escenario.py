@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from ...dominio.escenario import MAX_LONGITUD_COMENTARIO, AccionEscenario
 from ...servicios.escenario import ServicioEscenario
-from ..solicitudes import ActiveAccount, RequestError, read_body, require_origin
+from ..solicitudes import ReadyAccount, RequestError, read_body, require_origin
 
 
 router = APIRouter(tags=["Escenario de demostración"])
@@ -38,12 +38,17 @@ EscenarioService = Annotated[ServicioEscenario, Depends(get_service)]
 
 
 @router.get("/api/state")
-def get_state(account: ActiveAccount, service: EscenarioService):
-    return service.consultar(account)
+def get_state(request: Request, account: ReadyAccount, service: EscenarioService):
+    accounts = request.app.state.accounts
+    return {
+        **service.consultar(account),
+        "account": accounts.profile(account),
+        "securityLog": accounts.security_log(account),
+    }
 
 
 @router.get("/api/v1/scenario/assets", response_model=list[ScenarioAsset])
-def get_inventory(account: ActiveAccount, service: EscenarioService):
+def get_inventory(account: ReadyAccount, service: EscenarioService):
     return service.inventario
 
 
@@ -59,7 +64,7 @@ async def parse_action(request: Request) -> ScenarioAction:
     "requestBody": {"required": True, "content": {"application/json": {"schema": ScenarioAction.model_json_schema()}}},
 })
 async def submit_action(
-    account: ActiveAccount,
+    account: ReadyAccount,
     service: EscenarioService,
     action: Annotated[ScenarioAction, Depends(parse_action)],
 ):
@@ -67,3 +72,14 @@ async def submit_action(
         tipo=action.type, valor=action.value, revision=action.revision, revisada=action.reviewed is True,
     )
     return await run_in_threadpool(service.ejecutar, account, command)
+
+
+@router.get("/api/v1/core/exposicion", tags=["PACIFICS Core"])
+def get_core_exposure(account: ReadyAccount):
+    """Prioridades de PACIFICS Core. Esta consola todavía no tiene Core conectado."""
+    return {
+        "estado": "sin_configurar",
+        "detalle": "PACIFICS Core no está configurado en esta consola.",
+        "organizacion": account.organization,
+        "prioridades": [],
+    }

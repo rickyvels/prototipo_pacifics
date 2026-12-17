@@ -8,7 +8,11 @@ from pathlib import Path
 from ..configuracion import DIRECTORIO_MIGRACIONES
 
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
+MIGRACIONES = (
+    (4, "004_esquema_base.sql"),
+    (5, "005_seguridad_cuentas.sql"),
+)
 MIGRATION_COMMAND = "python backend/sever.py migrate"
 
 
@@ -44,6 +48,7 @@ def migrate(path):
         version = schema_version(db)
         if version > SCHEMA_VERSION:
             raise ValueError(f"La base usa un esquema más reciente ({version}).")
-        if version < SCHEMA_VERSION:
-            db.executescript((DIRECTORIO_MIGRACIONES / "004_esquema_base.sql").read_text(encoding="utf-8"))
+        for destino, archivo in MIGRACIONES:
+            if schema_version(db) < destino:
+                db.executescript((DIRECTORIO_MIGRACIONES / archivo).read_text(encoding="utf-8"))
         return schema_version(db)

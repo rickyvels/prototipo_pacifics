@@ -261,7 +261,7 @@ function overview(){
     ['Activos del escenario',assets.length,'assets'],
     ['Hallazgos abiertos',openFindings,'findings'],
     ['Rutas a datos críticos',active,'paths'],
-    ['Verificaciones',state.verified?1:0,'remediation']
+    ['Verificaciones',state.verified?1:0,'verification']
   ];
   return `<div class="workspace-overview">
     <div class="heading"><div><h2>Inicio</h2><p>Escenario de prueba · Andina Pay</p></div></div>

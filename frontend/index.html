@@ -291,6 +291,55 @@
           </div>
         </section>
 
+        <!-- Antes vs. Con Pacifics: un CVE crítico en el día a día del SOC -->
+        <section class="sec" id="validacion" aria-labelledby="validacion-title">
+          <div class="sec-head reveal">
+            <div>
+              <p class="kicker">Closed is not the same as safer.</p>
+              <h2 class="h2" id="validacion-title">Deja de perder horas en escaneos manuales.<span class="dim">Valida qué está expuesto en minutos.</span></h2>
+            </div>
+            <p class="lead">Pacifics no es otro agente IA para el SOC. Es una capa de contexto y validación que conecta tus herramientas actuales para mostrarte —con evidencia y aprobación humana— qué activos están realmente afectados cuando sale una nueva vulnerabilidad.</p>
+          </div>
+
+          <div class="versus reveal">
+            <p class="versus__case"><span class="ico" data-icon="alert"></span>Ejemplo: sale una vulnerabilidad crítica en PHP</p>
+
+            <article class="versus__col" aria-labelledby="versus-antes">
+              <div class="versus__head">
+                <span class="versus__tag">Antes</span>
+                <h3 id="versus-antes">Validación manual</h3>
+              </div>
+              <ol class="versus__steps">
+                <li><span class="ico" data-icon="bug"></span><p>Aparece un nuevo CVE en PHP.</p></li>
+                <li><span class="ico" data-icon="radar"></span><p>El analista lanza escaneos manuales.</p></li>
+                <li><span class="ico" data-icon="upload"></span><p>Exporta listas de varias consolas.</p></li>
+                <li><span class="ico" data-icon="list"></span><p>Cruza los datos a mano para saber qué servidores o apps están afectados y con qué permisos.</p></li>
+              </ol>
+              <p class="versus__result versus__result--before"><span class="ico" data-icon="clock"></span>Horas perdidas antes de actuar.</p>
+            </article>
+
+            <article class="versus__col versus__col--after" aria-labelledby="versus-con">
+              <div class="versus__head">
+                <span class="versus__tag versus__tag--after">Con Pacifics</span>
+                <span class="status status--vision">Visión</span>
+                <h3 id="versus-con">Correlación + validación real</h3>
+              </div>
+              <ol class="versus__steps">
+                <li><span class="ico" data-icon="merge"></span><p>Correlaciona la telemetría de tu stack.<span class="versus__src"><span class="src">CrowdStrike</span><span class="src">Qualys</span><span class="src">Microsoft Entra ID</span><span class="src">BloodHound</span></span></p></li>
+                <li><span class="ico" data-icon="route"></span><p>Identifica al instante los activos afectados y sus rutas de ataque reales.</p></li>
+                <li><span class="ico" data-icon="file-check"></span><p>Valida el riesgo con evidencia de una emulación controlada y autorizada.<span class="versus__src"><span class="src">MITRE CALDERA</span></span></p></li>
+                <li><span class="ico" data-icon="users"></span><p>Tu equipo aprueba la remediación.<span class="versus__src"><span class="src">Aprobación humana</span></span></p></li>
+              </ol>
+              <p class="versus__result versus__result--after"><span class="ico" data-icon="shield-check"></span>Sin escaneos manuales repetitivos ni decisiones ciegas de una IA.</p>
+            </article>
+          </div>
+
+          <div class="versus__foot reveal">
+            <p><b>Estado actual.</b> La correlación automatizada con estas herramientas está en integración: Qualys está en desarrollo y CrowdStrike, Microsoft Entra ID, BloodHound y MITRE CALDERA son objetivos del roadmap. La IA ayuda a correlacionar y explicar; no reemplaza el criterio de tu equipo. Mientras tanto, la demo muestra con datos ficticios cómo se ven una ruta y su verificación.</p>
+            <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
+          </div>
+        </section>
+
         <!-- Problema -->
         <section class="sec" id="problema" aria-labelledby="problemas-title">
           <div class="sec-head reveal">

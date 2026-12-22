@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pacifics — Intelligent Security. Efficient by Design.</title>
-  <meta name="description" content="Pacifics es una startup de inteligencia de seguridad que conecta, correlaciona y analiza la información de seguridad que ya tienes para convertirla en contexto, rutas de ataque y prioridades accionables.">
+  <meta name="description" content="Pacifics cruza lo que ya saben tus herramientas de seguridad y te muestra qué sigue expuesto, con la evidencia de cada dato.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -12,17 +12,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/caso.css">
+  <script src="assets/js/idioma.js"></script>
+  <script src="assets/js/en-comun.js" defer></script>
+  <script src="assets/js/en-inicio.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/caso.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <!-- Barra de anuncio -->
-  <a class="announce" href="plataforma.html">
+  <a class="announce" href="caso-php.html">
     <span class="announce__dot announce__dot--new" aria-hidden="true"></span>
-    <span>Nuevo: recorre la plataforma en una demo interactiva con datos ficticios.</span>
-    <span class="announce__cta">Abrir la demo <span class="ico" data-icon="arrow"></span></span>
+    <span>Nuevo: un CVE crítico de PHP, del aviso a la comprobación.</span>
+    <span class="announce__cta">Recorrer el caso <span class="ico" data-icon="arrow"></span></span>
   </a>
 
   <!-- Header -->
@@ -51,6 +55,14 @@
               <span class="dropdown__icon"><span class="ico" data-icon="play"></span></span>
               <span><span class="dropdown__title">Demo interactiva</span><span class="dropdown__desc">Explora la consola con el caso ficticio de Andina Pay.</span></span>
             </a>
+            <a class="dropdown__link" href="#hoy">
+              <span class="dropdown__icon"><span class="ico" data-icon="check-circle"></span></span>
+              <span><span class="dropdown__title">Qué funciona hoy</span><span class="dropdown__desc">Lo que ya puedes probar y lo que todavía falta.</span></span>
+            </a>
+            <a class="dropdown__link" href="#herramientas">
+              <span class="dropdown__icon"><span class="ico" data-icon="plug"></span></span>
+              <span><span class="dropdown__title">Tus herramientas</span><span class="dropdown__desc">Qué aporta cada una y en qué estado está la conexión.</span></span>
+            </a>
             <a class="dropdown__link" href="#ia">
               <span class="dropdown__icon"><span class="ico" data-icon="bot"></span></span>
               <span><span class="dropdown__title">Seguridad de IA</span><span class="dropdown__desc">Agentes, herramientas e identidades: nuestra visión.</span></span>
@@ -63,6 +75,10 @@
             Casos de uso <span class="ico" data-icon="chevron"></span>
           </button>
           <div class="dropdown" id="dd-casos">
+            <a class="dropdown__link" href="caso-php.html">
+              <span class="dropdown__icon"><span class="ico" data-icon="bug"></span></span>
+              <span><span class="dropdown__title">Responder a un CVE crítico</span><span class="dropdown__desc">El caso de PHP completo, en cinco pasos.</span></span>
+            </a>
             <a class="dropdown__link" href="#casos">
               <span class="dropdown__icon"><span class="ico" data-icon="target"></span></span>
               <span><span class="dropdown__title">Priorizar parches</span><span class="dropdown__desc">Una lista corta de lo que forma parte de una ruta real.</span></span>
@@ -112,9 +128,12 @@
       </nav>
 
       <div class="header-actions">
-        <a class="breach-link" href="brecha.html"><span class="ico" data-icon="shield-alert"></span><span>¿Brecha?</span></a>
-        <a class="btn btn--outline" href="https://app.pacifics.in/">Comenzar</a>
-        <a class="btn btn--light" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
+        <div class="idioma" role="group" aria-label="Idioma">
+          <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--outline" href="plataforma.html">Ver la demo</a>
+        <a class="btn btn--light" href="registro.html?ref=cabecera">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
           <span class="ico ico--open" data-icon="menu"></span>
           <span class="ico ico--close" data-icon="close"></span>
@@ -130,6 +149,8 @@
         <a class="mobile-nav__link" href="#como-funciona">Cómo funciona</a>
         <a class="mobile-nav__link" href="#capacidades">Capacidades y estado</a>
         <a class="mobile-nav__link" href="plataforma.html">Demo interactiva</a>
+        <a class="mobile-nav__link" href="caso-php.html">El caso del CVE de PHP</a>
+        <a class="mobile-nav__link" href="#hoy">Qué funciona hoy</a>
         <a class="mobile-nav__link" href="#ia">Seguridad de IA</a>
       </div>
       <div class="mobile-nav__group">
@@ -141,9 +162,8 @@
         <a class="mobile-nav__link" href="#faq">Preguntas frecuentes</a>
       </div>
       <div class="mobile-nav__actions">
-        <a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
+        <a class="btn btn--light btn--lg" href="registro.html?ref=menu">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
         <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo interactiva</a>
-        <a class="btn btn--outline btn--lg" href="brecha.html" style="color:#ff9aa0"><span class="ico" data-icon="shield-alert"></span> ¿Brecha? Reportar incidente</a>
       </div>
   </div>
 
@@ -155,19 +175,16 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="container">
         <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>We pacify the chaos of security.</p>
-        <h1 class="hero__title" id="hero-title">
-          <span>Más allá de encontrar fallos.</span>
-          <span class="grad">Exponemos el camino real del atacante y cómo detenerlo.</span>
-        </h1>
+        <h1 class="hero__title" id="hero-title">Más allá de encontrar fallos.</h1>
         <p class="hero__lead">
-          Pacifics conecta, correlaciona y analiza la información de seguridad que ya tienes
-          —vulnerabilidades, activos, identidades y cloud— para convertirla en contexto,
-          rutas de ataque y prioridades que puedes explicar.
+          Pacifics cruza lo que ya saben tus herramientas de seguridad y te muestra
+          <span class="grad">qué sigue expuesto</span>, con la evidencia de cada dato.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
+          <a class="btn btn--light btn--lg" href="registro.html?ref=portada">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
           <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
         </div>
+        <p class="hero__nota">El registro son 11 preguntas cortas, unos 2 minutos.</p>
 
         <div class="hero__try">
           <p class="hero__try-title">Recorre Pacifics sin crear una cuenta.</p>
@@ -176,11 +193,10 @@
               <span class="ico" data-icon="play"></span> Abrir la demo interactiva
               <span class="pill__status">Datos ficticios</span>
             </a>
-            <button class="pill pill--mono" type="button" data-copy="https://app.pacifics.in" aria-label="Copiar la dirección de la consola">
-              https://app.pacifics.in
-              <span class="pill__copy ico" data-icon="copy"></span>
-            </button>
-            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+            <a class="pill" href="caso-php.html">
+              <span class="ico" data-icon="bug"></span> Recorrer el CVE de PHP
+              <span class="pill__status">CVE real</span>
+            </a>
           </div>
         </div>
       </div>
@@ -190,7 +206,7 @@
         <a class="console console--link" href="plataforma.html" aria-label="Abrir la demo interactiva. Vista previa de la consola con el caso ficticio Andina Pay: 3 fuentes conectadas, 214 entidades correlacionadas, 1.307 hallazgos y 1 ruta hacia datos críticos.">
           <div class="console__bar" aria-hidden="true">
             <span class="console__dots"><i></i><i></i><i></i></span>
-            <span class="console__url">app.pacifics.in/demo/andina-pay</span>
+            <span class="console__url">demo / andina-pay</span>
             <span class="console__live console__live--demo">Demo</span>
           </div>
           <div class="console__body" aria-hidden="true">
@@ -279,15 +295,15 @@
               <h2 class="trust__title" id="trust-title">Pensado para conectarse con <strong>las herramientas que ya utilizas.</strong></h2>
               <p class="trust__note">Pacifics no reemplaza tus herramientas: se ubica por encima de ellas como una capa de inteligencia. Primeros conectores en desarrollo: Tenable y Qualys. El resto son objetivos del roadmap.</p>
             </div>
-            <div><a class="btn btn--light btn--lg" href="demo.html">Reservar demo <span class="ico ico--arrow" data-icon="arrow"></span></a></div>
+            <div><a class="btn btn--light btn--lg" href="registro.html?ref=integraciones">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a></div>
           </div>
           <div class="trust__grid">
-            <div class="logo-card" data-names="Tenable:Vulnerabilidades · en desarrollo|Informes de pentest:Red Team|Jira:Tickets"><span class="logo-card__name">Tenable</span><span class="logo-card__cat">Vulnerabilidades · en desarrollo</span></div>
-            <div class="logo-card" data-names="Qualys:Vulnerabilidades · en desarrollo|Microsoft Entra ID:Identidad|ServiceNow:ITSM"><span class="logo-card__name">Qualys</span><span class="logo-card__cat">Vulnerabilidades · en desarrollo</span></div>
+            <div class="logo-card" data-names="Tenable:En desarrollo|Informes de pentest:Red Team|Jira:Tickets"><span class="logo-card__name">Tenable</span><span class="logo-card__cat">En desarrollo</span></div>
+            <div class="logo-card" data-names="Qualys:En desarrollo|Microsoft Entra ID:Identidad|ServiceNow:ITSM"><span class="logo-card__name">Qualys</span><span class="logo-card__cat">En desarrollo</span></div>
             <div class="logo-card" data-names="AWS:Cloud|Okta:Identidad|Slack:Colaboración"><span class="logo-card__name">AWS</span><span class="logo-card__cat">Cloud</span></div>
             <div class="logo-card" data-names="Azure:Cloud|CrowdStrike:EDR|GitHub:Código"><span class="logo-card__name">Azure</span><span class="logo-card__cat">Cloud</span></div>
             <div class="logo-card" data-names="Google Cloud:Cloud|Splunk:SIEM|GitLab:Código"><span class="logo-card__name">Google Cloud</span><span class="logo-card__cat">Cloud</span></div>
-            <div class="logo-card" data-names="MCP:Agentes de IA · en desarrollo|API:Integración · en desarrollo|CLI:Automatización · en desarrollo"><span class="logo-card__name">MCP</span><span class="logo-card__cat">Agentes de IA · en desarrollo</span></div>
+            <div class="logo-card" data-names="MCP:En desarrollo|API:En desarrollo|CLI:En desarrollo"><span class="logo-card__name">MCP</span><span class="logo-card__cat">En desarrollo</span></div>
           </div>
         </section>
 
@@ -295,14 +311,14 @@
         <section class="sec" id="validacion" aria-labelledby="validacion-title">
           <div class="sec-head reveal">
             <div>
-              <p class="kicker">Closed is not the same as safer.</p>
+              <p class="kicker">Closed is not the same as safer. <span class="status status--vision">Visión / Demo</span></p>
               <h2 class="h2" id="validacion-title">Deja de perder horas en escaneos manuales.<span class="dim">Valida qué está expuesto en minutos.</span></h2>
             </div>
-            <p class="lead">Pacifics no es otro agente IA para el SOC. Es una capa de contexto y validación que conecta tus herramientas actuales para mostrarte —con evidencia y aprobación humana— qué activos están realmente afectados cuando sale una nueva vulnerabilidad.</p>
+            <p class="lead">Pacifics no es otro agente IA para el SOC. Es una capa de contexto y validación que conecta tus herramientas actuales para mostrarte, con evidencia y aprobación humana, qué activos están realmente afectados cuando sale una nueva vulnerabilidad.</p>
           </div>
 
           <div class="versus reveal">
-            <p class="versus__case"><span class="ico" data-icon="alert"></span>Ejemplo: sale una vulnerabilidad crítica en PHP</p>
+            <p class="versus__case"><span class="ico" data-icon="alert"></span>Sale un CVE crítico de PHP. ¿Estamos expuestos?</p>
 
             <article class="versus__col" aria-labelledby="versus-antes">
               <div class="versus__head">
@@ -310,33 +326,143 @@
                 <h3 id="versus-antes">Validación manual</h3>
               </div>
               <ol class="versus__steps">
-                <li><span class="ico" data-icon="bug"></span><p>Aparece un nuevo CVE en PHP.</p></li>
-                <li><span class="ico" data-icon="radar"></span><p>El analista lanza escaneos manuales.</p></li>
-                <li><span class="ico" data-icon="upload"></span><p>Exporta listas de varias consolas.</p></li>
-                <li><span class="ico" data-icon="list"></span><p>Cruza los datos a mano para saber qué servidores o apps están afectados y con qué permisos.</p></li>
+                <li><span class="ico" data-icon="alert"></span><p>El analista lee el aviso y anota las versiones afectadas.<span class="versus__src"><span class="src">NVD</span><span class="src">Fabricante</span></span></p></li>
+                <li><span class="ico" data-icon="radar"></span><p>Lanza escaneos manuales y espera a que terminen.<span class="versus__src"><span class="src">Qualys o Tenable</span></span></p></li>
+                <li><span class="ico" data-icon="upload"></span><p>Descarga los resultados de cada consola.<span class="versus__src"><span class="src">CSV</span></span></p></li>
+                <li><span class="ico" data-icon="list"></span><p>Cruza IP, nombres, versiones y permisos, activo por activo.<span class="versus__src"><span class="src">Excel</span><span class="src">Scripts</span></span></p></li>
+                <li><span class="ico" data-icon="refresh"></span><p>Se aplica el parche y hay que volver a escanear.</p></li>
               </ol>
-              <p class="versus__result versus__result--before"><span class="ico" data-icon="clock"></span>Horas perdidas antes de actuar.</p>
+              <p class="versus__result versus__result--before"><span class="ico" data-icon="clock"></span>Horas perdidas antes de actuar. Y con el siguiente CVE, otra vez.</p>
             </article>
 
             <article class="versus__col versus__col--after" aria-labelledby="versus-con">
               <div class="versus__head">
                 <span class="versus__tag versus__tag--after">Con Pacifics</span>
-                <span class="status status--vision">Visión</span>
                 <h3 id="versus-con">Correlación + validación real</h3>
               </div>
               <ol class="versus__steps">
-                <li><span class="ico" data-icon="merge"></span><p>Correlaciona la telemetría de tu stack.<span class="versus__src"><span class="src">CrowdStrike</span><span class="src">Qualys</span><span class="src">Microsoft Entra ID</span><span class="src">BloodHound</span></span></p></li>
-                <li><span class="ico" data-icon="route"></span><p>Identifica al instante los activos afectados y sus rutas de ataque reales.</p></li>
-                <li><span class="ico" data-icon="file-check"></span><p>Valida el riesgo con evidencia de una emulación controlada y autorizada.<span class="versus__src"><span class="src">MITRE CALDERA</span></span></p></li>
-                <li><span class="ico" data-icon="users"></span><p>Tu equipo aprueba la remediación.<span class="versus__src"><span class="src">Aprobación humana</span></span></p></li>
+                <li><span class="ico" data-icon="bug"></span><p>Toma del aviso oficial las versiones y las condiciones para que se pueda explotar.<span class="versus__src"><span class="src">NVD</span></span></p></li>
+                <li><span class="ico" data-icon="merge"></span><p>Cruza tus fuentes y lista los activos afectados, aunque cada una los llame distinto.<span class="versus__src"><span class="src">Qualys</span><span class="src">CrowdStrike</span></span></p></li>
+                <li><span class="ico" data-icon="route"></span><p>Muestra la ruta de ataque: qué cuenta ejecuta el servicio y a qué datos llega.<span class="versus__src"><span class="src">Microsoft Entra ID</span><span class="src">BloodHound</span></span></p></li>
+                <li><span class="ico" data-icon="file-check"></span><p>Reúne evidencia con una emulación controlada y autorizada.<span class="versus__src"><span class="src">MITRE CALDERA</span></span></p></li>
+                <li><span class="ico" data-icon="users"></span><p>Tu equipo aprueba el cambio y Pacifics comprueba si el camino se cerró.<span class="versus__src"><span class="src">Aprobación humana</span></span></p></li>
               </ol>
-              <p class="versus__result versus__result--after"><span class="ico" data-icon="shield-check"></span>Sin escaneos manuales repetitivos ni decisiones ciegas de una IA.</p>
+              <p class="versus__result versus__result--after"><span class="ico" data-icon="shield-check"></span>Una lista corta con su evidencia. Sin escaneos repetitivos ni decisiones ciegas de una IA.</p>
             </article>
           </div>
 
           <div class="versus__foot reveal">
-            <p><b>Estado actual.</b> La correlación automatizada con estas herramientas está en integración: Qualys está en desarrollo y CrowdStrike, Microsoft Entra ID, BloodHound y MITRE CALDERA son objetivos del roadmap. La IA ayuda a correlacionar y explicar; no reemplaza el criterio de tu equipo. Mientras tanto, la demo muestra con datos ficticios cómo se ven una ruta y su verificación.</p>
-            <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
+            <p><b>Por qué dice «Visión / Demo».</b> La correlación automática todavía se está integrando. Hoy puedes recorrerla como simulación, con un CVE real y servidores ficticios. La IA solo ayuda a relacionar y a explicar; no reemplaza el criterio de tu equipo.</p>
+            <a class="btn btn--dark btn--lg" href="caso-php.html">Recorrer el caso <span class="ico ico--arrow" data-icon="arrow"></span></a>
+          </div>
+        </section>
+
+        <!-- El caso: CVE-2024-4577 en seis servidores -->
+        <section class="sec" id="caso-php" aria-labelledby="caso-php-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="caso-php-title">Un CVE, seis servidores,<span class="dim">una sola tabla.</span></h2>
+            <p class="lead">CVE-2024-4577 permite ejecutar código en servidores Windows con Apache y PHP-CGI. El CVE es real. Andina Pay, sus servidores y las respuestas de las herramientas son inventados.</p>
+          </div>
+
+          <dl class="hechos reveal">
+            <div><dt>Gravedad</dt><dd>CVSS 9.8<small>Ejecuta código sin iniciar sesión</small></dd></div>
+            <div><dt>Explotación</dt><dd>Conocida<small>En el catálogo KEV de CISA desde el 12 de junio de 2024</small></dd></div>
+            <div><dt>Condición</dt><dd>PHP en Windows<small>Con PHP-CGI en uso o accesible desde Apache</small></dd></div>
+            <div><dt>Fuente</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4577" target="_blank" rel="noopener">NVD</a><small>8.1 &lt; 8.1.29 · 8.2 &lt; 8.2.20 · 8.3 &lt; 8.3.8 y ramas sin soporte</small></dd></div>
+          </dl>
+
+          <p class="recuento reveal"><b class="recuento--afectado">3 afectados</b><span>1 por validar</span><span>2 no afectados</span></p>
+          <div class="servidores reveal" data-servidores></div>
+
+          <div class="ticket reveal">
+            <div class="ticket__texto">
+              <h3 class="h3">El ticket está cerrado.<span class="dim">El camino, no.</span></h3>
+              <p class="lead">El escáner confirmó el parche de web-clientes-01 y el ticket se cerró. Pero web-promos-02 usa la misma cuenta, nunca estuvo en el escaneo y desde ahí se sigue llegando a los datos de clientes.</p>
+              <a class="btn btn--light btn--lg" href="caso-php.html">Seguir el caso hasta el final <span class="ico ico--arrow" data-icon="arrow"></span></a>
+            </div>
+            <div class="mapa" data-mapa="parche"></div>
+          </div>
+        </section>
+
+        <!-- Herramientas y estado de cada conexión -->
+        <section class="sec" id="herramientas" aria-labelledby="herramientas-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="herramientas-title">Tus herramientas se quedan.<span class="dim">Pacifics relaciona sus respuestas.</span></h2>
+            <p class="lead">Cada una responde bien su parte. Lo que falta es unir el hallazgo con el servidor, la cuenta que lo ejecuta y los datos que hay detrás.</p>
+          </div>
+
+          <table class="tabla herramientas reveal">
+            <thead>
+              <tr><th scope="col">Herramienta</th><th scope="col">Lo que ya sabe</th><th scope="col">Para qué lo usa Pacifics</th><th scope="col">Conexión</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Qualys, Tenable</th>
+                <td data-rotulo="Lo que ya sabe">Qué vulnerabilidades hay en lo que escanea</td>
+                <td data-rotulo="Para qué lo usa Pacifics">Unir cada hallazgo con el servidor, la cuenta y los datos</td>
+                <td data-rotulo="Conexión"><span class="status status--dev">En desarrollo</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CrowdStrike</th>
+                <td data-rotulo="Lo que ya sabe">Qué corre en cada equipo y con qué usuario</td>
+                <td data-rotulo="Para qué lo usa Pacifics">Encontrar servidores que el escáner no cubre</td>
+                <td data-rotulo="Conexión"><span class="status status--plan">Planificado</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Microsoft Entra ID</th>
+                <td data-rotulo="Lo que ya sabe">Qué cuentas hay y a qué grupos pertenecen</td>
+                <td data-rotulo="Para qué lo usa Pacifics">Seguir los grupos de la cuenta que ejecuta el servicio</td>
+                <td data-rotulo="Conexión"><span class="status status--plan">Planificado</span></td>
+              </tr>
+              <tr>
+                <th scope="row">BloodHound</th>
+                <td data-rotulo="Lo que ya sabe">Las relaciones de privilegio del directorio</td>
+                <td data-rotulo="Para qué lo usa Pacifics">Completar el camino con esas relaciones</td>
+                <td data-rotulo="Conexión"><span class="status status--plan">Planificado</span></td>
+              </tr>
+              <tr>
+                <th scope="row">MITRE CALDERA</th>
+                <td data-rotulo="Lo que ya sabe">Cómo emular técnicas de ataque de forma controlada</td>
+                <td data-rotulo="Para qué lo usa Pacifics">Probar, con autorización, si un camino se puede recorrer de verdad</td>
+                <td data-rotulo="Conexión"><span class="status status--plan">Planificado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Qué funciona hoy -->
+        <section class="sec" id="hoy" aria-labelledby="hoy-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="hoy-title">Qué funciona hoy<span class="dim">y qué falta.</span></h2>
+            <p class="lead">Preferimos decírtelo aquí a que lo descubras en la demo.</p>
+          </div>
+          <div class="hoy reveal">
+            <div>
+              <h3><span class="status status--impl">Se puede probar</span>Con datos de ejemplo</h3>
+              <ul>
+                <li><a href="caso-php.html">El caso de PHP completo, del aviso a la comprobación</a></li>
+                <li><a href="plataforma.html">La demo interactiva de la consola</a></li>
+                <li>Una consola con organizaciones separadas, roles y segundo factor. Todavía no es pública: la enseñamos en una llamada</li>
+                <li>El registro de quién hizo cada cosa y cuándo</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span class="status status--dev">En desarrollo</span>Lo que construimos ahora</h3>
+              <ul>
+                <li>Leer hallazgos de Qualys y Tenable</li>
+                <li>Reconocer el mismo servidor con nombres distintos</li>
+                <li>API para tus propias integraciones</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span class="status status--plan">Planificado</span>Lo que viene después</h3>
+              <ul>
+                <li>Cuentas y grupos de Entra ID</li>
+                <li>Buscar caminos sobre datos reales</li>
+                <li>Explicaciones con IA a partir de la evidencia</li>
+                <li>CrowdStrike, BloodHound y MITRE CALDERA</li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -500,7 +626,7 @@
               <span class="stmt__num">01</span>
               <div>
                 <span class="stmt__label">CONNECT · Conectar</span>
-                <p class="stmt__text">Trae los datos que <span class="hl hl--blue">ya existen</span> —escáneres, inventarios, cloud, identidades y pentests— con <span class="hl hl--green">acceso de solo lectura.</span></p>
+                <p class="stmt__text">Trae los datos que <span class="hl hl--blue">ya existen</span> (escáneres, inventarios, cloud, identidades y pentests) con <span class="hl hl--green">acceso de solo lectura.</span></p>
               </div>
             </div>
             <div class="stmt reveal">
@@ -621,7 +747,7 @@
               <li class="chain__node chain__node--end"><span class="chain__name">Datos de transacciones</span><span class="src">Etiquetas AWS</span></li>
             </ol>
             <div class="callout__foot">
-              <p>Con una sola corrección —reducir el rol— la ruta ya no alcanza los datos. Tras reingestar, Pacifics verifica que la ruta desapareció y lo registra como evidencia de reducción de riesgo.</p>
+              <p>Con una sola corrección, reducir el rol, la ruta ya no alcanza los datos. Tras reingestar, Pacifics verifica que la ruta desapareció y lo registra como evidencia de reducción de riesgo.</p>
               <a class="btn btn--light btn--lg" href="plataforma.html">Recorre el caso en la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
             </div>
           </div>
@@ -749,7 +875,7 @@
           <div class="split reveal">
             <div>
               <h2 class="h2" id="casos-title">Para equipos que<span class="dim">no pueden permitirse más ruido.</span></h2>
-              <p class="lead">Segmentos que estamos validando con organizaciones piloto. Los beneficios describen lo que la propuesta busca generar.</p>
+              <p class="lead">Segmentos que queremos validar con organizaciones piloto. Los beneficios describen lo que la propuesta busca generar.</p>
             </div>
             <div class="acc" data-single>
               <div class="acc__item is-open">
@@ -893,7 +1019,7 @@
           <div class="split split--top reveal">
             <div>
               <h3 class="h3">Lo que queremos hacer distinto.<span class="dim">Hipótesis, no promesas.</span></h3>
-              <p class="lead">Los grandes proveedores ya avanzan hacia la gestión de exposición y las rutas de ataque. Nuestra diferencia no puede ser que «nadie lo hace»: son hipótesis que validamos con clientes piloto. Hasta entonces, no afirmamos superioridad sobre nadie.</p>
+              <p class="lead">Los grandes proveedores ya avanzan hacia la gestión de exposición y las rutas de ataque. Nuestra diferencia no puede ser que «nadie lo hace»: son hipótesis que queremos validar con clientes piloto. Hasta entonces, no afirmamos superioridad sobre nadie.</p>
             </div>
             <div class="points">
               <div class="point"><h3><span class="ico" data-icon="scale"></span>Neutralidad</h3><p>Una capa que no depende de un único proveedor de escaneo, endpoint o cloud.</p></div>
@@ -913,7 +1039,7 @@
           </div>
           <div class="principles reveal">
             <div class="principle"><span class="ico" data-icon="eye-off"></span><h3>Minimizar lo que se recolecta</h3><p>Solo los campos necesarios, con retención limitada.</p></div>
-            <div class="principle"><span class="ico" data-icon="lock"></span><h3>Cifrado de extremo a extremo</h3><p>TLS en tránsito y cifrado en reposo, con rotación de claves.</p></div>
+            <div class="principle"><span class="ico" data-icon="lock"></span><h3>Cifrado en tránsito y en reposo</h3><p>TLS en cada conexión y datos cifrados en disco, con rotación de claves.</p></div>
             <div class="principle"><span class="ico" data-icon="user"></span><h3>Identidades robustas</h3><p>Segundo factor, sesiones acotadas y roles por organización.</p></div>
             <div class="principle"><span class="ico" data-icon="key"></span><h3>Mínimo privilegio</h3><p>Integraciones de solo lectura siempre que sea posible.</p></div>
             <div class="principle"><span class="ico" data-icon="file-check"></span><h3>Auditoría y trazabilidad</h3><p>Quién, qué y cuándo; y de qué fuente viene cada dato.</p></div>
@@ -992,8 +1118,16 @@
                 <div class="acc__panel"><div><p>Una startup de inteligencia de seguridad que conecta, correlaciona y analiza información de seguridad para producir contexto y prioridades accionables.</p></div></div>
               </div>
               <div class="acc__item">
+                <button class="acc__btn" type="button" aria-expanded="false">¿Es un SOC o un agente de IA? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Ninguno de los dos. Un SOC vigila lo que está pasando y responde. Pacifics trabaja antes: qué está expuesto hoy y hasta dónde se podría llegar desde ahí. La IA ayuda a relacionar datos y a explicarlos; las decisiones las toma tu equipo.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__btn" type="button" aria-expanded="false">¿En qué se diferencia de Qualys, Tenable One o BloodHound? <span class="ico" data-icon="plus"></span></button>
+                <div class="acc__panel"><div><p>Los grandes proveedores ya ofrecen rutas de ataque, y lo hacen bien dentro de su plataforma. BloodHound es excelente en el directorio. Apostamos por unir lo que ve cada uno sin depender de un solo fabricante, y por comprobar que el camino se cerró, no solo el ticket. Es una hipótesis que queremos validar con pilotos.</p></div></div>
+              </div>
+              <div class="acc__item">
                 <button class="acc__btn" type="button" aria-expanded="false">¿Reemplaza mis herramientas actuales? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>No. Pacifics se ubica por encima de ellas como una capa de inteligencia: aprovecha lo que ya tienes —escáneres, cloud, identidades, pentests y monitoreo— y lo pone en relación.</p></div></div>
+                <div class="acc__panel"><div><p>No. Pacifics se ubica por encima de ellas como una capa de inteligencia: aprovecha lo que ya tienes (escáneres, cloud, identidades, pentests y monitoreo) y lo pone en relación.</p></div></div>
               </div>
               <div class="acc__item">
                 <button class="acc__btn" type="button" aria-expanded="false">¿Qué está disponible hoy? <span class="ico" data-icon="plus"></span></button>
@@ -1013,7 +1147,7 @@
               </div>
               <div class="acc__item">
                 <button class="acc__btn" type="button" aria-expanded="false">¿Puedo ser cliente piloto? <span class="ico" data-icon="plus"></span></button>
-                <div class="acc__panel"><div><p>Sí. Buscamos organizaciones, especialmente en Latinoamérica, que quieran validar la plataforma con nosotros. Reserva una demo y cuéntanos tu caso.</p></div></div>
+                <div class="acc__panel"><div><p>Sí. Buscamos organizaciones, especialmente en Latinoamérica, que quieran validar la plataforma con nosotros. Elegimos un caso que ya resolviste a mano, lo reconstruimos juntos y comparamos el resultado y el trabajo que te habría ahorrado.</p></div></div>
               </div>
             </div>
           </div>
@@ -1026,7 +1160,7 @@
             <p>No queremos agregar más ruido a la ciberseguridad. Queremos transformar la complejidad en inteligencia, contexto y eficiencia. Buscamos organizaciones piloto.</p>
           </div>
           <div class="closing__ctas">
-            <a class="btn btn--light btn--lg" href="demo.html">Ser cliente piloto <span class="ico ico--arrow" data-icon="arrow"></span></a>
+            <a class="btn btn--light btn--lg" href="registro.html?ref=cierre">Ser cliente piloto <span class="ico ico--arrow" data-icon="arrow"></span></a>
             <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
           </div>
         </section>
@@ -1051,6 +1185,7 @@
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><a href="#capacidades">Capacidades</a></li>
             <li><a href="plataforma.html">Demo interactiva</a></li>
+            <li><a href="caso-php.html">El caso del CVE de PHP</a></li>
             <li><a href="#ia">Seguridad de IA</a></li>
             <li><a href="#roadmap">Roadmap</a></li>
           </ul>
@@ -1060,16 +1195,14 @@
           <ul class="footer__list">
             <li><a href="#empresa">Sobre Pacifics</a></li>
             <li><a href="#confianza">Confianza</a></li>
-            <li><a href="demo.html">Reservar demo</a></li>
-            <li><a href="brecha.html">¿Brecha?</a></li>
+            <li><a href="#hoy">Qué funciona hoy</a></li>
+            <li><a href="registro.html?ref=pie">Registrarme</a></li>
           </ul>
         </div>
         <div>
           <h3 class="footer__heading">Legal</h3>
           <ul class="footer__list">
-            <li><a href="#">Términos</a></li>
-            <li><a href="#">Privacidad</a></li>
-            <li><a href="#">Cookies</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
           </ul>
         </div>
       </div>

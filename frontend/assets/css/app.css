@@ -17,8 +17,12 @@
   display: inline-block; margin-right: 8px; padding: 1px 6px; border-radius: 4px;
   background: #061424; color: #c5e0fd; font-family: var(--mono); font-size: 11px; font-weight: 500;
 }
-.demo-banner__links { display: flex; gap: 16px; white-space: nowrap; }
-.demo-banner__links a, .demo-banner__links button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: #061424; }
+.demo-banner__links { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.demo-banner__links > a, .demo-banner__links > button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: #061424; }
+.demo-banner .idioma { border-color: rgba(6, 20, 36, .4); }
+.demo-banner .idioma button { color: #061424; }
+.demo-banner .idioma button:hover { background: rgba(6, 20, 36, .1); }
+.demo-banner .idioma button[aria-pressed="true"] { background: #061424; color: #fff; }
 
 /* ---- Estructura ---- */
 .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: calc(100vh - 40px); }
@@ -273,6 +277,7 @@
 .chain__node.is-broken .chain__name { text-decoration: line-through; }
 .chain__node--fixed { background: #06150f; }
 .chain__node--fixed::after { content: "Corregido"; }
+:lang(en) .chain__node--fixed::after { content: "Fixed"; }
 @media (min-width: 961px) { .chain--h.chain--3 { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---- Remediación ---- */

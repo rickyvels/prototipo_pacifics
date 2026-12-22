@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Pacifics — interacciones del sitio (prototipo, sin dependencias)
+   Pacifics — interacciones del sitio (sin dependencias)
    ========================================================================== */
 (() => {
   "use strict";
 
+  const { t, numero, traducir } = window.Pacifics;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,7 +93,7 @@
     });
   };
   renderIcons();
-  window.Pacifics = { renderIcons, ICONS };
+  Object.assign(window.Pacifics, { renderIcons, ICONS });
 
   /* ------------------------------------------------------------------------
      Header: borde al hacer scroll
@@ -160,6 +161,7 @@
     document.documentElement.classList.toggle("menu-open", willOpen);
     menuBtn.setAttribute("aria-expanded", String(willOpen));
     menuBtn.setAttribute("aria-label", willOpen ? "Cerrar menú" : "Abrir menú");
+    traducir(menuBtn);
     mobileNav.inert = !willOpen;
   }
   if (menuBtn && mobileNav) {
@@ -168,33 +170,6 @@
     $$("a", mobileNav).forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
     window.addEventListener("resize", () => { if (window.innerWidth > 960) toggleMenu(false); });
   }
-
-  /* ------------------------------------------------------------------------
-     Copiar URL
-     ------------------------------------------------------------------------ */
-  $$("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); } catch { /* sin soporte */ }
-        ta.remove();
-      }
-      const icon = $(".pill__copy", btn);
-      btn.classList.add("is-copied");
-      if (icon) { icon.dataset.icon = "check"; icon.innerHTML = ""; renderIcons(btn); }
-      const status = $("#copy-status");
-      if (status) status.textContent = "Copiado al portapapeles";
-      setTimeout(() => {
-        btn.classList.remove("is-copied");
-        if (icon) { icon.dataset.icon = "copy"; icon.innerHTML = ""; renderIcons(btn); }
-        if (status) status.textContent = "";
-      }, 1800);
-    });
-  });
 
   /* ------------------------------------------------------------------------
      Tarjetas de integraciones que rotan
@@ -212,6 +187,7 @@
           i = (i + 1) % names.length;
           nameEl.textContent = names[i][0];
           catEl.textContent = names[i][1] || "";
+          traducir(card);
           card.classList.remove("is-swapping");
         }, 450);
         setTimeout(tick, 4200);
@@ -226,37 +202,55 @@
     vulns: {
       name: "Vulnerabilidades",
       desc: "Resultados de escáneres como Tenable y Qualys. La severidad técnica es el punto de partida, no la prioridad final.",
-      msg: "Tenable reporta <b>1.284 hallazgos</b>. Solo <b>3 forman parte de una ruta</b> hacia datos críticos, y uno de ellos es de severidad media en <b>api-pagos-staging</b>.<br><br><b>¿Vemos la ruta y su evidencia?</b>",
+      msg: {
+        es: "Tenable reporta <b>1.284 hallazgos</b>. Solo <b>3 forman parte de una ruta</b> hacia datos críticos, y uno de ellos es de severidad media en <b>api-pagos-staging</b>.<br><br><b>¿Vemos la ruta y su evidencia?</b>",
+        en: "Tenable reports <b>1,284 findings</b>. Only <b>3 are part of a path</b> to critical data, and one of them is a medium-severity finding on <b>api-pagos-staging</b>.<br><br><b>Shall we look at the path and its evidence?</b>"
+      },
       actions: ["Ver ruta", "Ver evidencia"]
     },
     assets: {
       name: "Activos",
       desc: "Inventarios con nombres distintos para la misma cosa. La correlación los resuelve como una sola entidad.",
-      msg: "Resolví <b>10.0.4.21</b> (escáner), <b>i-0a7f3c2e</b> (cloud) y <b>api.pagos-stg</b> (pentest) como una sola entidad: <b>api-pagos-staging</b>.<br><br>Está expuesta a internet mediante un balanceador.",
+      msg: {
+        es: "Resolví <b>10.0.4.21</b> (escáner), <b>i-0a7f3c2e</b> (cloud) y <b>api.pagos-stg</b> (pentest) como una sola entidad: <b>api-pagos-staging</b>.<br><br>Está expuesta a internet mediante un balanceador.",
+        en: "I resolved <b>10.0.4.21</b> (scanner), <b>i-0a7f3c2e</b> (cloud) and <b>api.pagos-stg</b> (pentest) as a single entity: <b>api-pagos-staging</b>.<br><br>It is exposed to the internet through a load balancer."
+      },
       actions: ["Ver entidad", "Ver relaciones"]
     },
     identity: {
       name: "Identidades",
       desc: "Roles, cuentas de servicio y permisos: quién puede llegar a cada activo crítico, y por qué camino.",
-      msg: "El rol <b>rol-pagos-exec</b> de api-pagos-staging puede leer un bucket con <b>exportaciones de transacciones</b>. Es más permiso del que el servicio necesita.<br><br><b>¿Propongo una reducción de privilegio?</b>",
+      msg: {
+        es: "El rol <b>rol-pagos-exec</b> de api-pagos-staging puede leer un bucket con <b>exportaciones de transacciones</b>. Es más permiso del que el servicio necesita.<br><br><b>¿Propongo una reducción de privilegio?</b>",
+        en: "The <b>rol-pagos-exec</b> role on api-pagos-staging can read a bucket with <b>transaction exports</b>. That is more access than the service needs.<br><br><b>Shall I propose a privilege reduction?</b>"
+      },
       actions: ["Proponer", "Ver permisos"]
     },
     cloud: {
       name: "Cloud",
       desc: "Recursos, configuraciones y etiquetas cloud: qué está expuesto y qué datos contiene cada almacén.",
-      msg: "La configuración muestra que <b>api-pagos-staging</b> está publicada en internet a través de <b>alb-public-stg</b>, y que su rol alcanza <b>s3://andina-exports-tx</b>.<br><br>Cada relación queda registrada con su fuente.",
+      msg: {
+        es: "La configuración muestra que <b>api-pagos-staging</b> está publicada en internet a través de <b>alb-public-stg</b>, y que su rol alcanza <b>s3://andina-exports-tx</b>.<br><br>Cada relación queda registrada con su fuente.",
+        en: "The configuration shows that <b>api-pagos-staging</b> is published to the internet through <b>alb-public-stg</b>, and that its role reaches <b>s3://andina-exports-tx</b>.<br><br>Every relationship is recorded with its source."
+      },
       actions: ["Ver grafo", "Ver evidencia"]
     },
     redteam: {
       name: "Red Team",
       desc: "Hallazgos de pentests y evaluaciones ofensivas que dejan de ser un PDF y se vinculan a activos e identidades.",
-      msg: "El último pentest había señalado un <b>endpoint de la API de pagos sin autenticación adecuada</b>. Ese hallazgo quedó vinculado a la entidad y a su ruta.<br><br><b>¿Vemos cómo cambia la prioridad?</b>",
+      msg: {
+        es: "El último pentest había señalado un <b>endpoint de la API de pagos sin autenticación adecuada</b>. Ese hallazgo quedó vinculado a la entidad y a su ruta.<br><br><b>¿Vemos cómo cambia la prioridad?</b>",
+        en: "The last pentest flagged a <b>payments API endpoint without proper authentication</b>. That finding is now linked to the entity and its path.<br><br><b>Shall we see how the priority changes?</b>"
+      },
       actions: ["Ver prioridad", "Ver hallazgo"]
     },
     blueteam: {
       name: "Blue Team",
       desc: "Alertas de SIEM y EDR que ganan contexto de activo, identidad y rutas conocidas en el momento del triaje.",
-      msg: "Llegó una alerta de <b>inicio de sesión inusual</b> sobre una cuenta que puede alcanzar un sistema crítico y que, según una evaluación previa, <b>no tiene segundo factor</b>.<br><br>Subí su prioridad y adjunté el contexto.",
+      msg: {
+        es: "Llegó una alerta de <b>inicio de sesión inusual</b> sobre una cuenta que puede alcanzar un sistema crítico y que, según una evaluación previa, <b>no tiene segundo factor</b>.<br><br>Subí su prioridad y adjunté el contexto.",
+        en: "An <b>unusual sign-in</b> alert arrived for an account that can reach a critical system and that, according to an earlier assessment, <b>has no second factor</b>.<br><br>I raised its priority and attached the context."
+      },
       actions: ["Asignar", "Ver contexto"]
     }
   };
@@ -322,19 +316,18 @@
       const s = SOURCES[key];
       msgEl.classList.add("is-fading");
       setTimeout(() => {
-        msgEl.innerHTML = s.msg;
-        actionsEl.innerHTML = s.actions.map((t) => `<span>${t}</span>`).join("");
+        msgEl.innerHTML = t(s.msg);
+        actionsEl.innerHTML = s.actions.map((accion) => `<span>${t(accion)}</span>`).join("");
         msgEl.classList.remove("is-fading");
       }, reduceMotion ? 0 : 200);
-      descName.textContent = s.name;
-      descText.textContent = s.desc;
+      descName.textContent = t(s.name);
+      descText.textContent = t(s.desc);
       highlight();
       if (focus) sourceBtns.find((b) => b.dataset.source === key)?.focus();
     };
 
     sourceBtns.forEach((b) => b.addEventListener("click", () => select(b.dataset.source)));
-    select(active);
-    draw();
+    document.addEventListener("idioma", () => { select(active); draw(); });
     if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(stage);
     else window.addEventListener("resize", draw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
@@ -392,23 +385,25 @@
   /* ------------------------------------------------------------------------
      Consola: contadores y barras al entrar en pantalla
      ------------------------------------------------------------------------ */
-  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const animateConsole = (consoleEl) => {
     $$("[data-count]", consoleEl).forEach((el) => {
       const target = parseInt(el.dataset.count, 10);
-      if (reduceMotion) { el.textContent = fmt(target); return; }
+      if (reduceMotion) { el.textContent = numero(target); return; }
       const start = performance.now();
       const dur = 1100;
       const step = (now) => {
         const t = Math.min(1, (now - start) / dur);
         const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = fmt(Math.round(target * eased));
+        el.textContent = numero(Math.round(target * eased));
         if (t < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     });
     $$(".sev__fill", consoleEl).forEach((el) => (el.style.width = el.dataset.width));
   };
+
+  document.addEventListener("idioma", () =>
+    $$(".console [data-count]").forEach((el) => { el.textContent = numero(el.dataset.count); }));
 
   /* ------------------------------------------------------------------------
      Aparición al hacer scroll
@@ -451,7 +446,7 @@
           card.hidden = !on;
           if (on) shown++;
         });
-        if (status) status.textContent = `${shown} capacidades visibles`;
+        if (status) status.textContent = t("{n} capacidades visibles", { n: shown });
       });
     });
   });
@@ -482,74 +477,4 @@
       bar.addEventListener("blur", hide);
     });
   });
-
-  /* ------------------------------------------------------------------------
-     Formularios (demo multipaso y reporte de incidente)
-     Prototipo: no se envía nada a ningún servidor.
-     ------------------------------------------------------------------------ */
-  const validateFields = (scope) => {
-    let ok = true;
-    let first;
-    $$("[required]", scope).forEach((field) => {
-      const valid = field.checkValidity();
-      field.setAttribute("aria-invalid", String(!valid));
-      if (!valid && !first) first = field;
-      ok = ok && valid;
-    });
-    const err = $(".form__error", scope);
-    if (err) err.hidden = ok;
-    if (first) first.focus();
-    return ok;
-  };
-
-  $$("form[data-steps]").forEach((form) => {
-    const steps = $$(".form__step", form);
-    const bars = $$(".progress__bars i");
-    const label = $(".progress__step-label");
-    const count = $(".progress__count");
-    let current = 0;
-    const show = (i) => {
-      steps.forEach((s, idx) => (s.hidden = idx !== i));
-      bars.forEach((b, idx) => b.classList.toggle("is-done", idx <= i));
-      if (label) label.textContent = steps[i].dataset.label || "";
-      if (count) count.textContent = `Paso ${i + 1} de ${steps.length}`;
-      current = i;
-      const firstInput = $("input, select, textarea", steps[i]);
-      if (firstInput && i > 0) firstInput.focus();
-    };
-    form.addEventListener("click", (e) => {
-      const next = e.target.closest("[data-next]");
-      const back = e.target.closest("[data-back]");
-      if (next) { e.preventDefault(); if (validateFields(steps[current])) show(current + 1); }
-      if (back) { e.preventDefault(); show(current - 1); }
-    });
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!validateFields(steps[current])) return;
-      finish(form);
-    });
-    show(0);
-  });
-
-  $$("form[data-single]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!validateFields(form)) return;
-      finish(form);
-    });
-  });
-
-  function finish(form) {
-    const done = document.getElementById(form.dataset.done);
-    if (!done) return;
-    form.hidden = true;
-    const progress = $(".progress");
-    if (progress) progress.hidden = true;
-    done.hidden = false;
-    done.focus();
-  }
-
-  $$("input, select, textarea").forEach((f) =>
-    f.addEventListener("input", () => { if (f.getAttribute("aria-invalid") === "true" && f.checkValidity()) f.setAttribute("aria-invalid", "false"); })
-  );
 })();

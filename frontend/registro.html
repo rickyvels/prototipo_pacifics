@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro — Pacifics</title>
+  <meta name="description" content="Cuéntanos en 2 minutos cómo gestiona tu equipo las vulnerabilidades y regístrate para probar Pacifics.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/registro.css">
+  <script src="assets/js/idioma.js"></script>
+  <script src="assets/js/en-comun.js" defer></script>
+  <script src="assets/js/en-registro.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/registro-preguntas.js" defer></script>
+  <script src="assets/js/registro-envio.js" defer></script>
+  <script src="assets/js/registro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="container focus-page__top">
+    <a class="brand" href="index.html" aria-label="Inicio de Pacifics">
+      <img class="brand__mark" src="assets/img/pacifics-logo.png" alt="" width="26" height="26">
+      <span>Pacifics</span>
+    </a>
+    <div class="focus-page__acciones">
+      <div class="idioma" role="group" aria-label="Idioma">
+        <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <a class="close-btn" href="index.html" aria-label="Volver al inicio"><span class="ico" data-icon="close"></span></a>
+    </div>
+  </div>
+
+  <main class="container registro" id="contenido" tabindex="-1">
+    <div class="encuesta" id="encuesta">
+      <header class="encuesta__inicio" id="bienvenida">
+        <h1>¿Cómo lo hacen en tu equipo?</h1>
+        <p>Son 11 preguntas cortas, unos 2 minutos. Con las respuestas decidimos qué construir primero y con quién hacer los primeros pilotos. No preguntamos por IP, nombres de servidores ni contraseñas.</p>
+      </header>
+
+      <div class="encuesta__barra">
+        <button class="enlace" type="button" id="atras" hidden>Atrás</button>
+        <span id="cuenta"></span>
+        <button class="enlace" type="button" id="solo-correo">Prefiero dejar solo mi correo</button>
+      </div>
+      <div class="encuesta__avance" aria-hidden="true"><i id="avance"></i></div>
+      <noscript><p class="encuesta__nota">Este registro necesita JavaScript.</p></noscript>
+
+      <div class="encuesta__pregunta" id="pregunta"></div>
+
+      <section class="encuesta__pregunta" id="contacto" aria-labelledby="titulo-contacto" hidden>
+        <h2 class="encuesta__titulo" id="titulo-contacto" tabindex="-1">¿A qué correo te escribimos?</h2>
+        <p class="encuesta__nota">Solo el correo es obligatorio.</p>
+        <form id="formulario" novalidate>
+          <div class="field">
+            <label for="email">Correo</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="error-email" required>
+            <p class="error" id="error-email" hidden>Escribe un correo válido, como nombre@empresa.com.</p>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="nombre">Nombre (opcional)</label>
+              <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa (opcional)</label>
+              <input class="input" id="empresa" name="empresa" type="text" autocomplete="organization" maxlength="80">
+            </div>
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono (opcional)</label>
+            <input class="input" id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" aria-describedby="error-telefono">
+            <p class="error" id="error-telefono" hidden>Usa solo números, con el código de país si no es de Perú.</p>
+          </div>
+          <div class="trampa" aria-hidden="true">
+            <label for="pf_control">No rellenes este campo</label>
+            <input id="pf_control" name="pf_control" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true">
+          </div>
+          <div class="field">
+            <label class="acepta">
+              <input id="acepta" name="acepta" type="checkbox" aria-describedby="error-acepta">
+              <span>Acepto que Pacifics guarde estas respuestas y me escriba sobre el registro. <a href="privacidad.html" target="_blank">Cómo usamos tus datos</a></span>
+            </label>
+            <p class="error" id="error-acepta" hidden>Necesitamos tu permiso para guardar el correo.</p>
+          </div>
+          <p class="error error--envio" id="error-envio" role="alert" tabindex="-1" hidden>No se pudo enviar. Tus respuestas siguen aquí: revisa la conexión y vuelve a intentarlo.</p>
+          <button class="btn btn--light btn--lg" id="enviar" type="submit">Enviar</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="encuesta" id="gracias" hidden>
+      <h1 class="encuesta__titulo" tabindex="-1">Gracias, ya tenemos tus respuestas.</h1>
+      <p class="encuesta__nota" id="aviso-local">Prueba local: no se ha enviado nada a Supabase.</p>
+      <p class="encuesta__texto">Las leemos una por una. Si pediste una demo o un piloto, te escribiremos a tu correo para acordar el día. Mientras tanto puedes recorrer el caso de PHP o la demo.</p>
+      <div class="hero__ctas encuesta__salidas">
+        <a class="btn btn--light btn--lg" href="caso-php.html">Recorrer el caso de PHP</a>
+        <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo</a>
+      </div>
+      <p class="encuesta__nota">¿Conoces a alguien que haga este trabajo? Su respuesta también nos sirve.</p>
+      <button class="btn btn--outline" type="button" id="copiar">Copiar enlace de la encuesta</button>
+    </section>
+  </main>
+
+  <div class="container focus-page__foot">© 2026 Pacifics · <a href="privacidad.html" target="_blank">Privacidad</a></div>
+</body>
+</html>

@@ -28,13 +28,13 @@
 .opciones + .btn { margin-top: 20px; }
 .opcion {
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 10px 16px;
-  border: 1px solid #2a2c31; border-radius: 8px; background: var(--surface);
+  border: 1px solid #30353d; border-radius: 8px; background: var(--surface);
   font-size: 15px; line-height: 1.4; text-align: left; color: #dfe2e6;
   transition: border-color .15s ease, background-color .15s ease;
 }
 .opcion:hover { border-color: #4a4d55; background: var(--surface-2); }
 .opcion kbd { flex: none; width: 22px; margin: 0; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.opcion[aria-pressed="true"] { border-color: var(--blue); background: #0b1320; color: #fff; }
+.opcion[aria-pressed="true"] { border-color: var(--blue); background: #152032; color: #fff; }
 .opcion[aria-pressed="true"] kbd { color: var(--blue); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 

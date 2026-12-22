@@ -30,7 +30,7 @@ def main():
     parser.add_argument("--host", default=os.environ.get(VARIABLE_HOST) or HOST_LOCAL,
                         help="Interfaz de red. Fuera de 127.0.0.1 hace falta --public-origin.")
     parser.add_argument("--public-origin", default=os.environ.get(VARIABLE_ORIGEN_PUBLICO) or None,
-                        help="Dirección pública de la consola, por ejemplo https://app.pacifics.in")
+                        help="Dirección pública de la consola, por ejemplo https://consola.example.com")
     parser.add_argument("--proxy-hops", type=int, default=entero_de_entorno(VARIABLE_SALTOS_PROXY, 0),
                         help="Proxies de confianza delante del servidor (0 en local)")
     commands = parser.add_subparsers(dest="command")

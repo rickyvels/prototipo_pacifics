@@ -24,6 +24,7 @@ Páginas principales:
 | `frontend/caso-php.html` | Caso guiado: un CVE real de PHP en seis servidores ficticios |
 | `frontend/registro.html` | Registro con una encuesta de 2 minutos; guarda en Supabase |
 | `frontend/privacidad.html` | Qué datos guarda la web y para qué |
+| `frontend/assets/video/` | Video de la portada, en español e inglés |
 
 Todas las páginas están en español e inglés. El español va escrito en el HTML y el inglés en `frontend/assets/js/en-*.js`: si cambias una frase en español, cambia también su clave en ese archivo.
 

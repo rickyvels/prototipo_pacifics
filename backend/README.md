@@ -75,7 +75,7 @@ El contenedor prepara o actualiza la base con `migrate` en cada arranque, así q
 
 | Variable | Valor | Para qué |
 | --- | --- | --- |
-| `PACIFICS_PUBLIC_ORIGIN` | `https://app.pacifics.in` | Dirección con la que se abre la consola. Es obligatoria fuera de `localhost`: activa la cookie solo por HTTPS, la cabecera HSTS y oculta la documentación interactiva de la API. |
+| `PACIFICS_PUBLIC_ORIGIN` | `https://<servicio>.onrender.com` | Dirección con la que se abre la consola. Es obligatoria fuera de `localhost`: activa la cookie solo por HTTPS, la cabecera HSTS y oculta la documentación interactiva de la API. |
 | `PACIFICS_PROXY_HOPS` | `1` | Proxies de confianza delante del contenedor. Permite limitar los intentos de inicio de sesión por visitante y no por la dirección del proxy. |
 | `PACIFICS_DB` | `/var/data/pacifics.sqlite3` | Ruta de la base. Ya viene así en la imagen; el disco se monta en `/var/data`. |
 | `PORT` | La asigna el servicio | Puerto en el que escucha el contenedor. |
@@ -87,9 +87,9 @@ El contenedor prepara o actualiza la base con `migrate` en cada arranque, así q
 3. Añade las variables `PACIFICS_PUBLIC_ORIGIN` y `PACIFICS_PROXY_HOPS`.
 4. Añade un disco con **Mount Path** `/var/data` (1 GB es suficiente).
 5. En **Health Check Path** escribe `/api/health`.
-6. En **Custom Domains** añade `app.pacifics.in` y crea en el DNS de `pacifics.in` el registro `CNAME` que indique Render.
+6. Pon en `PACIFICS_PUBLIC_ORIGIN` la dirección que te da Render, `https://<servicio>.onrender.com`.
 
-Mientras el dominio no esté listo, puedes probar con la dirección `https://<servicio>.onrender.com`: ponla en `PACIFICS_PUBLIC_ORIGIN` y cámbiala por el dominio cuando funcione.
+Pacifics todavía no tiene dominio propio. Cuando lo tenga, añádelo en **Custom Domains**, crea en su DNS el registro `CNAME` que indique Render y cambia `PACIFICS_PUBLIC_ORIGIN` por esa dirección.
 
 ### Cuentas en el servidor
 

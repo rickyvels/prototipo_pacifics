@@ -38,7 +38,7 @@
       <h2 class="encuesta__titulo" id="titulo-pregunta" tabindex="-1">${t(pregunta.texto)}</h2>
       ${nota ? `<p class="encuesta__nota">${nota}</p>` : ""}
       <div class="opciones" role="group" aria-labelledby="titulo-pregunta">${pregunta.opciones.map((o, i) => opcion(pregunta, o, i)).join("")}</div>
-      ${pregunta.varias ? `<button class="btn btn--light btn--lg" type="button" data-seguir>${t({ es: "Continuar", en: "Continue" })}</button>` : ""}`;
+      ${pregunta.varias ? `<button class="btn btn--primary btn--lg" type="button" data-seguir>${t({ es: "Continuar", en: "Continue" })}</button>` : ""}`;
     actualizarOpciones();
   }
 

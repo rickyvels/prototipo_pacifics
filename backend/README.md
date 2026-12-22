@@ -105,7 +105,7 @@ La consola publicada sigue mostrando el escenario ficticio de Andina Pay: todav�
 
 ### Segundo factor y usuarios
 
-Cada persona activa su segundo factor en **Configuración → Mi seguridad** con cualquier app de autenticación (códigos TOTP de 6 cifras). Al activarlo recibe 10 códigos de recuperación de un solo uso. Con el segundo factor activo, el inicio de sesión pide el código en **Usar segundo factor o código de recuperación**. Tras 10 códigos incorrectos en 15 minutos, la cuenta espera antes de aceptar otro.
+Cada persona activa su segundo factor en **Configuración → Mi seguridad** con cualquier app de autenticación (códigos TOTP de 6 cifras). Al activarlo se cierran sus demás sesiones y recibe 10 códigos de recuperación de un solo uso. Con el segundo factor activo, el inicio de sesión pide el código en **Usar segundo factor o código de recuperación**. Tras 10 códigos incorrectos en 15 minutos al iniciar sesión, la cuenta espera antes de aceptar otro; un administrador levanta la espera al restablecer la contraseña o retirar el segundo factor de esa cuenta. Con la sesión ya abierta, 10 códigos o contraseñas incorrectos cierran esa sesión sin afectar a las demás.
 
 Los administradores invitan personas desde **Configuración → Usuarios y accesos**. La consola no envía correos: muestra una contraseña temporal una sola vez y el administrador la comparte por un canal seguro. Quien entra con una contraseña temporal debe cambiarla antes de ver la consola. Desde la misma pantalla se cambia el rol, se desactiva una cuenta, se restablece su contraseña o se retira su segundo factor. Siempre queda al menos un administrador activo.
 
@@ -146,4 +146,4 @@ Desde `backend/`, instala las dependencias de pruebas y ejecuta la suite:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las pruebas cubren el acceso, el segundo factor y los códigos de recuperación, la contraseña temporal, la gestión de usuarios, el aislamiento entre organizaciones, las decisiones concurrentes, la reversión de un cambio cuando falla su auditoría y la consola publicada detrás de un proxy con HTTPS. **Conectores**, el grafo y la verificación usan el escenario simulado de Andina Pay.
+Las pruebas cubren el acceso, el segundo factor y los códigos de recuperación, la contraseña temporal, la gestión de usuarios, los límites de intentos, las peticiones retenidas o simultáneas a un cambio de permisos, el aislamiento entre organizaciones, las decisiones concurrentes, la reversión de un cambio cuando falla su auditoría y la consola publicada detrás de un proxy con HTTPS. **Conectores**, el grafo y la verificación usan el escenario simulado de Andina Pay.

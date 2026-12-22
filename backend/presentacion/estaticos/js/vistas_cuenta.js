@@ -80,7 +80,7 @@ function vistaConfiguracion() {
         <div><dt>Último acceso</dt><dd>${c.lastLogin ? esc(fechaLegible(c.lastLogin)) : '—'}</dd></div>
       </dl>`)}
     </div>` +
-    panel(`Actividad de ${esc(c.organization)}`, registroSeguridad.length ? `<ul class="v7-list">${registroSeguridad.slice(0, 8).map(e => `<li><div class="v7-list-row"><span><b>${esc(etiquetaEvento(e.event))}</b><small>${esc(e.actor)} · ${esc(e.detail)}</small></span><time>${esc(fechaLegible(e.time))}</time></div></li>`).join('')}</ul>` : '<p class="panelbody v7-empty">Sin actividad registrada.</p>',
+    panel(esAdmin ? `Actividad de ${esc(c.organization)}` : 'Tu actividad', registroSeguridad.length ? `<ul class="v7-list">${registroSeguridad.slice(0, 8).map(e => `<li><div class="v7-list-row"><span><b>${esc(etiquetaEvento(e.event))}</b><small>${esc(e.actor)} · ${esc(e.detail)}</small></span><time>${esc(fechaLegible(e.time))}</time></div></li>`).join('')}</ul>` : '<p class="panelbody v7-empty">Sin actividad registrada.</p>',
       `<button class="v7-link" onclick="categoriaAuditoria='accesos';show('audit')">Ver todo</button>`);
 }
 
@@ -129,7 +129,7 @@ async function confirmarSegundoFactor(datos) {
   configuracionSegundoFactor = null;
   codigosRecienCreados = respuesta.recoveryCodes;
   await recargarCuenta();
-  notify('Segundo factor activado');
+  notify('Segundo factor activado. Se cerraron tus otras sesiones.');
   show('security');
 }
 
@@ -201,6 +201,7 @@ function vistaUsuarios() {
 async function invitarUsuario(datos) {
   const { temporaryPassword } = await pedirJson('/api/organizacion/usuarios', { email: datos.email, role: datos.role });
   contrasenaTemporal = { email: datos.email.trim().toLowerCase(), password: temporaryPassword };
+  await recargarCuenta().catch(() => {});
   await cargarUsuarios();
 }
 

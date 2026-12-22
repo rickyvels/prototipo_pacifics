@@ -5,9 +5,12 @@ from dataclasses import dataclass
 SESSION_SECONDS = 8 * 60 * 60
 LOGIN_WINDOW = 60
 LOGIN_ATTEMPTS = 5
-# Intentos de segundo factor por cuenta, aunque lleguen desde direcciones distintas.
+# Intentos de segundo factor por cuenta al iniciar sesión, aunque lleguen desde direcciones distintas.
 FACTOR_WINDOW = 15 * 60
 FACTOR_ATTEMPTS = 10
+# Códigos o contraseñas incorrectos dentro de una sesión abierta antes de cerrarla. Se cuentan por
+# sesión y no por cuenta: así una sesión robada no puede bloquear el acceso de su dueño.
+SESSION_CHECKS = 10
 ROLES = ("viewer", "analyst", "admin")
 PASSWORD_MIN = 12
 PASSWORD_MAX = 128
@@ -37,6 +40,10 @@ class CuentaEnConflicto(ValueError):
 
 class CuentaNoAutorizada(PermissionError):
     """El rol o la propia cuenta no permiten la operación (403)."""
+
+
+class SesionCerrada(PermissionError):
+    """La sesión terminó o se cerró por demasiados códigos o contraseñas incorrectos (401)."""
 
 
 def validar_contrasena(password: str) -> None:

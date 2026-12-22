@@ -8,10 +8,11 @@ from pathlib import Path
 from ..configuracion import DIRECTORIO_MIGRACIONES
 
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 MIGRACIONES = (
     (4, "004_esquema_base.sql"),
     (5, "005_seguridad_cuentas.sql"),
+    (6, "006_intentos_por_sesion.sql"),
 )
 MIGRATION_COMMAND = "python backend/sever.py migrate"
 

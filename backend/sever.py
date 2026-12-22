@@ -39,15 +39,21 @@ def main():
     user.add_argument("email")
     user.add_argument("--org", required=True)
     user.add_argument("--role", choices=ROLES, default="viewer")
+    reset = commands.add_parser("reset-2fa", help="Quitar el segundo factor de una cuenta (teléfono perdido)")
+    reset.add_argument("email")
     args = parser.parse_args()
     try:
         if args.command == "migrate":
             version = migrate(args.db)
             print(f"Base SQLite preparada (esquema {version}): {args.db.resolve()}")
             return
-        if args.command == "create-user":
+        if args.command in {"create-user", "reset-2fa"}:
             require_schema(args.db)
-    except (OSError, sqlite3.Error, ValueError) as error:
+        if args.command == "reset-2fa":
+            Accounts(args.db).reset_two_factor(None, args.email.strip().lower())
+            print(f"Segundo factor retirado de {args.email.strip().lower()}. Sus sesiones se cerraron.")
+            return
+    except (OSError, sqlite3.Error, ValueError, LookupError) as error:
         parser.error(str(error))
     if args.command == "create-user":
         email = args.email.strip().lower()

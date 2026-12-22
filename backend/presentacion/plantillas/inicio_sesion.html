@@ -15,6 +15,7 @@
         <img src="/marca_pacifics.png" width="28" height="28" alt="">
         <span>Pacifics</span>
       </div>
+      <button id="pause-animation" class="motion-toggle" type="button" aria-pressed="false" hidden>Pausar animación</button>
       <div class="brand-graphic" aria-hidden="true">
         <div class="orbit orbit-inner"></div>
         <div class="orbit orbit-middle"></div>
@@ -29,7 +30,7 @@
       <form id="login-form" action="/login" method="post">
         <div class="field">
           <label for="email">Correo de trabajo</label>
-          <input id="email" type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
+          <input id="email" type="email" name="email" value="{{email}}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
         </div>
         <div class="field">
           <label for="password">Contraseña</label>
@@ -38,6 +39,14 @@
             <button id="toggle-password" type="button" aria-label="Mostrar contraseña" hidden>Mostrar</button>
           </div>
         </div>
+        <details class="second-factor"{{factor_open}}>
+          <summary>Usar segundo factor o código de recuperación</summary>
+          <div class="field">
+            <label for="code">Código de verificación</label>
+            <input id="code" type="text" name="code" inputmode="text" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="123456 o abcde-fghij" aria-describedby="code-help">
+            <small id="code-help">El código de 6 cifras de tu app de autenticación o uno de tus códigos de recuperación.</small>
+          </div>
+        </details>
         <button class="login-submit" type="submit">Iniciar sesión</button>
         <span class="sr-only" id="login-status" role="status"></span>
       </form>

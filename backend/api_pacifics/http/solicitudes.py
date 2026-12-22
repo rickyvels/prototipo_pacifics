@@ -65,6 +65,16 @@ def require_account(account: Annotated[Account | None, Depends(current_account)]
 ActiveAccount = Annotated[Account, Depends(require_account)]
 
 
+def require_ready_account(account: ActiveAccount) -> Account:
+    """Cuenta con sesión que ya cambió su contraseña temporal."""
+    if account.must_change_password:
+        raise RequestError(403, "Cambia tu contraseña temporal para continuar.")
+    return account
+
+
+ReadyAccount = Annotated[Account, Depends(require_ready_account)]
+
+
 async def read_body(request: Request, media_type: str, max_bytes: int = 4096) -> bytes:
     content_type = Message()
     content_type["content-type"] = request.headers.get("content-type", "")

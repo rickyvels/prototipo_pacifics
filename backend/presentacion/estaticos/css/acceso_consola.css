@@ -187,7 +187,36 @@ input:hover { border-color: #62758a; }
   font-size: 14px;
 }
 
+.motion-toggle {
+  position: absolute;
+  top: 24px;
+  right: 22px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #b8cbdc;
+  font-size: 12px;
+  cursor: pointer;
+}
+.motion-toggle:hover { border-color: #33475c; color: #eef7ff; background: #142030; }
+body.motion-paused .brand-panel *,
+body.motion-paused .brand-panel *::before,
+body.motion-paused .brand-panel *::after { animation-play-state: paused !important; }
+
+.second-factor { color: #e1e5ea; font-size: 15px; }
+.second-factor summary { cursor: pointer; line-height: 1.4; }
+.second-factor summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.second-factor[open] summary { margin-bottom: 12px; }
+.second-factor small { color: #94a3b4; font-size: 12.5px; line-height: 1.45; }
+#code { letter-spacing: .06em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-panel *, .brand-panel *::before, .brand-panel *::after { animation: none !important; }
+}
+
 @media (max-width: 620px) {
+  .motion-toggle { top: 12px; right: 92px; }
   .login-shell { max-width: 410px; grid-template-columns: minmax(0, 1fr); }
   .brand-panel {
     min-height: 0;

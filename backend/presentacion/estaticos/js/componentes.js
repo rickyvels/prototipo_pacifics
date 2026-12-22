@@ -4,7 +4,27 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 
 function notify(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
 
-function heading(title,desc,act=''){return `<div class="heading"><div><div class="eyebrow">Pacifics / Security console</div><h2>${title}</h2><p>${desc}</p></div>${act}</div>`}
+// Grupo y página actuales para la ruta de navegación (PACIFICS / Grupo / Página).
+let migaGrupo='Operación', migaPagina='Centro de mando';
+
+function heading(title,desc,act=''){return `<div class="heading"><div><div class="eyebrow">PACIFICS / ${esc(migaGrupo)} / ${esc(migaPagina)}</div><h2>${title}</h2><p>${desc}</p></div>${act}</div>`}
+
+function kpis(items){return `<div class="v7-kpis">${items.map(([label,value,note='',tone=''])=>`<div class="v7-kpi ${tone}"><small>${label}</small><strong>${value}</strong>${note?`<span>${note}</span>`:''}</div>`).join('')}</div>`}
+
+function pestanas(items,active,label='Secciones'){return `<div class="v7-tabs" role="tablist" aria-label="${esc(label)}">${items.map(([id,text])=>`<button type="button" role="tab" aria-selected="${id===active}" onclick="show('${id}')">${text}</button>`).join('')}</div>`}
+
+const fechaLegible=iso=>{const d=new Date(iso);return Number.isNaN(d.getTime())?String(iso??''):d.toLocaleString('es-PE',{dateStyle:'medium',timeStyle:'short'})};
+
+async function pedirJson(url,body){
+  const options=body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  const response=await fetch(url,options);
+  if(response.status===401){location.replace('/login');throw Error('La sesión expiró.')}
+  let data=null;try{data=await response.json()}catch{}
+  if(!response.ok)throw Error(data?.error||'No se pudo completar la acción.');
+  return data;
+}
+
+async function copiarTexto(texto,mensaje='Copiado'){try{await navigator.clipboard.writeText(texto);notify(mensaje)}catch{notify('No se pudo copiar. Selecciona el texto y cópialo a mano.')}}
 
 function badge(t,c=''){return `<span class="badge ${c}">${esc(t)}</span>`}
 

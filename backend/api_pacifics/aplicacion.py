@@ -6,8 +6,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from .configuracion import DIRECTORIO_DATOS, DIRECTORIO_PRESENTACION, PUERTO_LOCAL, normalizar_origen_publico
+from .dominio.cuentas import CuentaEnConflicto, CuentaInvalida, CuentaNoAutorizada, CuentaNoEncontrada
 from .dominio.escenario import ActionConflict, ActionForbidden, InvalidAction
-from .http.rutas import consola, escenario
+from .http.rutas import consola, cuenta, escenario
 from .http.solicitudes import RequestError
 from .persistencia.cuentas import Accounts
 from .persistencia.escenario import RepositorioEscenario
@@ -86,7 +87,10 @@ def create_app(
     async def request_error(request: Request, error: RequestError):
         return JSONResponse({"error": str(error)}, status_code=error.status)
 
-    domain_errors = {InvalidAction: 400, ActionForbidden: 403, ActionConflict: 409}
+    domain_errors = {
+        InvalidAction: 400, ActionForbidden: 403, ActionConflict: 409,
+        CuentaInvalida: 400, CuentaNoAutorizada: 403, CuentaNoEncontrada: 404, CuentaEnConflicto: 409,
+    }
 
     async def domain_error(request: Request, error: Exception):
         return JSONResponse({"error": str(error)}, status_code=domain_errors[type(error)])
@@ -99,6 +103,6 @@ def create_app(
         logger.error("Database error at %s", request.url.path, exc_info=error)
         return JSONResponse({"error": "Consola no disponible"}, status_code=503)
 
-    for router in (consola.router, escenario.router):
+    for router in (consola.router, escenario.router, cuenta.router):
         app.include_router(router)
     return app

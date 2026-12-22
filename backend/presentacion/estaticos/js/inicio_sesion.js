@@ -22,3 +22,18 @@ window.addEventListener("pageshow", () => {
   submit.textContent = "Iniciar sesión";
   status.textContent = "";
 });
+
+const pauseAnimation = document.getElementById("pause-animation");
+const factor = document.querySelector(".second-factor");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function setPaused(paused) {
+  document.body.classList.toggle("motion-paused", paused);
+  pauseAnimation.setAttribute("aria-pressed", String(paused));
+  pauseAnimation.textContent = paused ? "Reanudar animación" : "Pausar animación";
+}
+pauseAnimation.hidden = false;
+setPaused(reducedMotion.matches);
+pauseAnimation.addEventListener("click", () => setPaused(!document.body.classList.contains("motion-paused")));
+
+if (factor.open) document.getElementById(document.getElementById("email").value ? "password" : "email").focus();
+factor.addEventListener("toggle", () => { if (factor.open) document.getElementById("code").focus(); });

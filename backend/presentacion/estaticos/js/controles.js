@@ -2,24 +2,27 @@
   const app = $('app');
   const content = $('content');
   const shortcuts = {
-    o: 'overview', c: 'cloud', g: 'graph', p: 'paths', f: 'findings', a: 'assets',
-    i: 'identities', d: 'decisions', s: 'simulation', v: 'remediation', u: 'integrations', l: 'audit'
+    m: 'command', o: 'overview', c: 'cloud', g: 'graph', p: 'paths', f: 'findings', a: 'assets',
+    i: 'identities', d: 'decisions', s: 'simulation', v: 'verification', u: 'integrations', l: 'audit'
   };
   const severityRank = { Crítica: 4, Alta: 3, Media: 2, Baja: 1 };
-  const metricSelector = '.workspace-metric strong:not([data-risk]), .soc-metric-value:not(.word), .cloud-kpi strong, .kpi .num';
+  const metricSelector = '.workspace-metric strong:not([data-risk]), .soc-metric-value:not(.word), .cloud-kpi strong, .kpi .num, .v7-kpi strong';
   const assetName = id => assets.find(asset => asset.id === id)?.name || id;
 
   app.querySelector('.topbar .right')?.insertAdjacentHTML('afterbegin',
-    '<button class="icon-button" id="v6-print" title="Exportar informe (PDF)" aria-label="Exportar informe">⎙</button>');
+    '<button class="icon-button" id="v6-print" title="Imprimir o guardar PDF" aria-label="Imprimir o guardar PDF">⎙</button>');
+  app.querySelector('.topbar .search-trigger')?.insertAdjacentHTML('afterend', `
+    <div class="v6-dock" role="toolbar" aria-label="Acciones rápidas">
+      <button id="v6-play" class="primary" aria-label="Animar la ruta de ataque">▶ <span>Animar ruta</span></button>
+      <button id="v6-live" class="live" aria-label="Actividad simulada" aria-expanded="false">
+        <i></i><span>Actividad</span><em id="v6-n">0</em>
+      </button>
+      <button id="v6-hold" class="icon-button" aria-pressed="false" aria-label="Pausar animaciones y actividad" title="Pausar animaciones y actividad">II</button>
+      <button id="v6-q" class="icon-button" aria-label="Atajos de teclado">?</button>
+    </div>
+    <span class="core-load" role="status">Carga no disponible</span>`);
   app.insertAdjacentHTML('beforeend', `
     <a class="v6-skip" href="#content">Saltar al contenido</a>
-    <div class="v6-dock" role="toolbar" aria-label="Acciones rápidas">
-      <button id="v6-play" class="primary" aria-label="Reproducir recorrido">▶ <span>Reproducir ataque</span></button>
-      <button id="v6-live" class="live" aria-label="Actividad simulada" aria-expanded="false">
-        <i></i><span>En vivo</span><em id="v6-n">0</em>
-      </button>
-      <button id="v6-q" aria-label="Atajos de teclado">?</button>
-    </div>
     <div class="v6-cap" id="v6-cap" hidden aria-live="polite"></div>
     <aside class="v6-feed" id="v6-feed" hidden aria-label="Actividad en vivo">
       <header><b>Actividad en vivo</b><small>Simulada · datos ficticios</small>
@@ -30,8 +33,9 @@
     <div class="v6-help" id="v6-help" hidden role="dialog" aria-label="Atajos de teclado">
       <div><h3>Atajos de teclado</h3><dl>
         <dt>/</dt><dd>Buscar</dd>
-        <dt>g + o c g p f a i d s v u l</dt><dd>Ir a Centro SOC, Cloud, Grafo, Rutas, Hallazgos, Activos, Identidades, Decisiones, Simulación, Verificación, Fuentes, Auditoría</dd>
-        <dt>r</dt><dd>Reproducir / detener ataque</dd>
+        <dt>g + m o g p f a i c</dt><dd>Ir a Centro de mando, Centro SOC, Grafo, Rutas, Vulnerabilidades, Inventario, Identidades, Seguridad cloud</dd>
+        <dt>g + d s v u l</dt><dd>Ir a Decisión, Simulación, Verificación, Conectores, Auditoría</dd>
+        <dt>r</dt><dd>Animar / detener la ruta de ataque</dd>
         <dt>e</dt><dd>Mostrar u ocultar actividad en vivo</dd>
         <dt>?</dt><dd>Esta ayuda</dd>
         <dt>Esc</dt><dd>Cerrar paneles</dd>
@@ -104,7 +108,7 @@
       if (asset) {
         row.classList.add('v6-row');
         row.dataset.a = asset.id;
-        row.title = 'Abrir en Context Graph';
+        row.title = 'Abrir en el grafo de contexto';
       }
     }
   }
@@ -155,13 +159,23 @@
     feedToggle.setAttribute('aria-expanded', String(open));
   }
 
+  function setHold(paused) {
+    feedPaused = paused;
+    app.dataset.motion = paused ? 'static' : 'dynamic';
+    document.body.dataset.motion = app.dataset.motion;
+    const hold = $('v6-hold');
+    hold.setAttribute('aria-pressed', String(paused));
+    hold.textContent = paused ? '▶' : 'II';
+    hold.setAttribute('aria-label', paused ? 'Reanudar animaciones y actividad' : 'Pausar animaciones y actividad');
+    $('v6-pause').textContent = paused ? 'Reanudar' : 'Pausar';
+    feedToggle.classList.toggle('off', paused);
+  }
+
+  $('v6-hold').addEventListener('click', () => setHold(!feedPaused));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) setHold(true);
   feedToggle.addEventListener('click', () => setFeed(feedPanel.hidden));
   $('v6-x').addEventListener('click', () => setFeed(false));
-  $('v6-pause').addEventListener('click', event => {
-    feedPaused = !feedPaused;
-    event.currentTarget.textContent = feedPaused ? 'Reanudar' : 'Pausar';
-    feedToggle.classList.toggle('off', feedPaused);
-  });
+  $('v6-pause').addEventListener('click', () => setHold(!feedPaused));
   $('v6-list').addEventListener('click', event => {
     const button = event.target.closest('button[data-a]');
     if (button) openGraphAsset(button.dataset.a);
@@ -175,8 +189,8 @@
 
   function stopReplay() {
     activeReplay = null;
-    replayButton.setAttribute('aria-label', 'Reproducir recorrido');
-    replayButton.innerHTML = '▶ <span>Reproducir ataque</span>';
+    replayButton.setAttribute('aria-label', 'Animar la ruta de ataque');
+    replayButton.innerHTML = '▶ <span>Animar ruta</span>';
   }
 
   async function replayDemo() {
@@ -210,7 +224,7 @@
 
     replayCaption.innerHTML = `<b>Ruta completa</b> · ${esc(assetName(demoRoute[0]))} alcanza
       ${esc(assetName(demoRoute.at(-1)))} en ${demoRoute.length - 1} saltos.
-      <button onclick="show('simulation')">Simular corte</button>`;
+      <button onclick="show('simulation')">Comparar escenarios</button>`;
     stopReplay();
   }
 

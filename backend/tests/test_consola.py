@@ -111,7 +111,7 @@ class ConsoleTest(unittest.TestCase):
 
     def cookie(self, name):
         response = self.login(name)
-        self.assertEqual(response.headers.get("Location"), "/consola_pacifics.html#view=cloud")
+        self.assertEqual(response.headers.get("Location"), "/consola_pacifics.html#view=command")
         cookie = response.headers.get("Set-Cookie")
         self.assertIn("HttpOnly", cookie)
         self.assertIn("samesite=strict", cookie.lower())
@@ -177,7 +177,7 @@ class ConsoleTest(unittest.TestCase):
         self.request("GET", "/", cookie=admin)
         self.request("GET", "/PACIFICS_v6_.html", cookie=admin)
         response, _ = self.request("GET", "/login", 303, cookie=admin)
-        self.assertEqual(response.headers.get("Location"), "/consola_pacifics.html#view=cloud")
+        self.assertEqual(response.headers.get("Location"), "/consola_pacifics.html#view=command")
         self.assertEqual(response.headers.get("Cache-Control"), "no-store")
         self.request("POST", "/api/action", 403, cookie=admin, payload={"type": "reset"}, origin=False)
         self.request("POST", "/logout", 303, cookie=admin)
@@ -293,7 +293,7 @@ class PublicacionTest(unittest.TestCase):
     def test_login_through_https_proxy(self):
         response = self.login()
         self.assertEqual(response.status_code, 303, response.text)
-        self.assertEqual(response.headers["Location"], "/consola_pacifics.html#view=cloud")
+        self.assertEqual(response.headers["Location"], "/consola_pacifics.html#view=command")
         cookie = response.headers["Set-Cookie"]
         self.assertIn("Secure", cookie)
         self.assertIn("HttpOnly", cookie)

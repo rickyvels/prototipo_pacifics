@@ -1,18 +1,22 @@
 """Segundo factor, contraseña temporal, gestión de usuarios y registro de seguridad."""
 
+import asyncio
 import json
 import sqlite3
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
+from unittest import mock
 from urllib.parse import urlencode
 
 from fastapi.testclient import TestClient
 
 from api_pacifics.aplicacion import create_app
 from api_pacifics.dominio import segundo_factor
-from api_pacifics.dominio.cuentas import FACTOR_ATTEMPTS
+from api_pacifics.dominio.cuentas import FACTOR_ATTEMPTS, LOGIN_ATTEMPTS, SESSION_CHECKS, Account, SesionCerrada
+from api_pacifics.persistencia import cuentas as persistencia_cuentas
 from api_pacifics.persistencia.sqlite import migrate
 
 
@@ -38,7 +42,9 @@ class SegundoFactorTest(unittest.TestCase):
         self.assertTrue(uri.startswith("otpauth://totp/Pacifics%3Aana%40example.test?secret=ABC&issuer=Pacifics"))
 
 
-class CuentasTest(unittest.TestCase):
+class CasoConsola(unittest.TestCase):
+    """Consola con tres cuentas en dos organizaciones; no define pruebas propias."""
+
     password = "only a temporary test password"
 
     def setUp(self):
@@ -91,6 +97,8 @@ class CuentasTest(unittest.TestCase):
                                     payload={"code": segundo_factor.codigo(setup["secret"], step)})
         return setup["secret"], step, confirmed["recoveryCodes"]
 
+
+class CuentasTest(CasoConsola):
     def test_login_requires_second_factor_once_enabled(self):
         cookie = self.login("admin@example.test")
         secret, step, recovery = self.enable_two_factor(cookie)
@@ -238,6 +246,223 @@ class CuentasTest(unittest.TestCase):
         with closing(sqlite3.connect(self.db)) as db:
             rows = db.execute("SELECT active, must_change_password, totp_secret FROM console_accounts").fetchall()
         self.assertEqual(set(rows), {(1, 0, None)})
+
+
+class AbusoTest(CasoConsola):
+    """Peticiones retenidas, carreras entre operaciones y adivinación de códigos o contraseñas."""
+
+    admin = Account("admin@example.test", "andina", "admin")
+    viewer = Account("viewer@example.test", "andina", "viewer")
+
+    def held_request(self, path, payload, cookie, meanwhile):
+        """Envía las cabeceras, ejecuta `meanwhile` y solo entonces entrega el cuerpo."""
+        body = json.dumps(payload).encode()
+        headers = {
+            "host": "127.0.0.1:8000", "origin": self.base_url, "cookie": cookie,
+            "content-type": "application/json", "content-length": str(len(body)),
+        }
+        scope = {
+            "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "POST", "scheme": "http",
+            "path": path, "raw_path": path.encode(), "query_string": b"", "root_path": "",
+            "headers": [(k.encode(), v.encode()) for k, v in headers.items()],
+            "client": ("127.0.0.1", 5000), "server": ("127.0.0.1", 8000),
+        }
+        sent = []
+        pending = [body]
+
+        async def receive():
+            if not pending:
+                return {"type": "http.disconnect"}
+            await asyncio.to_thread(meanwhile)
+            return {"type": "http.request", "body": pending.pop(), "more_body": False}
+
+        async def send(message):
+            sent.append(message)
+
+        asyncio.run(self.app(scope, receive, send))
+        return next(message["status"] for message in sent if message["type"] == "http.response.start")
+
+    def emails(self):
+        with closing(sqlite3.connect(self.db)) as db:
+            return {email for email, in db.execute("SELECT email FROM console_accounts")}
+
+    def sessions(self, email):
+        with closing(sqlite3.connect(self.db)) as db:
+            return db.execute("SELECT count(*) FROM console_sessions WHERE email = ?", (email,)).fetchone()[0]
+
+    def events(self, organization="andina"):
+        with closing(sqlite3.connect(self.db)) as db:
+            return [event for event, in db.execute(
+                "SELECT event FROM console_security_log WHERE organization = ? ORDER BY id", (organization,))]
+
+    def test_held_request_uses_the_permissions_of_the_moment_it_completes(self):
+        self.accounts.create("second@example.test", "andina", "admin", self.password)
+        cases = (
+            ("demoted", 403, lambda: self.accounts.set_role(self.admin, "second@example.test", "viewer")),
+            ("disabled", 401, lambda: self.accounts.set_active(self.admin, "second@example.test", False)),
+        )
+        for name, expected, meanwhile in cases:
+            for path, payload in (
+                ("/api/organizacion/usuarios", {"email": "puerta@example.test", "role": "admin"}),
+                ("/api/action", {"type": "import", "value": "AWS"}),
+            ):
+                with self.subTest(case=name, path=path):
+                    self.accounts.set_active(self.admin, "second@example.test", True)
+                    self.accounts.set_role(self.admin, "second@example.test", "admin")
+                    cookie = self.login("second@example.test")
+                    self.assertEqual(self.held_request(path, payload, cookie, meanwhile), expected)
+        self.assertNotIn("puerta@example.test", self.emails())
+
+    def test_admin_operations_check_the_role_again_when_writing(self):
+        self.accounts.create("second@example.test", "andina", "admin", self.password)
+        former = Account("second@example.test", "andina", "admin")
+        self.accounts.set_role(self.admin, former.email, "viewer")
+        operations = (
+            lambda: self.accounts.invite(former, "puerta@example.test", "admin"),
+            lambda: self.accounts.set_role(former, self.viewer.email, "admin"),
+            lambda: self.accounts.set_active(former, self.viewer.email, False),
+            lambda: self.accounts.reset_password(former, self.viewer.email),
+            lambda: self.accounts.reset_two_factor(former, self.viewer.email),
+        )
+        for operation in operations:
+            with self.assertRaises(persistencia_cuentas.CuentaNoAutorizada):
+                operation()
+        self.assertNotIn("puerta@example.test", self.emails())
+
+    def test_password_hashing_never_holds_the_database(self):
+        original = persistencia_cuentas.password_hash
+        calls = []
+
+        def hash_with_free_database(password, salt):
+            with closing(sqlite3.connect(self.db, timeout=0)) as other:
+                other.execute("BEGIN IMMEDIATE")
+                other.rollback()
+            calls.append(password)
+            return original(password, salt)
+
+        _, token = self.accounts.sign_in(self.viewer.email, self.password, "10.0.0.1")
+        with mock.patch.object(persistencia_cuentas, "password_hash", hash_with_free_database):
+            self.accounts.begin_two_factor(self.viewer, self.password, token)
+            self.accounts.change_password(self.viewer, self.password, "otra contraseña de prueba larga", token)
+            self.accounts.invite(self.admin, "nueva@example.test", "viewer")
+            self.accounts.reset_password(self.admin, "nueva@example.test")
+        self.assertEqual(len(calls), 5)
+
+    def test_rejected_admin_requests_do_not_cost_a_password_hash(self):
+        with mock.patch.object(persistencia_cuentas, "password_hash") as hashing:
+            with self.assertRaises(persistencia_cuentas.CuentaNoAutorizada):
+                self.accounts.invite(self.viewer, "nueva@example.test", "viewer")
+            with self.assertRaises(persistencia_cuentas.CuentaNoAutorizada):
+                self.accounts.reset_password(self.viewer, self.admin.email)
+        hashing.assert_not_called()
+
+    def test_login_in_progress_does_not_survive_a_reset_or_a_block(self):
+        original = persistencia_cuentas.password_hash
+        for name, change in (
+            ("reset", lambda: self.accounts.reset_password(self.admin, self.viewer.email)),
+            ("disabled", lambda: self.accounts.set_active(self.admin, self.viewer.email, False)),
+        ):
+            with self.subTest(name):
+                pending = [change]
+
+                def hash_and_change(password, salt):
+                    result = original(password, salt)
+                    if pending:
+                        pending.pop()()
+                    return result
+
+                with closing(sqlite3.connect(self.db)) as db, db:
+                    salt = b"0" * 16
+                    db.execute("UPDATE console_accounts SET salt = ?, password_hash = ? WHERE email = ?",
+                               (salt, original(self.password, salt), self.viewer.email))
+                with mock.patch.object(persistencia_cuentas, "password_hash", hash_and_change):
+                    result, token = self.accounts.sign_in(self.viewer.email, self.password, "10.0.0.1")
+                self.assertEqual((result, token), ("invalid", None))
+                self.assertEqual(self.sessions(self.viewer.email), 0)
+
+    def fast_session(self):
+        """Cuenta y sesión con un resumen de contraseña barato; usar con PASSWORD_ITERATIONS reducido."""
+        account = Account("rapida@example.test", "andina", "viewer")
+        self.accounts.create(account.email, account.organization, account.role, self.password)
+        _, token = self.accounts.sign_in(account.email, self.password, "10.0.0.9")
+        return account, token
+
+    def test_code_guessing_closes_the_session_and_not_the_account(self):
+        cookie = self.login("admin@example.test")
+        _, _, recovery = self.enable_two_factor(cookie)
+        for _ in range(SESSION_CHECKS - 1):
+            self.request("POST", "/api/cuenta/segundo-factor/codigos", 400, cookie=cookie, payload={"code": "000000"})
+        self.request("POST", "/api/cuenta/segundo-factor/codigos", 401, cookie=cookie, payload={"code": "000000"})
+        self.request("POST", "/api/cuenta/segundo-factor/codigos", 401, cookie=cookie, payload={"code": recovery[0]})
+        self.assertEqual(self.events().count("SESSION_LOCKED"), 1)
+        # Quien tiene la contraseña y el código sigue entrando: el intruso solo pierde su sesión.
+        self.login("admin@example.test", code=recovery[0])
+
+    def test_password_guessing_closes_the_session(self):
+        with mock.patch.object(persistencia_cuentas, "PASSWORD_ITERATIONS", 1000):
+            account, token = self.fast_session()
+            _, other = self.accounts.sign_in(account.email, self.password, "10.0.0.8")
+            for attempt in range(SESSION_CHECKS):
+                expected = persistencia_cuentas.CuentaInvalida if attempt < SESSION_CHECKS - 1 else SesionCerrada
+                with self.assertRaises(expected):
+                    self.accounts.change_password(account, "no es la contraseña", "otra contraseña larga", token)
+            self.assertIsNone(self.accounts.session(token))
+            with self.assertRaises(SesionCerrada):
+                self.accounts.change_password(account, self.password, "otra contraseña larga", token)
+            self.assertIsNotNone(self.accounts.session(other), "las demás sesiones no se ven afectadas")
+            self.accounts.change_password(account, self.password, "otra contraseña larga", other)
+
+    def test_simultaneous_guesses_do_not_exceed_the_limit(self):
+        with mock.patch.object(persistencia_cuentas, "PASSWORD_ITERATIONS", 1000):
+            account, token = self.fast_session()
+            original = persistencia_cuentas.password_hash
+            with mock.patch.object(persistencia_cuentas, "password_hash", side_effect=original) as hashing:
+                def guess(_):
+                    with self.assertRaises((persistencia_cuentas.CuentaInvalida, SesionCerrada)):
+                        self.accounts.begin_two_factor(account, "no es la contraseña", token)
+                with ThreadPoolExecutor(8) as pool:
+                    list(pool.map(guess, range(SESSION_CHECKS * 3)))
+            self.assertEqual(hashing.call_count, SESSION_CHECKS)
+
+    def test_valid_checks_do_not_spend_attempts(self):
+        with mock.patch.object(persistencia_cuentas, "PASSWORD_ITERATIONS", 1000):
+            account, token = self.fast_session()
+            for _ in range(SESSION_CHECKS + 2):
+                self.accounts.begin_two_factor(account, self.password, token)
+
+    def test_admin_reset_lifts_the_login_lock(self):
+        with mock.patch.object(persistencia_cuentas, "PASSWORD_ITERATIONS", 1000):
+            account, token = self.fast_session()
+            secret = self.accounts.begin_two_factor(account, self.password, token)["secret"]
+            step = segundo_factor.paso_actual()
+            recovery = self.accounts.confirm_two_factor(account, segundo_factor.codigo(secret, step), token)
+            for attempt in range(FACTOR_ATTEMPTS):
+                self.accounts.sign_in(account.email, self.password, f"10.0.1.{attempt}", None, "000000")
+            temporary = self.accounts.reset_password(self.admin, account.email)
+            result, _ = self.accounts.sign_in(account.email, temporary, "10.0.2.1", None, recovery[0])
+            self.assertEqual(result, "ok")
+
+    def test_enabling_the_second_factor_closes_other_sessions(self):
+        first = self.login("viewer@example.test")
+        second = self.login("viewer@example.test")
+        self.enable_two_factor(first)
+        self.request("GET", "/api/cuenta", cookie=first)
+        self.request("GET", "/api/cuenta", 401, cookie=second)
+
+    def test_being_asked_for_the_code_does_not_spend_login_attempts(self):
+        cookie = self.login("viewer@example.test")
+        _, _, recovery = self.enable_two_factor(cookie)
+        for _ in range(LOGIN_ATTEMPTS + 1):
+            result, _ = self.accounts.sign_in(self.viewer.email, self.password, "10.0.0.1")
+            self.assertEqual(result, "second-factor")
+        result, _ = self.accounts.sign_in(self.viewer.email, self.password, "10.0.0.1", None, recovery[0])
+        self.assertEqual(result, "ok")
+
+    def test_closing_no_sessions_leaves_no_event(self):
+        cookie = self.login("viewer@example.test")
+        _, body = self.request("POST", "/api/cuenta/sesiones/cerrar-otras", cookie=cookie)
+        self.assertEqual(body["closed"], 0)
+        self.assertNotIn("SESSIONS_CLOSED", self.events())
 
 
 if __name__ == "__main__":

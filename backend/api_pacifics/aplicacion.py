@@ -6,7 +6,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from .configuracion import DIRECTORIO_DATOS, DIRECTORIO_PRESENTACION, PUERTO_LOCAL, normalizar_origen_publico
-from .dominio.cuentas import CuentaEnConflicto, CuentaInvalida, CuentaNoAutorizada, CuentaNoEncontrada
+from .dominio.cuentas import (
+    CuentaEnConflicto, CuentaInvalida, CuentaNoAutorizada, CuentaNoEncontrada, SesionCerrada,
+)
 from .dominio.escenario import ActionConflict, ActionForbidden, InvalidAction
 from .http.rutas import consola, cuenta, escenario
 from .http.solicitudes import RequestError
@@ -90,6 +92,7 @@ def create_app(
     domain_errors = {
         InvalidAction: 400, ActionForbidden: 403, ActionConflict: 409,
         CuentaInvalida: 400, CuentaNoAutorizada: 403, CuentaNoEncontrada: 404, CuentaEnConflicto: 409,
+        SesionCerrada: 401,
     }
 
     async def domain_error(request: Request, error: Exception):

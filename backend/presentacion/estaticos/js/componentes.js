@@ -38,7 +38,10 @@ function ico(k){return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" str
 
 function table(headers,rows,search=true){return `<div class="tablewrap">${search?'<div class="toolbar"><input id="filter" aria-label="Buscar registros" placeholder="Buscar en esta vista…" oninput="filterTable(this.value)"><div style="display:flex;gap:8px;align-items:center"><small id="result-count">'+rows.length+' registros</small><button onclick="exportTable()" style="font-size:11px;padding:7px 10px">Exportar CSV ↓</button></div></div>':''}<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody id="rows">${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div id="empty-table" class="empty hidden">No hay resultados con este filtro.</div></div>`}
 
-function exportTable(){const table=$('rows')?.closest('table');if(!table)return;const csv=[...table.querySelectorAll('tr')].filter(t=>!t.hidden).map(t=>[...t.cells].map(c=>'"'+c.textContent.trim().replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='pacifics-'+page+'-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+// Una celda que empieza por = + - @ se ejecutaría como fórmula al abrir el CSV en una hoja de cálculo.
+function csvCell(text){return '"'+(/^[=+\-@\t\r]/.test(text)?"'"+text:text).replace(/"/g,'""')+'"'}
+
+function exportTable(){const table=$('rows')?.closest('table');if(!table)return;const csv=[...table.querySelectorAll('tr')].filter(t=>!t.hidden).map(t=>[...t.cells].map(c=>csvCell(c.textContent.trim())).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='pacifics-'+page+'-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 const sessionViewPreferences=new Map();
 

@@ -77,7 +77,7 @@ function socExposure() {
         </g>
       </svg>
     </div>
-    <div class="soc-exposure-metrics"><button onclick="show('assets')"><strong>${publicCount}</strong><span>Punto público</span></button><button onclick="selectNode('A-06')"><strong>${criticalCount}</strong><span>Destino crítico</span></button><button onclick="show('paths')"><strong class="${open?'red':'green'}">${paths().length}</strong><span>Ruta activa</span></button></div>
+    <div class="soc-exposure-metrics"><button onclick="show('assets')"><strong>${publicCount}</strong><span>Punto público</span></button><button onclick="selectNode('A-06')"><strong>${criticalCount}</strong><span>Destino crítico</span></button><button onclick="show('paths')"><strong class="${open?'red':'green'}">${paths().length}</strong><span>${paths().length===1?'Ruta activa':'Rutas activas'}</span></button></div>
     <div class="soc-vis-note">Topología ilustrativa · Sin datos de geolocalización</div>
   </div>`;
 }
@@ -170,9 +170,10 @@ function cloudCoverage() {
 }
 
 function cloudComparison() {
+  const initialPaths = v3CountPaths(edges).length;
   const config = {
-    paths: { label: 'Rutas activas', before: 1, after: paths().length, max: 1, unit: 'ruta', helper: state.verified ? 'La ruta al activo crítico se interrumpió en el modelo.' : 'La ruta sigue activa hasta verificar la remediación.' },
-    edges: { label: 'Relaciones', before: edges.length, after: activeEdges().length, max: edges.length, unit: 'relaciones', helper: state.verified ? 'Se retiró la relación de lectura del modelo ficticio.' : 'Las cinco relaciones iniciales siguen presentes.' },
+    paths: { label: 'Rutas activas', before: initialPaths, after: paths().length, max: Math.max(1, initialPaths), unit: 'rutas', helper: state.verified ? 'Las rutas al activo crítico se interrumpieron en el modelo.' : 'Las rutas siguen activas hasta verificar la remediación.' },
+    edges: { label: 'Relaciones', before: edges.length, after: activeEdges().length, max: edges.length, unit: 'relaciones', helper: state.verified ? 'Se retiró la relación de lectura del modelo ficticio.' : `Las ${edges.length} relaciones iniciales siguen presentes.` },
     critical: { label: 'Hallazgos críticos', before: findings.filter(f => f[4] === 'Crítica').length, after: findings.filter(f => prioritized(f) === 'Crítica').length, max: Math.max(1, findings.filter(f => f[4] === 'Crítica').length), unit: 'hallazgos', helper: state.verified ? 'La prioridad contextual se recalculó tras la verificación.' : 'Dos hallazgos tienen prioridad contextual crítica.' }
   };
   const cfg = config[cloudComparisonMetric] || config.paths;

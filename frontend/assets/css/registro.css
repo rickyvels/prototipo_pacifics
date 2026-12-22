@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Pacifics — encuesta de registro y página de privacidad
+   ========================================================================== */
+
+.registro:focus { outline: none; }
+.registro { min-height: calc(100vh - 180px); padding-block: 40px 72px; }
+.encuesta { width: 100%; max-width: 660px; margin-inline: auto; }
+.encuesta__inicio { margin-bottom: 40px; }
+.encuesta__inicio h1 { font-size: clamp(30px, 4.6vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; color: var(--fg-strong); }
+.encuesta__inicio p { margin-top: 14px; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+
+.encuesta__barra { display: flex; align-items: center; gap: 18px; min-height: 44px; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.encuesta__barra #solo-correo { margin-left: auto; }
+.enlace { min-height: 44px; font-size: 13.5px; color: #c6c9cf; text-decoration: underline; text-decoration-color: #4a5463; text-underline-offset: 3px; }
+.enlace:hover { color: #fff; text-decoration-color: currentColor; }
+.encuesta__avance { height: 2px; background: var(--line-2); }
+.encuesta__avance i { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+
+.encuesta__pregunta { margin-top: 32px; }
+.encuesta__titulo { font-size: clamp(22px, 3.2vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; color: var(--fg-strong); text-wrap: balance; }
+.encuesta__titulo:focus { outline: none; }
+.encuesta__nota { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.encuesta__texto { margin-top: 16px; font-size: 15.5px; line-height: 1.7; color: #c6c9cf; }
+.encuesta__salidas { justify-content: flex-start; margin: 28px 0 40px; }
+.encuesta #copiar { margin-top: 14px; }
+
+.opciones { display: grid; gap: 8px; margin-top: 22px; }
+.opciones + .btn { margin-top: 20px; }
+.opcion {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 10px 16px;
+  border: 1px solid #2a2c31; border-radius: 8px; background: var(--surface);
+  font-size: 15px; line-height: 1.4; text-align: left; color: #dfe2e6;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.opcion:hover { border-color: #4a4d55; background: var(--surface-2); }
+.opcion kbd { flex: none; width: 22px; margin: 0; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.opcion[aria-pressed="true"] { border-color: var(--blue); background: #0b1320; color: #fff; }
+.opcion[aria-pressed="true"] kbd { color: var(--blue); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+#formulario { margin-top: 26px; }
+#formulario .input { min-height: 48px; font-size: 16px; } /* 16 px: el iPhone no amplía la página al escribir */
+.acepta { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.field .acepta { font-size: 14px; font-weight: 400; line-height: 1.55; color: #c6c9cf; }
+.acepta input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); }
+.acepta input[aria-invalid="true"] { outline: 2px solid var(--red); outline-offset: 2px; }
+.acepta a, .texto a { text-decoration: underline; text-decoration-color: #4a5463; text-underline-offset: 3px; }
+.error { font-size: 13px; line-height: 1.5; color: #ff9aa0; }
+.error--envio { margin-bottom: 14px; padding: 12px 14px; border: 1px solid rgba(240, 80, 90, .4); border-radius: 8px; font-size: 14px; }
+.trampa { position: absolute; left: -9999px; }
+
+/* ---- Privacidad ---- */
+.texto { max-width: 720px; padding-block: 40px 72px; font-size: 15.5px; line-height: 1.75; color: #c6c9cf; }
+.texto h1 { font-size: clamp(30px, 4.6vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; color: var(--fg-strong); }
+.texto h2 { margin-top: 40px; font-size: 19px; font-weight: 500; letter-spacing: -.02em; color: var(--fg-strong); }
+.texto p { margin-top: 12px; }
+.texto__fecha { font-size: 13.5px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .registro { padding-block: 16px 48px; }
+  .encuesta__inicio { margin-bottom: 24px; }
+  .encuesta__pregunta { margin-top: 24px; }
+  .encuesta .btn--lg { width: 100%; }
+}
+@media (hover: none) { .opcion kbd { display: none; } }

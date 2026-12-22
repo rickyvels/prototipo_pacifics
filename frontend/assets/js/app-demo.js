@@ -6,12 +6,12 @@
 (() => {
   "use strict";
 
+  const { t, numero: fmt, traducir, renderIcons, idiomaActual } = window.Pacifics;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderIcons = (root) => window.Pacifics && window.Pacifics.renderIcons(root);
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const esc = (texto) => String(texto).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const decimal = (n) => (idiomaActual() === "es" ? String(n).replace(".", ",") : String(n));
   const ico = (name) => `<span class="ico" data-icon="${name}"></span>`;
   const now = () => new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
   const wait = (ms) => (reduceMotion ? 150 : ms);
@@ -115,7 +115,7 @@
   /* ------------------------------------------------------------------------
      Estado
      ------------------------------------------------------------------------ */
-  const STORE = "pacifics-demo-v1";
+  const STORE = "pacifics-demo-v2";
   const fresh = () => ({
     connected: {},
     correlated: false,
@@ -125,7 +125,7 @@
     fixedNode: null,
     hideOnb: false,
     sort: "severity",
-    log: [{ t: now(), text: "Se creó la organización de demo «Andina Pay»." }]
+    log: [{ hora: now(), texto: "Se creó la organización de demo «Andina Pay»." }]
   });
   let state;
   try { state = JSON.parse(sessionStorage.getItem(STORE)) || fresh(); } catch { state = fresh(); }
@@ -146,7 +146,8 @@
     return n;
   };
   const findings = () => onKeys().reduce((n, k) => n + SOURCES[k].findings, 0);
-  const addLog = (text, src) => state.log.push({ t: now(), text, src });
+  const addLog = (texto, src, datos) => state.log.push({ hora: now(), texto, src, datos });
+  const FALTAN_FUENTES = "Para descubrir la ruta completa conecta también: {fuentes}.";
   const listNames = (ks) => ks.map((k) => SOURCES[k].short).join(", ");
 
   /* ------------------------------------------------------------------------
@@ -154,8 +155,8 @@
      ------------------------------------------------------------------------ */
   const connect = (k, name) => {
     if (isOn(k)) return;
-    state.connected[k] = { name, t: now() };
-    addLog(`Fuente conectada: ${SOURCES[k].label} («${name}») con acceso de solo lectura.`, SOURCES[k].short);
+    state.connected[k] = { name };
+    addLog("Fuente conectada: {fuente} («{nombre}») con acceso de solo lectura.", SOURCES[k].short, { fuente: SOURCES[k].label, nombre: name });
     if (state.correlated && !state.discovered) {
       state.correlated = false;
       addLog("Hay una fuente nueva: vuelve a correlacionar para incluirla.");
@@ -167,7 +168,8 @@
     if (!todo.length) { toast("Las tres fuentes de ejemplo ya están conectadas."); return; }
     todo.forEach((k) => connect(k, SOURCES[k].def));
     save(); render();
-    toast(todo.length === 1 ? `${SOURCES[todo[0]].label} conectada` : `${todo.length} fuentes conectadas`);
+    if (todo.length === 1) toast("{fuente} conectada", { fuente: t(SOURCES[todo[0]].label) });
+    else toast("{n} fuentes conectadas", { n: todo.length });
   };
 
   const correlate = () => {
@@ -179,16 +181,16 @@
       busy = null;
       state.correlated = true;
       const raw = rawIds(), ent = entities();
-      addLog(`Correlación completa: ${fmt(raw)} identificadores se resolvieron en ${fmt(ent)} entidades (${fmt(raw - ent)} duplicados).`, "Correlate");
+      addLog("Correlación completa: {ids} identificadores se resolvieron en {entidades} entidades ({duplicados} duplicados).", "Correlate", { ids: raw, entidades: ent, duplicados: raw - ent });
       if (allOn()) addLog("«api-pagos-staging» unifica 10.0.4.21 (Tenable), i-0a7f3c2e (AWS) y el host del pentest.", "Correlate");
       save(); render();
-      toast(`${fmt(ent)} entidades correlacionadas`);
+      toast("{n} entidades correlacionadas", { n: fmt(ent) });
     }, wait(1200));
   };
 
   const discover = () => {
     if (busy) return;
-    if (!allOn()) { toast(`Para descubrir la ruta completa conecta también: ${listNames(missing())}.`); return; }
+    if (!allOn()) { toast(FALTAN_FUENTES, { fuentes: listNames(missing()) }); return; }
     if (!state.correlated) { toast("Primero correlaciona los activos."); return; }
     if (state.discovered) { toast("Las rutas ya están analizadas."); go("rutas"); return; }
     busy = "discover"; render();
@@ -208,11 +210,11 @@
     const st = state.actions[key];
     if (st === "pending") {
       state.actions[key] = "approved";
-      addLog(`Acción aprobada por Analista de seguridad: ${a.title}.`, "Aprobación");
+      addLog("Acción aprobada por Analista de seguridad: {accion}.", "Aprobación", { accion: a.title });
       toast("Acción aprobada");
     } else if (st === "approved") {
       state.actions[key] = "applied";
-      addLog(`Acción aplicada (simulada): ${a.title}.`, a.owner);
+      addLog("Acción aplicada (simulada): {accion}.", a.owner, { accion: a.title });
       toast("Acción aplicada. Falta verificar.");
     }
     save(); render();
@@ -257,7 +259,7 @@
   const nextStepEmpty = (icon, title) => {
     if (!onKeys().length) return empty(icon, title, "Conecta tus fuentes para empezar: un reporte de escaneo, el inventario cloud o un informe de pentest.", btn("connect-all", "Conectar las fuentes de ejemplo", "light", "plug"));
     if (!state.correlated) return empty(icon, title, "Correlaciona los activos para construir las relaciones entre fuentes.", btn("correlate", "Correlacionar ahora", "light", "merge"));
-    if (!allOn()) return empty(icon, title, `Para descubrir la ruta completa conecta también: ${listNames(missing())}.`, btn("connect-all", "Conectar las que faltan", "light", "plug"));
+    if (!allOn()) return empty(icon, title, t(FALTAN_FUENTES, { fuentes: listNames(missing()) }), btn("connect-all", "Conectar las que faltan", "light", "plug"));
     return empty(icon, title, "Analiza las rutas para priorizar con contexto.", btn("discover", "Analizar rutas", "light", "route"));
   };
 
@@ -279,7 +281,7 @@
         title: "Descubre rutas de ataque",
         desc: allOn()
           ? "Con las relaciones construidas, busca desde qué activos expuestos se alcanzan datos críticos."
-          : `Para descubrir la ruta completa faltan estas fuentes: ${listNames(missing())}.`,
+          : t(FALTAN_FUENTES, { fuentes: listNames(missing()) }),
         done: state.discovered,
         actions: allOn() ? btn("discover", "Analizar rutas", "light", "route") : btn("connect-all", "Conectar las que faltan", "light", "plug")
       },
@@ -301,13 +303,13 @@
     const done = st.filter((s) => s.done).length;
     if (done === 4) {
       return `<section class="onb" aria-labelledby="onb-t">
-        <div class="onb__head"><div><h2 class="onb__title" id="onb-t">Recorriste el flujo completo <span class="onb__count">4 de 4</span></h2>
+        <div class="onb__head"><div><h2 class="onb__title" id="onb-t">Recorriste el flujo completo <span class="onb__count">${t("{n} de 4", { n: 4 })}</span></h2>
         <p class="view__sub">Connect → Correlate → Discover → Prioritize → Remediate &amp; Verify, con datos ficticios. ¿Lo vemos con los tuyos?</p></div>
-        <div class="onb-step__actions"><a class="btn btn--light btn--sm" href="demo.html">${ico("calendar")}Reservar una demo</a>${btn("reset", "Reiniciar", "outline", "refresh")}</div></div>
+        <div class="onb-step__actions"><a class="btn btn--light btn--sm" href="registro.html?ref=demo-completa">Quiero probarlo con mis datos</a>${btn("reset", "Reiniciar", "outline", "refresh")}</div></div>
         <div class="onb__bar"><i style="width:100%"></i></div></section>`;
     }
     return `<section class="onb" aria-labelledby="onb-t">
-      <div class="onb__head"><h2 class="onb__title" id="onb-t">Primeros pasos <span class="onb__count">${done} de 4</span></h2>
+      <div class="onb__head"><h2 class="onb__title" id="onb-t">Primeros pasos <span class="onb__count">${t("{n} de 4", { n: done })}</span></h2>
       <button class="onb__hide" type="button" data-action="hide-onboarding">Ocultar guía</button></div>
       <div class="onb__bar"><i style="width:${done * 25}%"></i></div>
       <ol>${st.map((s) => `<li class="onb-step${s.done ? " is-done" : ""}${s.current ? " is-current" : ""}">
@@ -334,7 +336,7 @@
     if (!state.discovered) {
       const msg = !onKeys().length ? "Conecta tus fuentes para empezar."
         : !state.correlated ? "Correlaciona los activos para construir relaciones."
-        : !allOn() ? `Conecta también: ${listNames(missing())}.`
+        : !allOn() ? t(FALTAN_FUENTES, { fuentes: listNames(missing()) })
         : "Analiza las rutas para priorizar con contexto.";
       return `<div class="empty">${ico("route")}<h3>Aún no hay prioridades</h3><p>${msg}</p></div>`;
     }
@@ -345,14 +347,16 @@
     </ul>`;
   };
 
-  const logItems = (items) => `<ul class="log">${items.map((e) => `<li><time>${esc(e.t)}</time><span>${esc(e.text)}${e.src ? `<span class="src">${esc(e.src)}</span>` : ""}</span></li>`).join("")}</ul>`;
+  const logText = ({ texto, datos = {} }) => t(texto, Object.fromEntries(
+    Object.entries(datos).map(([clave, valor]) => [clave, typeof valor === "number" ? fmt(valor) : t(valor)])));
+  const logItems = (items) => `<ul class="log">${items.map((e) => `<li><time>${esc(e.hora)}</time><span>${esc(logText(e))}${e.src ? `<span class="src">${esc(e.src)}</span>` : ""}</span></li>`).join("")}</ul>`;
 
   const sourcesHTML = () =>
     KEYS.map((k) => {
       const s = SOURCES[k], on = state.connected[k];
       return `<article class="src-card${on ? " is-on" : ""}">
         <div class="src-card__top"><span class="src-card__logo">${ico(s.icon)}</span><div><h3>${s.name}</h3><span class="src-card__cat">${s.cat}</span></div></div>
-        <p>${s.desc} Aporta ${s.adds}.</p>
+        <p>${t(s.desc)} ${t("Aporta {datos}.", { datos: t(s.adds) })}</p>
         <div class="src-card__foot">${on
           ? `<span class="on-label">Conectada · solo lectura</span><span class="mono">${esc(on.name)}</span>`
           : `<span>No conectada</span>${btn("connect", "Conectar", "outline", "plus", k)}`}</div>
@@ -367,7 +371,7 @@
   const assetsHTML = () => {
     if (!onKeys().length) return nextStepEmpty("server", "Todavía no hay activos");
     if (!state.correlated) {
-      return empty("merge", `${fmt(rawIds())} identificadores sin correlacionar`,
+      return empty("merge", t("{n} identificadores sin correlacionar", { n: fmt(rawIds()) }),
         "Cada fuente nombra los mismos activos de forma distinta. Correlacionar los resuelve como entidades únicas.",
         btn("correlate", "Correlacionar ahora", "light", "merge"));
     }
@@ -379,17 +383,17 @@
       const rels = e.rels.filter(([, , k]) => isOn(k));
       const miss = e.key ? missing() : [];
       return `<details class="entity${e.key ? " is-key" : ""}"${e.key ? " open" : ""}>
-        <summary><span class="entity__name">${esc(e.name)}<small>${esc(e.kind)} · ${esc(e.crit)}</small></span>
+        <summary><span class="entity__name">${esc(e.name)}<small>${esc(t(e.kind))} · ${esc(t(e.crit))}</small></span>
         <span class="entity__srcs">${srcs.map(srcChip).join("")}</span><span class="entity__chev">${ico("chevron")}</span></summary>
         <div class="entity__body">
-          <div><h4>Identificadores resueltos</h4><ul class="kv">${ids.map(([v, k, l]) => `<li><span>${esc(l)}<br><code>${esc(v)}</code></span>${srcChip(k)}</li>`).join("")}</ul>
-          ${ids.length > 1 ? `<p class="resolved">${ico("check-circle")}${ids.length} identificadores, una sola entidad</p>` : ""}
-          ${miss.length ? `<p class="hint">${ico("plug")}Conecta ${listNames(miss)} para completar la resolución.</p>` : ""}</div>
-          <div><h4>Relaciones</h4><ul class="kv">${rels.map(([r, v, k]) => `<li><span>${esc(r)} <code>${esc(v)}</code></span>${srcChip(k)}</li>`).join("") || "<li>Sin relaciones con las fuentes actuales</li>"}</ul></div>
+          <div><h4>Identificadores resueltos</h4><ul class="kv">${ids.map(([v, k, l]) => `<li><span>${esc(l)}<br><code>${esc(t(v))}</code></span>${srcChip(k)}</li>`).join("")}</ul>
+          ${ids.length > 1 ? `<p class="resolved">${ico("check-circle")}${t("{n} identificadores, una sola entidad", { n: ids.length })}</p>` : ""}
+          ${miss.length ? `<p class="hint">${ico("plug")}${t("Conecta {fuentes} para completar la resolución.", { fuentes: listNames(miss) })}</p>` : ""}</div>
+          <div><h4>Relaciones</h4><ul class="kv">${rels.map(([r, v, k]) => `<li><span>${esc(r)} <code>${esc(t(v))}</code></span>${srcChip(k)}</li>`).join("") || "<li>Sin relaciones con las fuentes actuales</li>"}</ul></div>
         </div></details>`;
     }).join("");
-    return `<p class="hint" style="margin-bottom:14px">${ico("merge")}${fmt(raw)} identificadores → ${fmt(ent)} entidades. ${fmt(raw - ent)} duplicados resueltos.</p>${list}
-      <p class="hint" style="margin-top:14px">${ico("list")}Mostrando ${ENTITIES.length} de ${fmt(ent)} entidades ficticias.</p>`;
+    return `<p class="hint" style="margin-bottom:14px">${ico("merge")}${t("{ids} identificadores → {entidades} entidades. {duplicados} duplicados resueltos.", { ids: fmt(raw), entidades: fmt(ent), duplicados: fmt(raw - ent) })}</p>${list}
+      <p class="hint" style="margin-top:14px">${ico("list")}${t("Mostrando {n} de {total} entidades ficticias.", { n: ENTITIES.length, total: fmt(ent) })}</p>`;
   };
 
   const vulnsHTML = () => {
@@ -403,7 +407,7 @@
     const hint = byCtx
       ? "Por contexto: lo que forma parte de una ruta a datos críticos va primero."
       : state.discovered && medRank
-        ? `Por CVSS, la vulnerabilidad media de api-pagos-staging queda en el puesto ${medRank}. Prueba a ordenar por contexto.`
+        ? t("Por CVSS, la vulnerabilidad media de api-pagos-staging queda en el puesto {puesto}. Prueba a ordenar por contexto.", { puesto: medRank })
         : "Ordenado por CVSS. Descubre las rutas para poder priorizar con contexto.";
     const ctxCell = (v) => {
       if (!state.discovered) return '<span class="ctx-none">Sin analizar</span>';
@@ -419,16 +423,16 @@
         <p class="hint">${ico("sparkles")}${hint}</p>
       </div>
       <div class="table-wrap"><table class="table">
-        <caption class="sr-only">Hallazgos ordenados ${byCtx ? "por contexto" : "por severidad"}</caption>
+        <caption class="sr-only">${byCtx ? "Hallazgos ordenados por contexto" : "Hallazgos ordenados por severidad"}</caption>
         <thead><tr><th scope="col">#</th><th scope="col">Hallazgo</th><th scope="col">Activo</th><th scope="col">Severidad</th><th scope="col">Contexto</th></tr></thead>
         <tbody>${sorted.map((v, i) => `<tr${onPath(v) ? ' class="is-path"' : ""}>
           <td class="rank">${i + 1}</td>
           <td>${esc(v.title)}<small>${v.id} · ${SOURCES[v.src].short}</small></td>
           <td class="mono">${esc(v.asset)}</td>
-          <td>${sevChip(v.sev)}<small>CVSS ${String(v.cvss).replace(".", ",")}</small></td>
+          <td>${sevChip(v.sev)}<small>CVSS ${decimal(v.cvss)}</small></td>
           <td>${ctxCell(v)}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="hint" style="margin-top:12px">${ico("list")}Mostrando ${rows.length} de ${fmt(findings())} hallazgos ficticios.</p>`;
+      <p class="hint" style="margin-top:12px">${ico("list")}${t("Mostrando {n} de {total} hallazgos ficticios.", { n: rows.length, total: fmt(findings()) })}</p>`;
   };
 
   const chainHTML = () => {
@@ -458,7 +462,7 @@
             <li>${ico("database")}Alcanza datos etiquetados como transacciones.</li>
             <li>${ico("layers")}Evidencia de tres fuentes independientes: AWS, Tenable y pentest.</li>
             <li>${ico("eye")}Ningún eslabón era «crítico» por separado.</li></ul></div>
-          <div><h3>Acciones ordenadas por efecto</h3><ul class="why">${ACTIONS.map((a, i) => `<li>${ico(state.actions[a.key] === "applied" ? "check-circle" : "chevron-right")}<span><strong style="color:var(--fg-strong);font-weight:500">${i + 1}. ${a.title}</strong><br>${a.effect} · ${actionState(a.key)}</span></li>`).join("")}</ul>
+          <div><h3>Acciones ordenadas por efecto</h3><ul class="why">${ACTIONS.map((a, i) => `<li>${ico(state.actions[a.key] === "applied" ? "check-circle" : "chevron-right")}<span><strong style="color:var(--fg-strong);font-weight:500">${i + 1}. ${t(a.title)}</strong><br>${t(a.effect)} · ${t(actionState(a.key))}</span></li>`).join("")}</ul>
             <div class="onb-step__actions" style="justify-content:flex-start;margin-top:12px"><a class="btn btn--light btn--sm" href="#remediacion">${ico("wrench")}Ir a remediación</a></div></div>
         </div>
       </article>
@@ -506,6 +510,7 @@
     if (!el) return;
     el.innerHTML = html;
     renderIcons(el);
+    traducir(el);
   };
 
   const renderNav = () => {
@@ -569,8 +574,8 @@
       if (a.dataset.viewLink === v) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    $("[data-crumb]").textContent = VIEWS[v];
-    document.title = `${VIEWS[v]} · Demo interactiva — Pacifics`;
+    $("[data-crumb]").textContent = t(VIEWS[v]);
+    document.title = t("{vista} · Demo interactiva — Pacifics", { vista: t(VIEWS[v]) });
     closeSide();
     if (focus) {
       window.scrollTo(0, 0);
@@ -633,9 +638,10 @@
     const fs = $("[data-render='source-options']", dlg);
     fs.innerHTML = "<legend>Tipo de fuente</legend>" + KEYS.map((k) => `<label class="src-opt">
         <input type="radio" name="src" value="${k}"${isOn(k) ? " disabled" : ""}${k === sel ? " checked" : ""}>
-        ${ico(SOURCES[k].icon)}<span><b>${SOURCES[k].name}</b><small>${SOURCES[k].cat} · ${SOURCES[k].adds}</small></span>
+        ${ico(SOURCES[k].icon)}<span><b>${SOURCES[k].name}</b><small>${t(SOURCES[k].cat)} · ${t(SOURCES[k].adds)}</small></span>
         ${isOn(k) ? '<span class="on-label">Conectada</span>' : ""}</label>`).join("");
     renderIcons(fs);
+    traducir(fs);
     nameInput.value = SOURCES[sel].def;
     nameEdited = false;
     dlg.returnValue = "";
@@ -655,7 +661,7 @@
     const k = checked.value;
     connect(k, nameInput.value.trim() || SOURCES[k].def);
     save(); render();
-    toast(`${SOURCES[k].label} conectada`);
+    toast("{fuente} conectada", { fuente: t(SOURCES[k].label) });
   });
 
   /* ------------------------------------------------------------------------
@@ -676,15 +682,15 @@
     { group: "Acciones", label: "Analizar rutas de ataque", icon: "route", run: discover },
     { group: "Acciones", label: "Reingestar y verificar", icon: "refresh", run: verify },
     { group: "Acciones", label: "Reiniciar la demo", icon: "refresh", run: reset },
-    { group: "Pacifics", label: "Reservar una demo real", icon: "calendar", run: () => { location.href = "demo.html"; } },
+    { group: "Pacifics", label: "Registrarme", icon: "calendar", run: () => { location.href = "registro.html?ref=demo"; } },
     { group: "Pacifics", label: "Volver al sitio", icon: "arrow-left", run: () => { location.href = "index.html"; } }
-  ];
+  ].map((c) => ({ ...c, group: t(c.group), label: t(c.label) }));
   const renderPalette = () => {
     const q = norm(palInput.value.trim());
     palItems = commands().filter((c) => !q || norm(`${c.label} ${c.group}`).includes(q));
     palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
     if (!palItems.length) {
-      palList.innerHTML = `<p class="palette__empty">Sin resultados para «${esc(palInput.value)}».</p>`;
+      palList.innerHTML = `<p class="palette__empty">${esc(t("Sin resultados para «{texto}».", { texto: palInput.value }))}</p>`;
       palInput.removeAttribute("aria-activedescendant");
       return;
     }
@@ -731,8 +737,8 @@
      ------------------------------------------------------------------------ */
   const toastEl = $(".toast");
   let toastTimer;
-  function toast(text) {
-    $("[data-toast-text]", toastEl).textContent = text;
+  function toast(texto, datos) {
+    $("[data-toast-text]", toastEl).textContent = t(texto, datos);
     toastEl.classList.add("is-on");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 2800);
@@ -755,7 +761,7 @@
     "open-side": openSide,
     "close-side": closeSide,
     "close-org": closeOrg,
-    "noop-org": () => { closeOrg(); toast("Crear organizaciones está disponible en la consola real."); },
+    "noop-org": () => { closeOrg(); toast("En esta demo solo hay una organización."); },
     "hide-onboarding": () => { state.hideOnb = true; save(); render(); toast("Guía oculta. Puedes recuperarla desde la barra lateral."); },
     "show-onboarding": () => { state.hideOnb = false; save(); render(); go("inicio"); }
   };
@@ -779,6 +785,7 @@
   /* ------------------------------------------------------------------------
      Arranque
      ------------------------------------------------------------------------ */
-  render();
-  showView(location.hash.slice(1) || "inicio", false);
+  // El aviso «idioma» llega al cargar la página y cada vez que se cambia de idioma.
+  current = location.hash.slice(1) || "inicio";
+  document.addEventListener("idioma", () => { render(); showView(current, false); });
 })();

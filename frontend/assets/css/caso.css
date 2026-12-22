@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Pacifics — el caso del CVE de PHP
+   Lo usan la portada (secciones de PHP, herramientas y estado) y caso-php.html.
+   Rojo: sigue expuesto. Azul: seleccionado. Verde: cerrado y comprobado.
+   ========================================================================== */
+
+/* ---- Datos del CVE ---- */
+.hechos { display: grid; grid-template-columns: repeat(4, 1fr); margin: 48px 0 0; border: 1px solid var(--line-2); border-radius: 8px; }
+.hechos > div { padding: 18px 20px; }
+.hechos > div + div { border-left: 1px solid var(--line-2); }
+.hechos dt { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.hechos dd { margin: 6px 0 0; font-size: 19px; font-weight: 500; letter-spacing: -.02em; color: var(--fg-strong); }
+.hechos small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+.hechos a, .hoy a, .lista a, .datos a { text-decoration: underline; text-decoration-color: #4a5463; text-underline-offset: 3px; }
+.hechos a:hover, .hoy a:hover, .lista a:hover, .datos a:hover { color: #fff; text-decoration-color: currentColor; }
+
+/* ---- Tablas ---- */
+.tabla { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: #c6c9cf; }
+.tabla thead th { padding-block: 0 10px; border-color: var(--line-3); font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.tabla tbody th { font-weight: 500; color: var(--fg-strong); }
+.tabla tr > :last-child { padding-right: 0; }
+.herramientas { margin-top: 48px; }
+.herramientas tbody th { width: 20%; }
+
+/* ---- Servidores del caso ---- */
+.recuento { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 40px; font-size: 15px; color: var(--muted); }
+.recuento--afectado { font-weight: 500; color: #ff8a92; }
+.servidores { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; margin-top: 18px; }
+.servidores .tabla tbody :is(th, td) { height: 54px; padding-block: 0; vertical-align: middle; }
+.servidores tbody tr { cursor: pointer; transition: background-color .15s ease; }
+.servidores tbody tr:hover { background: #0d0e11; }
+.servidores tbody tr.elegida { background: #0b1320; box-shadow: inset 2px 0 var(--blue); }
+.servidores .tabla th:first-child { padding-left: 12px; }
+.servidores tbody button { width: 100%; min-height: 44px; font-family: var(--mono); font-size: 13px; text-align: left; }
+.resultado { white-space: nowrap; }
+.resultado::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border: 1.5px solid var(--muted-2); border-radius: 50%; }
+.resultado--afectado { color: #ff8a92; }
+.resultado--afectado::before { border-color: var(--red); background: var(--red); }
+.resultado--validar::before { border-radius: 0; border-color: #f5c56b; background: linear-gradient(90deg, #f5c56b 50%, transparent 50%); }
+.ficha { padding: 22px; border: 1px solid #25272c; border-radius: 10px; background: var(--surface); }
+.ficha h3 { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--fg-strong); }
+.ficha > p { margin-top: 10px; font-size: 14.5px; line-height: 1.6; color: #d3d6db; }
+.ficha dl { display: grid; gap: 12px; margin: 18px 0 0; }
+.ficha dt { font-size: 12.5px; color: var(--muted); }
+.ficha dd { margin: 2px 0 0; font-size: 13.5px; line-height: 1.55; color: #c6c9cf; }
+
+/* ---- Mapa del camino ---- */
+.ticket { margin-top: 72px; padding-top: 56px; border-top: 1px solid var(--line); }
+.ticket__texto { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 48px; }
+.ticket__texto .btn { grid-column: 2; justify-self: start; }
+.mapa { aspect-ratio: 1120 / 310; border: 1px solid #25272c; border-radius: 10px; background: #08090b; }
+.ticket .mapa { margin-top: 36px; }
+.mapa svg { width: 100%; height: 100%; }
+.mapa .alto { display: none; }
+.tramo { fill: none; stroke: #5b606a; stroke-width: 2.5; }
+.tramo--abierto { stroke: var(--red); stroke-width: 4; }
+.tramo--cerrado { stroke-dasharray: 3 8; stroke-linecap: round; }
+.corte { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.corte-fondo { fill: #08090b; }
+.nodo { fill: #08090b; stroke: #c9ccd2; stroke-width: 2.5; }
+.nodo--lleno { fill: #c9ccd2; }
+.nodo--expuesto { fill: var(--red); stroke: var(--red); }
+.rotulo { fill: var(--fg-strong); font: 500 17px var(--font); text-anchor: middle; }
+.rotulo--lado { text-anchor: start; }
+.rotulo--2 { fill: var(--muted); font-weight: 400; font-size: 15px; }
+.rotulo--peligro { fill: #ff8a92; }
+
+/* ---- Qué funciona hoy ---- */
+.hoy { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px 36px; margin-top: 48px; }
+.hoy h3 { display: grid; justify-items: start; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line-3); font-size: 16px; font-weight: 500; color: var(--fg-strong); }
+.hoy li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: #c6c9cf; }
+
+/* ---- Página del caso ---- */
+.caso { padding-bottom: 96px; }
+.etapas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding-block: 28px 48px; }
+.etapas button { width: 100%; min-height: 48px; padding-top: 12px; border-top: 2px solid var(--line-3); font-size: 14px; text-align: left; color: var(--muted); }
+.etapas button:hover:not(:disabled) { border-color: #5b606a; color: var(--fg-strong); }
+.etapas button[aria-current] { border-color: var(--blue); color: var(--fg-strong); }
+.etapas button:disabled { cursor: not-allowed; color: var(--muted-2); }
+.etapa h1 { max-width: 20ch; font-size: clamp(30px, 4.4vw, 46px); font-weight: 500; line-height: 1.08; letter-spacing: -.04em; color: var(--fg-strong); }
+.etapa h1:focus { outline: none; }
+.etapa h2 { font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; color: var(--fg-strong); }
+.etapa__intro { max-width: 66ch; margin: 16px 0 40px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+.etapa__pie { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.etapa .mapa { margin-bottom: 40px; }
+.mitades { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; align-items: start; }
+.datos, .lista { margin: 14px 0 0; border-top: 1px solid var(--line-3); font-size: 14.5px; line-height: 1.6; color: #c6c9cf; }
+.datos > div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.datos dt { color: var(--muted); }
+.datos dd { margin: 0; }
+.lista li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.lista small { display: block; font-size: 13px; color: var(--muted); }
+.decision { padding: 28px; border: 1px solid rgba(96, 165, 250, .4); border-radius: 10px; background: #0a0f18; }
+.decision p { max-width: 66ch; margin-top: 10px; font-size: 14.5px; line-height: 1.65; color: #c6c9cf; }
+.decision .btn { margin-top: 22px; }
+.respuestas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 36px; }
+.respuestas > div { padding-top: 16px; border-top: 2px solid #5b606a; font-size: 14.5px; color: var(--muted); }
+.respuestas strong { display: block; margin: 2px 0 8px; font-size: clamp(26px, 3.4vw, 36px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; color: var(--fg-strong); }
+.respuestas .abierta { border-color: var(--red); }
+.respuestas .abierta strong { color: #ff8a92; }
+
+/* ---- Pantallas medianas y pequeñas ---- */
+@media (max-width: 960px) {
+  .hechos { grid-template-columns: 1fr 1fr; }
+  .hechos > div:nth-child(3) { border-left: 0; }
+  .hechos > div:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
+  .servidores, .hoy, .mitades, .ticket__texto { grid-template-columns: minmax(0, 1fr); }
+  .ticket__texto .btn { grid-column: 1; }
+  .mapa { max-width: 440px; aspect-ratio: 360 / 560; }
+  .mapa .ancho { display: none; }
+  .mapa .alto { display: block; }
+  .rotulo { font-size: 16px; }
+  .rotulo--2 { font-size: 14px; }
+}
+
+@media (max-width: 680px) {
+  .hechos { grid-template-columns: 1fr; }
+  .hechos > div + div { border-left: 0; border-top: 1px solid var(--line-2); }
+
+  /* La tabla de servidores deja nombre y resultado; el resto está en la ficha. */
+  .servidores .tabla :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { display: none; }
+
+  .herramientas thead { display: none; }
+  .herramientas, .herramientas tbody { display: block; border-top: 1px solid var(--line-3); }
+  .herramientas tbody { border: 0; }
+  .herramientas tr { display: block; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .herramientas tbody :is(th, td) { display: block; width: auto; padding: 0; border: 0; }
+  .herramientas tbody td { margin-top: 8px; }
+  .herramientas tbody td::before { content: attr(data-rotulo); display: block; font-size: 12.5px; color: var(--muted); }
+
+  .etapas { gap: 6px; padding-block: 20px 32px; }
+  .etapas button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .etapa__pie .btn { flex: 1 1 100%; white-space: normal; }
+  .datos > div, .respuestas { grid-template-columns: 1fr; }
+  .decision, .ficha { padding: 20px 16px; }
+}

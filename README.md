@@ -21,8 +21,15 @@ Páginas principales:
 | --- | --- |
 | `frontend/index.html` | Sitio principal |
 | `frontend/plataforma.html` | Demo interactiva de la consola, con datos ficticios de «Andina Pay» |
-| `frontend/demo.html` | Reservar una demo |
-| `frontend/brecha.html` | Respuesta ante una brecha |
+| `frontend/caso-php.html` | Caso guiado: un CVE real de PHP en seis servidores ficticios |
+| `frontend/registro.html` | Registro con una encuesta de 2 minutos; guarda en Supabase |
+| `frontend/privacidad.html` | Qué datos guarda la web y para qué |
+
+Todas las páginas están en español e inglés. El español va escrito en el HTML y el inglés en `frontend/assets/js/en-*.js`: si cambias una frase en español, cambia también su clave en ese archivo.
+
+### Registro en Supabase
+
+La web solo puede añadir respuestas, nunca leerlas. La guía para [crear la tabla, conectarla y ver las respuestas](backend/supabase/README.md) está en el backend. En local la encuesta funciona, pero no envía nada.
 
 ### Verlo en local
 

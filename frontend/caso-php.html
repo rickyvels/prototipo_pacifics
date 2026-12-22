@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Un CVE crítico de PHP, paso a paso — Pacifics</title>
   <meta name="description" content="Un CVE real de PHP en seis servidores ficticios: qué está afectado, hasta dónde llega el camino y por qué cerrar el ticket no basta.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0c1118">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,14 +77,14 @@
           </ol>
         </div>
       </div>
-      <div class="etapa__pie"><button class="btn btn--light btn--lg" type="button" data-ir="2">Buscar servidores afectados</button></div>
+      <div class="etapa__pie"><button class="btn btn--primary btn--lg" type="button" data-ir="2">Buscar servidores afectados</button></div>
     </section>
 
     <section class="etapa" data-etapa="2" hidden>
       <h1 tabindex="-1">Tres de los seis servidores están afectados</h1>
       <p class="etapa__intro">Ninguna herramienta tenía la lista completa. Qualys nunca vio web-promos-02, y mirando solo la versión se habría marcado api-pagos-01 por error. Elige un servidor para ver el motivo.</p>
       <div class="servidores" data-servidores></div>
-      <div class="etapa__pie"><button class="btn btn--light btn--lg" type="button" data-ir="3">Ver hasta dónde llegan</button></div>
+      <div class="etapa__pie"><button class="btn btn--primary btn--lg" type="button" data-ir="3">Ver hasta dónde llegan</button></div>
     </section>
 
     <section class="etapa" data-etapa="3" hidden>
@@ -109,7 +109,7 @@
           </ul>
         </div>
       </div>
-      <div class="etapa__pie"><button class="btn btn--light btn--lg" type="button" data-ir="4">Decidir qué hacer</button></div>
+      <div class="etapa__pie"><button class="btn btn--primary btn--lg" type="button" data-ir="4">Decidir qué hacer</button></div>
     </section>
 
     <section class="etapa" data-etapa="4" hidden>
@@ -118,7 +118,7 @@
       <div class="decision" data-decision="parche">
         <h2>Pasar web-clientes-01 a la última versión de PHP 8.3</h2>
         <p>La rama 8.1 también tiene arreglo (8.1.29 y, para el rodeo, 8.1.30), pero ya no recibe parches de seguridad. Antes hay que probar la web con la versión nueva y acordar el reinicio de Apache con el equipo que la lleva.</p>
-        <button class="btn btn--light btn--lg" type="button" data-aprobar="parche">Aprobar y comprobar</button>
+        <button class="btn btn--primary btn--lg" type="button" data-aprobar="parche">Aprobar y comprobar</button>
       </div>
     </section>
 
@@ -141,7 +141,7 @@
       <div class="decision" data-si="parche">
         <h2>Quitar svc-despliegue del grupo bd-clientes-escritura</h2>
         <p>Corta el camino de los dos servidores a la vez. Hay que reiniciar Apache en ambos: hasta entonces, el servicio conserva el grupo anterior. Antes de aprobar, confirma con el equipo de plataforma que los despliegues no escriben en esa base.</p>
-        <button class="btn btn--light btn--lg" type="button" data-aprobar="corte">Aprobar y comprobar</button>
+        <button class="btn btn--primary btn--lg" type="button" data-aprobar="corte">Aprobar y comprobar</button>
       </div>
 
       <div class="mitades" data-si="corte">
@@ -160,7 +160,7 @@
         </div>
       </div>
       <div class="etapa__pie" data-si="corte">
-        <a class="btn btn--light btn--lg" href="registro.html?ref=caso-php">Quiero probarlo con un caso mío</a>
+        <a class="btn btn--primary btn--lg" href="registro.html?ref=caso-php">Quiero probarlo con un caso mío</a>
         <button class="btn btn--dark btn--lg" type="button" data-reiniciar>Empezar de nuevo</button>
       </div>
     </section>

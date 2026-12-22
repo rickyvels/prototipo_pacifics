@@ -267,7 +267,7 @@ class RepositorioEscenarioTest(unittest.TestCase):
 class PublicacionTest(unittest.TestCase):
     """La consola publicada detrás de un proxy que termina HTTPS (Render, Railway, Fly.io…)."""
 
-    ORIGEN = "https://app.pacifics.in"
+    ORIGEN = "https://consola.example.com"
 
     def setUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
@@ -278,7 +278,7 @@ class PublicacionTest(unittest.TestCase):
         self.app.state.accounts.create("admin@example.test", "andina", "admin", self.password)
         # El proxy recibe HTTPS y reenvía la petición por HTTP conservando el Host.
         self.client = self.enterContext(
-            TestClient(self.app, base_url="http://app.pacifics.in", follow_redirects=False)
+            TestClient(self.app, base_url="http://consola.example.com", follow_redirects=False)
         )
 
     def login(self, origin=ORIGEN, forwarded="203.0.113.10", password=None):
@@ -309,7 +309,7 @@ class PublicacionTest(unittest.TestCase):
         self.assertEqual(self.client.get("/api/state", headers={"Cookie": session}).status_code, 401)
 
     def test_rejects_other_origins(self):
-        for origin in ("https://evil.example", "http://app.pacifics.in", "http://127.0.0.1:10000", "null"):
+        for origin in ("https://evil.example", "http://consola.example.com", "http://127.0.0.1:10000", "null"):
             self.assertEqual(self.login(origin=origin).status_code, 403, origin)
 
     def test_login_limit_counts_each_visitor(self):
@@ -327,10 +327,10 @@ class PublicacionTest(unittest.TestCase):
             self.assertNotIn("Strict-Transport-Security", client.get("/login").headers)
 
     def test_public_origin_must_be_https(self):
-        self.assertEqual(normalizar_origen_publico("https://APP.pacifics.in/"), "https://app.pacifics.in")
+        self.assertEqual(normalizar_origen_publico("https://CONSOLA.example.com/"), "https://consola.example.com")
         self.assertEqual(normalizar_origen_publico("http://localhost:8001"), "http://localhost:8001")
-        for invalid in ("http://app.pacifics.in", "https://app.pacifics.in/consola", "app.pacifics.in",
-                        "https://user:secret@app.pacifics.in", "ftp://app.pacifics.in"):
+        for invalid in ("http://consola.example.com", "https://consola.example.com/consola", "consola.example.com",
+                        "https://user:secret@consola.example.com", "ftp://consola.example.com"):
             with self.assertRaises(ValueError, msg=invalid):
                 normalizar_origen_publico(invalid)
         with self.assertRaises(ValueError):

@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const { t, numero, traducir } = window.Pacifics;
+  const { t, traducir } = window.Pacifics;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,6 +67,7 @@
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     phone: '<path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/>',
+    sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
     play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>',
     graph: '<circle cx="5.5" cy="6" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="18.5" cy="15" r="1.8"/><path d="M8 6h8M7 8.2l3.8 7.6M17.2 8.3 13.3 15.8M14.4 17.3l2.5-1.3"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
@@ -277,10 +278,7 @@
       const ax = a.left - box.left;
       const ay = a.top - box.top + a.height / 2;
       const tilesRight = Math.max(...sourceBtns.map((b) => b.getBoundingClientRect().right)) - box.left;
-      const defs =
-        '<defs><linearGradient id="flow-grad" x1="0" x2="1" y1="0" y2="0">' +
-        '<stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs>';
-      let html = defs;
+      let html = "";
       paths = {};
       sourceBtns.forEach((b, i) => {
         const r = b.getBoundingClientRect();
@@ -383,49 +381,22 @@
   });
 
   /* ------------------------------------------------------------------------
-     Consola: contadores y barras al entrar en pantalla
-     ------------------------------------------------------------------------ */
-  const animateConsole = (consoleEl) => {
-    $$("[data-count]", consoleEl).forEach((el) => {
-      const target = parseInt(el.dataset.count, 10);
-      if (reduceMotion) { el.textContent = numero(target); return; }
-      const start = performance.now();
-      const dur = 1100;
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = numero(Math.round(target * eased));
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-    $$(".sev__fill", consoleEl).forEach((el) => (el.style.width = el.dataset.width));
-  };
-
-  document.addEventListener("idioma", () =>
-    $$(".console [data-count]").forEach((el) => { el.textContent = numero(el.dataset.count); }));
-
-  /* ------------------------------------------------------------------------
      Aparición al hacer scroll
      ------------------------------------------------------------------------ */
-  const consoleEl = $(".console");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
-          if (entry.target === consoleEl) animateConsole(consoleEl);
           io.unobserve(entry.target);
         });
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
     $$(".reveal, .chart").forEach((el) => io.observe(el));
-    if (consoleEl) io.observe(consoleEl);
   } else {
     $$(".reveal, .chart").forEach((el) => el.classList.add("is-in"));
-    if (consoleEl) animateConsole(consoleEl);
   }
 
   /* ------------------------------------------------------------------------

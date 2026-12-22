@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pacifics — Intelligent Security. Efficient by Design.</title>
   <meta name="description" content="Pacifics cruza lo que ya saben tus herramientas de seguridad y te muestra qué sigue expuesto, con la evidencia de cada dato.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0c1118">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,7 @@
   <script src="assets/js/en-comun.js" defer></script>
   <script src="assets/js/en-inicio.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/video.js" defer></script>
   <script src="assets/js/caso.js" defer></script>
 </head>
 <body>
@@ -24,7 +25,6 @@
 
   <!-- Barra de anuncio -->
   <a class="announce" href="caso-php.html">
-    <span class="announce__dot announce__dot--new" aria-hidden="true"></span>
     <span>Nuevo: un CVE crítico de PHP, del aviso a la comprobación.</span>
     <span class="announce__cta">Recorrer el caso <span class="ico" data-icon="arrow"></span></span>
   </a>
@@ -133,7 +133,7 @@
           <button type="button" data-idioma="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
         <a class="btn btn--outline" href="plataforma.html">Ver la demo</a>
-        <a class="btn btn--light" href="registro.html?ref=cabecera">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
+        <a class="btn btn--primary" href="registro.html?ref=cabecera">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
           <span class="ico ico--open" data-icon="menu"></span>
           <span class="ico ico--close" data-icon="close"></span>
@@ -162,7 +162,7 @@
         <a class="mobile-nav__link" href="#faq">Preguntas frecuentes</a>
       </div>
       <div class="mobile-nav__actions">
-        <a class="btn btn--light btn--lg" href="registro.html?ref=menu">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
+        <a class="btn btn--primary btn--lg" href="registro.html?ref=menu">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
         <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo interactiva</a>
       </div>
   </div>
@@ -172,105 +172,40 @@
          HERO
          ================================================================ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__glow" aria-hidden="true"></div>
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>We pacify the chaos of security.</p>
+        <p class="hero__intro">We pacify the chaos of security.</p>
         <h1 class="hero__title" id="hero-title">Más allá de encontrar fallos.</h1>
         <p class="hero__lead">
           Pacifics cruza lo que ya saben tus herramientas de seguridad y te muestra
-          <span class="grad">qué sigue expuesto</span>, con la evidencia de cada dato.
+          <span class="acento">qué sigue expuesto</span>, con la evidencia de cada dato.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--light btn--lg" href="registro.html?ref=portada">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
+          <a class="btn btn--primary btn--lg" href="registro.html?ref=portada">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
           <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
         </div>
         <p class="hero__nota">El registro son 11 preguntas cortas, unos 2 minutos.</p>
-
-        <div class="hero__try">
-          <p class="hero__try-title">Recorre Pacifics sin crear una cuenta.</p>
-          <div class="hero__try-row">
-            <a class="pill" href="plataforma.html">
-              <span class="ico" data-icon="play"></span> Abrir la demo interactiva
-              <span class="pill__status">Datos ficticios</span>
-            </a>
-            <a class="pill" href="caso-php.html">
-              <span class="ico" data-icon="bug"></span> Recorrer el CVE de PHP
-              <span class="pill__status">CVE real</span>
-            </a>
-          </div>
-        </div>
       </div>
 
-      <!-- Mockup de la consola (enlaza a la demo interactiva) -->
-      <div class="showcase">
-        <a class="console console--link" href="plataforma.html" aria-label="Abrir la demo interactiva. Vista previa de la consola con el caso ficticio Andina Pay: 3 fuentes conectadas, 214 entidades correlacionadas, 1.307 hallazgos y 1 ruta hacia datos críticos.">
-          <div class="console__bar" aria-hidden="true">
-            <span class="console__dots"><i></i><i></i><i></i></span>
-            <span class="console__url">demo / andina-pay</span>
-            <span class="console__live console__live--demo">Demo</span>
-          </div>
-          <div class="console__body" aria-hidden="true">
-            <div class="console__side">
-              <div class="console__org"><span class="console__org-av">AP</span><span>Andina Pay<small>Organización de demo</small></span><span class="ico" data-icon="chevron"></span></div>
-              <div class="console__nav">
-                <span class="is-active"><span class="ico" data-icon="grid"></span>Inicio</span>
-                <span><span class="ico" data-icon="plug"></span>Fuentes <em class="badge badge--muted">3</em></span>
-                <span><span class="ico" data-icon="server"></span>Activos</span>
-                <span><span class="ico" data-icon="bug"></span>Vulnerabilidades</span>
-                <span><span class="ico" data-icon="route"></span>Rutas de ataque <em class="badge">1</em></span>
-                <span><span class="ico" data-icon="wrench"></span>Remediación</span>
-                <span><span class="ico" data-icon="file-check"></span>Evidencia</span>
-                <span><span class="ico" data-icon="settings"></span>Ajustes</span>
-              </div>
-            </div>
-            <div class="console__main">
-              <div class="console__head">
-                <h3>Inicio</h3>
-                <div class="console__tools">
-                  <span class="console__search"><span class="ico" data-icon="search"></span>Buscar…<kbd>Ctrl K</kbd></span>
-                  <span class="console__cta"><span class="ico" data-icon="plus"></span>Conectar fuente</span>
-                </div>
-              </div>
-              <div class="onb-mini">
-                <div class="onb-mini__top"><strong>Primeros pasos</strong><span>3 de 4</span></div>
-                <div class="onb-mini__bar"><i></i></div>
-                <div class="onb-mini__next"><span class="ico" data-icon="shield-check"></span>Siguiente: verifica que la remediación cerró la ruta</div>
-              </div>
-              <div class="kpis">
-                <div class="kpi"><div class="kpi__label">Fuentes conectadas</div><div class="kpi__row"><span class="kpi__value" data-count="3">3</span><span class="kpi__delta">de 3</span></div></div>
-                <div class="kpi"><div class="kpi__label">Entidades correlacionadas</div><div class="kpi__row"><span class="kpi__value" data-count="214">214</span></div></div>
-                <div class="kpi"><div class="kpi__label">Hallazgos</div><div class="kpi__row"><span class="kpi__value" data-count="1307">1.307</span></div></div>
-                <div class="kpi"><div class="kpi__label">Rutas a datos críticos</div><div class="kpi__row"><span class="kpi__value" data-count="1">1</span><span class="kpi__delta kpi__delta--crit">crítica</span></div></div>
-              </div>
-              <div class="console__grid">
-                <div class="panel">
-                  <div class="panel__head">
-                    <div><div class="panel__title">Prioridades con contexto</div><div class="panel__sub">Ordenadas por ruta, exposición y evidencia</div></div>
-                    <span class="panel__count">3</span>
-                  </div>
-                  <div class="approvals">
-                    <div class="approval"><span class="approval__dot" style="background:#e40014"></span><span class="approval__text">Ruta hacia datos de transacciones<span class="approval__meta">api-pagos-staging · 3 fuentes</span></span><span class="approval__btn">Ver ruta</span></div>
-                    <div class="approval"><span class="approval__dot" style="background:#0466c8"></span><span class="approval__text">Rol de consultora sin uso alcanza producción<span class="approval__meta">IAM · Alta</span></span><span class="approval__btn">Revisar</span></div>
-                    <div class="approval"><span class="approval__dot" style="background:#60a5fa"></span><span class="approval__text">Endpoint de exportación sin autenticación<span class="approval__meta">Pentest · Alta</span></span><span class="approval__btn">Revisar</span></div>
-                  </div>
-                </div>
-                <div class="panel">
-                  <div class="panel__head">
-                    <div><div class="panel__title">Hallazgos por severidad</div><div class="panel__sub">Solo 3 forman parte de una ruta a datos críticos</div></div>
-                  </div>
-                  <div class="sev">
-                    <div class="sev__row"><span>Crítica</span><span class="sev__track"><span class="sev__fill sev__fill--crit" data-width="6%"></span></span><span class="sev__num">38</span></div>
-                    <div class="sev__row"><span>Alta</span><span class="sev__track"><span class="sev__fill sev__fill--high" data-width="34%"></span></span><span class="sev__num">215</span></div>
-                    <div class="sev__row"><span>Media</span><span class="sev__track"><span class="sev__fill sev__fill--med" data-width="100%"></span></span><span class="sev__num">652</span></div>
-                    <div class="sev__row"><span>Baja</span><span class="sev__track"><span class="sev__fill sev__fill--low" data-width="62%"></span></span><span class="sev__num">402</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <span class="console__open" aria-hidden="true">Abrir la demo interactiva <span class="ico" data-icon="arrow"></span></span>
-        </a>
+      <!-- Video de demostración. video.js elige el archivo según el idioma. -->
+      <div class="hero-video">
+        <video class="hero-video__media" data-video="assets/video/pacifics-demo" poster="assets/video/pacifics-demo-es.jpg"
+          width="1920" height="1080" muted playsinline controls preload="metadata"
+          aria-label="Demostración de Pacifics en 30 segundos: ante un CVE crítico de PHP, cruza los datos de seis servidores ficticios, encuentra los dos vulnerables que están en internet y muestra cómo llegan a la base de clientes."></video>
+        <button class="hero-video__sonido" type="button" hidden><span class="ico" data-icon="sound"></span> Ver con sonido</button>
+      </div>
 
+      <div class="container hero__try">
+        <p class="hero__try-title">Recorre Pacifics sin crear una cuenta.</p>
+        <div class="hero__try-row">
+          <a class="pill" href="plataforma.html">
+            <span class="ico" data-icon="play"></span> Abrir la demo interactiva
+            <span class="pill__status">Datos ficticios</span>
+          </a>
+          <a class="pill" href="caso-php.html">
+            <span class="ico" data-icon="bug"></span> Recorrer el CVE de PHP
+            <span class="pill__status">CVE real</span>
+          </a>
+        </div>
         <details class="walkthrough">
           <summary><span class="ico" data-icon="chevron-right"></span>Qué verás en la demo</summary>
           <div class="walkthrough__grid">
@@ -295,7 +230,7 @@
               <h2 class="trust__title" id="trust-title">Pensado para conectarse con <strong>las herramientas que ya utilizas.</strong></h2>
               <p class="trust__note">Pacifics no reemplaza tus herramientas: se ubica por encima de ellas como una capa de inteligencia. Primeros conectores en desarrollo: Tenable y Qualys. El resto son objetivos del roadmap.</p>
             </div>
-            <div><a class="btn btn--light btn--lg" href="registro.html?ref=integraciones">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a></div>
+            <div><a class="btn btn--primary btn--lg" href="registro.html?ref=integraciones">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a></div>
           </div>
           <div class="trust__grid">
             <div class="logo-card" data-names="Tenable:En desarrollo|Informes de pentest:Red Team|Jira:Tickets"><span class="logo-card__name">Tenable</span><span class="logo-card__cat">En desarrollo</span></div>
@@ -378,7 +313,7 @@
             <div class="ticket__texto">
               <h3 class="h3">El ticket está cerrado.<span class="dim">El camino, no.</span></h3>
               <p class="lead">El escáner confirmó el parche de web-clientes-01 y el ticket se cerró. Pero web-promos-02 usa la misma cuenta, nunca estuvo en el escaneo y desde ahí se sigue llegando a los datos de clientes.</p>
-              <a class="btn btn--light btn--lg" href="caso-php.html">Seguir el caso hasta el final <span class="ico ico--arrow" data-icon="arrow"></span></a>
+              <a class="btn btn--primary btn--lg" href="caso-php.html">Seguir el caso hasta el final <span class="ico ico--arrow" data-icon="arrow"></span></a>
             </div>
             <div class="mapa" data-mapa="parche"></div>
           </div>
@@ -501,7 +436,7 @@
 
           <figure class="idea reveal">
             <span class="idea__label">Idea central</span>
-            <blockquote class="idea__text">La cobertura mide lo que se observa. <span class="grad">El contexto mide lo que se entiende.</span></blockquote>
+            <blockquote class="idea__text">La cobertura mide lo que se observa. <span class="acento">El contexto mide lo que se entiende.</span></blockquote>
           </figure>
         </section>
 
@@ -626,35 +561,35 @@
               <span class="stmt__num">01</span>
               <div>
                 <span class="stmt__label">CONNECT · Conectar</span>
-                <p class="stmt__text">Trae los datos que <span class="hl hl--blue">ya existen</span> (escáneres, inventarios, cloud, identidades y pentests) con <span class="hl hl--green">acceso de solo lectura.</span></p>
+                <p class="stmt__text">Trae los datos que <span class="acento">ya existen</span> (escáneres, inventarios, cloud, identidades y pentests) con <span class="acento">acceso de solo lectura.</span></p>
               </div>
             </div>
             <div class="stmt reveal">
               <span class="stmt__num">02</span>
               <div>
                 <span class="stmt__label">CORRELATE · Correlacionar</span>
-                <p class="stmt__text">Resuelve que <span class="hl hl--sky">la IP del escáner, la instancia cloud y el servicio</span> son <span class="hl hl--blue">una sola entidad.</span></p>
+                <p class="stmt__text">Resuelve que <span class="acento">la IP del escáner, la instancia cloud y el servicio</span> son <span class="acento">una sola entidad.</span></p>
               </div>
             </div>
             <div class="stmt reveal">
               <span class="stmt__num">03</span>
               <div>
                 <span class="stmt__label">DISCOVER · Descubrir</span>
-                <p class="stmt__text">Responde <span class="hl hl--indigo">desde qué activos expuestos</span> se alcanza un dato crítico, y <span class="hl hl--blue">con qué evidencia.</span></p>
+                <p class="stmt__text">Responde <span class="acento">desde qué activos expuestos</span> se alcanza un dato crítico, y <span class="acento">con qué evidencia.</span></p>
               </div>
             </div>
             <div class="stmt reveal">
               <span class="stmt__num">04</span>
               <div>
                 <span class="stmt__label">PRIORITIZE · Priorizar</span>
-                <p class="stmt__text">Combina exposición, criticidad, privilegios y evidencia en <span class="hl hl--green">una lista corta y explicable.</span></p>
+                <p class="stmt__text">Combina exposición, criticidad, privilegios y evidencia en <span class="acento">una lista corta y explicable.</span></p>
               </div>
             </div>
             <div class="stmt reveal">
               <span class="stmt__num">05</span>
               <div>
                 <span class="stmt__label">REMEDIATE &amp; VERIFY · Remediar y verificar</span>
-                <p class="stmt__text">Ordena las acciones por efecto y <span class="hl hl--sky">vuelve a evaluar el modelo</span> para confirmar que <span class="hl hl--green">la ruta se cerró.</span></p>
+                <p class="stmt__text">Ordena las acciones por efecto y <span class="acento">vuelve a evaluar el modelo</span> para confirmar que <span class="acento">la ruta se cerró.</span></p>
               </div>
             </div>
           </div>
@@ -748,7 +683,7 @@
             </ol>
             <div class="callout__foot">
               <p>Con una sola corrección, reducir el rol, la ruta ya no alcanza los datos. Tras reingestar, Pacifics verifica que la ruta desapareció y lo registra como evidencia de reducción de riesgo.</p>
-              <a class="btn btn--light btn--lg" href="plataforma.html">Recorre el caso en la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
+              <a class="btn btn--primary btn--lg" href="plataforma.html">Recorre el caso en la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
             </div>
           </div>
         </section>
@@ -1160,7 +1095,7 @@
             <p>No queremos agregar más ruido a la ciberseguridad. Queremos transformar la complejidad en inteligencia, contexto y eficiencia. Buscamos organizaciones piloto.</p>
           </div>
           <div class="closing__ctas">
-            <a class="btn btn--light btn--lg" href="registro.html?ref=cierre">Ser cliente piloto <span class="ico ico--arrow" data-icon="arrow"></span></a>
+            <a class="btn btn--primary btn--lg" href="registro.html?ref=cierre">Ser cliente piloto <span class="ico ico--arrow" data-icon="arrow"></span></a>
             <a class="btn btn--dark btn--lg" href="plataforma.html">Explorar la demo <span class="ico ico--arrow" data-icon="arrow"></span></a>
           </div>
         </section>

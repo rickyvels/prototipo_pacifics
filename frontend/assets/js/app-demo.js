@@ -289,7 +289,7 @@
         title: "Remedia y verifica",
         desc: "Aprueba la acción con más efecto, aplícala y comprueba que la ruta desapareció.",
         done: state.verified,
-        actions: `<a class="btn btn--light btn--sm" href="#remediacion">${ico("wrench")}Ir a remediación</a>`
+        actions: `<a class="btn btn--primary btn--sm" href="#remediacion">${ico("wrench")}Ir a remediación</a>`
       }
     ];
     const cur = list.findIndex((s) => !s.done);
@@ -305,7 +305,7 @@
       return `<section class="onb" aria-labelledby="onb-t">
         <div class="onb__head"><div><h2 class="onb__title" id="onb-t">Recorriste el flujo completo <span class="onb__count">${t("{n} de 4", { n: 4 })}</span></h2>
         <p class="view__sub">Connect → Correlate → Discover → Prioritize → Remediate &amp; Verify, con datos ficticios. ¿Lo vemos con los tuyos?</p></div>
-        <div class="onb-step__actions"><a class="btn btn--light btn--sm" href="registro.html?ref=demo-completa">Quiero probarlo con mis datos</a>${btn("reset", "Reiniciar", "outline", "refresh")}</div></div>
+        <div class="onb-step__actions"><a class="btn btn--primary btn--sm" href="registro.html?ref=demo-completa">Quiero probarlo con mis datos</a>${btn("reset", "Reiniciar", "outline", "refresh")}</div></div>
         <div class="onb__bar"><i style="width:100%"></i></div></section>`;
     }
     return `<section class="onb" aria-labelledby="onb-t">
@@ -463,7 +463,7 @@
             <li>${ico("layers")}Evidencia de tres fuentes independientes: AWS, Tenable y pentest.</li>
             <li>${ico("eye")}Ningún eslabón era «crítico» por separado.</li></ul></div>
           <div><h3>Acciones ordenadas por efecto</h3><ul class="why">${ACTIONS.map((a, i) => `<li>${ico(state.actions[a.key] === "applied" ? "check-circle" : "chevron-right")}<span><strong style="color:var(--fg-strong);font-weight:500">${i + 1}. ${t(a.title)}</strong><br>${t(a.effect)} · ${t(actionState(a.key))}</span></li>`).join("")}</ul>
-            <div class="onb-step__actions" style="justify-content:flex-start;margin-top:12px"><a class="btn btn--light btn--sm" href="#remediacion">${ico("wrench")}Ir a remediación</a></div></div>
+            <div class="onb-step__actions" style="justify-content:flex-start;margin-top:12px"><a class="btn btn--primary btn--sm" href="#remediacion">${ico("wrench")}Ir a remediación</a></div></div>
         </div>
       </article>
       <article class="route">
@@ -497,7 +497,7 @@
     }).join("");
     const box = state.verified
       ? `<div class="verify is-ok"><div><h3>${ico("shield-check")} Ruta cerrada y verificada</h3><p>Tras reingestar los datos, la ruta ya no alcanza s3://andina-exports-tx. Quedó registrado como evidencia de reducción de riesgo.</p></div><a class="btn btn--outline btn--sm" href="#evidencia">${ico("file-check")}Ver evidencia</a></div>`
-      : `<div class="verify"><div><h3>Verificar el resultado</h3><p>${applied ? "Reingesta las fuentes y comprueba si la ruta sigue existiendo." : "Aprueba y aplica al menos una acción. La de más efecto es reducir el rol."}</p></div>${applied ? btn("verify", "Reingestar y verificar", "light", "refresh") : '<button class="btn btn--light btn--sm" type="button" disabled>Reingestar y verificar</button>'}</div>`;
+      : `<div class="verify"><div><h3>Verificar el resultado</h3><p>${applied ? "Reingesta las fuentes y comprueba si la ruta sigue existiendo." : "Aprueba y aplica al menos una acción. La de más efecto es reducir el rol."}</p></div>${applied ? btn("verify", "Reingestar y verificar", "light", "refresh") : '<button class="btn btn--primary btn--sm" type="button" disabled>Reingestar y verificar</button>'}</div>`;
     return `<div class="actions">${list}</div>${box}
       <p class="hint" style="margin-top:14px">${ico("users")}Pacifics propone; las personas aprueban. En esta demo, «aplicar» solo simula el cambio.</p>`;
   };

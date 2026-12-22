@@ -124,7 +124,7 @@ class ConsoleTest(unittest.TestCase):
     def test_access_and_login_limit(self):
         response, _ = self.request("GET", "/", 303)
         self.assertEqual(response.headers.get("Location"), "/login")
-        for public_path in ("/index.html", "/demo.html", "/plataforma.html", "/assets/js/app-demo.js"):
+        for public_path in ("/index.html", "/registro.html", "/caso-php.html", "/plataforma.html", "/assets/js/app-demo.js"):
             self.request("GET", public_path, 404)
         _, login_page = self.request("GET", "/login")
         self.assertIn(b'href="/acceso_consola.css"', login_page)

@@ -275,7 +275,7 @@ const ETIQUETAS_EVENTO = {
   DEMO_INITIALIZED: 'Escenario cargado', IMPORT_DEMO: 'Muestra importada', APPROVAL: 'Propuesta aprobada', VERIFY: 'Remediación verificada',
   HITL_APPROVED: 'Propuesta aprobada', HITL_REJECTED: 'Propuesta rechazada', HITL_EVIDENCE_REQUESTED: 'Evidencia solicitada',
   HITL_EVIDENCE_REVISED: 'Evidencia actualizada', HITL_REOPENED: 'Decisión reabierta', HITL_VERIFIED: 'Remediación verificada',
-  LOGIN: 'Inicio de sesión', SECOND_FACTOR_LOCKED: 'Segundo factor bloqueado', RECOVERY_CODE_USED: 'Código de recuperación usado',
+  LOGIN: 'Inicio de sesión', SECOND_FACTOR_LOCKED: 'Segundo factor bloqueado', SESSION_LOCKED: 'Sesión cerrada por intentos', RECOVERY_CODE_USED: 'Código de recuperación usado',
   PASSWORD_CHANGED: 'Contraseña cambiada', TWO_FACTOR_ENABLED: 'Segundo factor activado', TWO_FACTOR_DISABLED: 'Segundo factor desactivado',
   RECOVERY_CODES_REGENERATED: 'Códigos de recuperación renovados', SESSIONS_CLOSED: 'Sesiones cerradas', USER_CREATED: 'Usuario invitado',
   USER_ROLE_CHANGED: 'Rol cambiado', USER_ENABLED: 'Usuario activado', USER_DISABLED: 'Usuario desactivado',
@@ -303,7 +303,7 @@ function vistaAuditoria() {
   const nombreCategoria = Object.fromEntries(CATEGORIAS);
   return heading('Auditoría', 'Trazabilidad de decisiones, importaciones, accesos y cambios de cuenta.',
     puedeRestablecer ? `<button onclick="if(confirm('¿Restablecer los datos del escenario de demostración? El registro de accesos se conserva.'))action('reset')">Restablecer demo</button>` : '') +
-    `<div class="v7-toolbar"><label for="v7-categoria">Categoría</label><select id="v7-categoria" onchange="categoriaAuditoria=this.value;show('audit')">${CATEGORIAS.map(([id, t]) => `<option value="${id}" ${id === categoriaAuditoria ? 'selected' : ''}>${t}</option>`).join('')}</select>${registroSeguridad.length || !sessionRequired ? '' : '<small>Solo ves tus propios accesos; los administradores ven toda la organización.</small>'}</div>` +
+    `<div class="v7-toolbar"><label for="v7-categoria">Categoría</label><select id="v7-categoria" onchange="categoriaAuditoria=this.value;show('audit')">${CATEGORIAS.map(([id, t]) => `<option value="${id}" ${id === categoriaAuditoria ? 'selected' : ''}>${t}</option>`).join('')}</select>${!cuentaActual || cuentaActual.role === 'admin' ? '' : '<small>Solo ves tus propios accesos; los administradores ven toda la organización.</small>'}</div>` +
     panel('Eventos', table(['Fecha', 'Categoría', 'Evento', 'Actor', 'Detalle'], eventos.map(e => [
       `<time datetime="${esc(e.time)}">${esc(fechaLegible(e.time))}</time>`, esc(nombreCategoria[e.categoria]), esc(etiquetaEvento(e.event)), esc(e.actor || '—'), esc(e.detail)
     ])));

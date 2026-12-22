@@ -60,7 +60,7 @@ function vistaVerificacion() {
   const pasos = [
     ['01', 'Ticket Jira', 'Sin integración con Jira: copia el ticket desde el plan.', state.approved ? 'Listo para copiar' : 'Esperando aprobación', state.approved],
     ['02', 'Cambio Terraform', 'Sin repositorio vinculado: el cambio se aplica en el modelo de la demo.', hecho ? 'Aplicado en la demo' : 'Pendiente', hecho],
-    ['03', 'Reingesta incremental', 'Se vuelve a leer solo la relación afectada.', hecho ? 'Relación retirada' : 'Pendiente', hecho],
+    ['03', 'Reingesta incremental', 'Simulada: la demo retira la relación del modelo sin volver a leer ninguna fuente.', hecho ? 'Relación retirada' : 'Pendiente', hecho],
     ['04', 'Verificación', 'Las rutas se recalculan sobre el modelo actualizado.', hecho ? `${activas} rutas activas` : 'Pendiente', hecho]
   ];
   const historial = state.logs.filter(l => /HITL|APPROV|VERIF/.test(l.event)).slice(0, 6);

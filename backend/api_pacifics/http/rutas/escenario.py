@@ -64,9 +64,10 @@ async def parse_action(request: Request) -> ScenarioAction:
     "requestBody": {"required": True, "content": {"application/json": {"schema": ScenarioAction.model_json_schema()}}},
 })
 async def submit_action(
+    # Primero el cuerpo: la cuenta se lee cuando la petición ya llegó completa (ver rutas/cuenta.py).
+    action: Annotated[ScenarioAction, Depends(parse_action)],
     account: ReadyAccount,
     service: EscenarioService,
-    action: Annotated[ScenarioAction, Depends(parse_action)],
 ):
     command = AccionEscenario(
         tipo=action.type, valor=action.value, revision=action.revision, revisada=action.reviewed is True,

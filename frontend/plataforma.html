@@ -13,7 +13,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/app.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/idioma.js"></script>
+  <script src="assets/js/en-comun.js" defer></script>
+  <script src="assets/js/en-demo.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/app-demo.js" defer></script>
 </head>
@@ -25,6 +27,10 @@
     <div class="demo-banner__links">
       <a href="index.html">Volver al sitio</a>
       <button type="button" data-action="reset">Reiniciar demo</button>
+      <div class="idioma" role="group" aria-label="Idioma">
+        <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button>
+        <button type="button" data-idioma="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 
@@ -54,7 +60,7 @@
           <div class="org__sep"></div>
           <button class="org__opt" type="button" aria-disabled="true" data-action="noop-org">
             <span class="ico" data-icon="plus"></span>
-            <span>Crear organización<small>Disponible en la consola real</small></span>
+            <span>Crear organización<small>No disponible en la demo</small></span>
           </button>
         </div>
       </div>
@@ -95,7 +101,7 @@
         <button class="search-btn" type="button" data-action="palette" aria-label="Buscar (Ctrl K)">
           <span class="ico" data-icon="search"></span><span class="search-btn__text">Buscar o ejecutar…</span><kbd>Ctrl K</kbd>
         </button>
-        <a class="btn btn--outline btn--sm" href="demo.html"><span class="ico" data-icon="calendar"></span>Reservar demo</a>
+        <a class="btn btn--outline btn--sm" href="registro.html?ref=demo">Registrarme</a>
         <button class="btn btn--light btn--sm" type="button" data-action="connect" aria-label="Conectar fuente"><span class="ico" data-icon="plus"></span><span class="btn__text">Conectar fuente</span></button>
       </header>
 
@@ -188,7 +194,7 @@
           <div class="view__head">
             <div>
               <h1 class="view__title" id="v-ajustes">Ajustes</h1>
-              <p class="view__sub">Organización de demo. En la consola real, cada organización es una frontera de aislamiento.</p>
+              <p class="view__sub">Organización de demo. En la consola, los datos de cada organización están separados de los demás.</p>
             </div>
           </div>
           <div class="settings">

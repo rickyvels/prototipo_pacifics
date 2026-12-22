@@ -128,14 +128,15 @@ function vistaIdentidades() {
     enRuta.has(activo.id) ? badge('EN RUTA', 'red') : badge('FUERA DE RUTA', 'green'),
     esc(activo.source)
   ]);
-  return heading('Identidades y permisos', 'Quién puede asumir qué y qué datos alcanza cada permiso.') +
+  return heading('Identidades y permisos', 'Quién puede asumir qué en Andina Pay y qué datos alcanza cada permiso.') +
+    '<div class="notice">Escenario ficticio. Las identidades, los permisos y sus relaciones son datos de demostración.</div>' +
     kpis([
       ['Identidades', identidades.filter(a => a.type === 'Identidad').length],
       ['Roles', identidades.filter(a => a.type === 'Rol').length],
-      ['Relaciones de permiso', vigentes.filter(([o, d]) => identidades.some(a => a.id === o || a.id === d)).length, 'observadas en las fuentes'],
+      ['Relaciones de permiso', vigentes.filter(([o, d]) => identidades.some(a => a.id === o || a.id === d)).length, 'en las fuentes de demostración'],
       ['En rutas activas', identidades.filter(a => enRuta.has(a.id)).length, '', identidades.some(a => enRuta.has(a.id)) ? 'is-danger' : 'is-ok']
     ]) +
-    panel('Identidades y relaciones observadas', table(['ID', 'Nombre', 'Tipo', 'Responsable', 'Criticidad', 'Relaciones observadas', 'Exposición', 'Fuente'], filas));
+    panel('Identidades y relaciones del modelo', table(['ID', 'Nombre', 'Tipo', 'Responsable', 'Criticidad', 'Relaciones', 'Exposición', 'Fuente'], filas));
 }
 
 function openNodeInGraph(id) {

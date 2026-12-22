@@ -76,7 +76,7 @@ function v3SubmitSimulation(){
   const r=v3Simulation.result;if(v3Simulation.status!=='ready'||!r||v3SimulationStale()){notify('Vuelve a simular el estado actual antes de enviar la propuesta.');return false;}
   if(!r.changed||state.verified){notify('El escenario no propone un cambio nuevo.');return false;}
   const d=v3DecisionState();d.status='pending';d.approvedRevision=null;d.reason='';d.sourceSimulation={at:r.at,revision:r.revision,beforePaths:r.beforePaths,afterPaths:r.afterPaths};state.approved=false;
-  v3DecisionHistory('HITL_SIMULATION_SUBMITTED','Escenario enviado a revisión',`${r.beforePaths} ruta activa en el estado actual; ${r.afterPaths} en el escenario. Se requiere una nueva aprobación.`);v3DecisionRefresh('Propuesta enviada a revisión. Se requiere aprobación humana.');return true;
+  v3DecisionHistory('HITL_SIMULATION_SUBMITTED','Escenario enviado a revisión',`${r.beforePaths} ${r.beforePaths===1?'ruta activa':'rutas activas'} en el estado actual; ${r.afterPaths} en el escenario. Se requiere una nueva aprobación.`);v3DecisionRefresh('Propuesta enviada a revisión. Se requiere aprobación humana.');return true;
 }
 
 function v3SimulationPipeline(){

@@ -173,30 +173,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Tarjetas de integraciones que rotan
-     ------------------------------------------------------------------------ */
-  const logoCards = $$(".logo-card[data-names]");
-  if (logoCards.length && !reduceMotion) {
-    logoCards.forEach((card, idx) => {
-      const names = card.dataset.names.split("|").map((n) => n.split(":"));
-      let i = 0;
-      const nameEl = $(".logo-card__name", card);
-      const catEl = $(".logo-card__cat", card);
-      setTimeout(function tick() {
-        card.classList.add("is-swapping");
-        setTimeout(() => {
-          i = (i + 1) % names.length;
-          nameEl.textContent = names[i][0];
-          catEl.textContent = names[i][1] || "";
-          traducir(card);
-          card.classList.remove("is-swapping");
-        }, 450);
-        setTimeout(tick, 4200);
-      }, 2400 + idx * 520);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      Stack interactivo: fuentes -> Pacifics -> mensaje
      ------------------------------------------------------------------------ */
   const SOURCES = {

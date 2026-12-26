@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Pacifics — secciones propias de la portada
+   ========================================================================== */
+
+/* ---- El problema: cuatro fuentes, cada una con su parte ---- */
+.fuentes {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto 1fr auto;
+  margin-top: 56px; border: 1px solid var(--line-2); border-radius: 8px;
+}
+.fuentes li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 14px; padding: 22px 20px; }
+.fuentes li + li { border-left: 1px solid var(--line-2); }
+.fuentes h3 { font-size: 14px; font-weight: 500; color: var(--muted); }
+.fuentes__ve { font-size: 18px; line-height: 1.35; letter-spacing: -.015em; color: var(--fg-strong); overflow-wrap: anywhere; }
+.fuentes__no { padding-top: 14px; border-top: 1px solid var(--line-2); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.fuentes__cierre { max-width: 24em; margin-top: 40px; font-size: clamp(23px, 2.9vw, 32px); font-weight: 500; line-height: 1.22; letter-spacing: -.03em; text-wrap: balance; color: var(--fg-strong); }
+
+/* ---- Cómo funciona: cinco pasos ---- */
+.pasos { margin-top: 56px; border-bottom: 1px solid var(--line-2); }
+.pasos li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line-2); }
+.pasos h3 { font-size: clamp(27px, 3.5vw, 42px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; color: var(--fg-strong); }
+.pasos p { max-width: 440px; justify-self: end; width: 100%; font-size: 16px; line-height: 1.55; color: #c6c9cf; }
+.pasos__estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; font-size: 14px; color: var(--muted); }
+.pasos__estado a, .cierre-seccion p a { color: var(--fg-strong); text-decoration: underline; text-decoration-color: #4a5463; text-underline-offset: 3px; }
+.pasos__estado a:hover, .cierre-seccion p a:hover { text-decoration-color: currentColor; }
+
+/* ---- Producto y caso: una pestaña, una imagen ---- */
+.captura, .momento { margin: 24px 0 0; }
+.captura > p, .momento > p { max-width: 46em; min-height: 3.1em; font-size: 17px; line-height: 1.55; color: #c6c9cf; }
+.captura > p { min-height: 0; }
+.captura img { width: 100%; height: auto; margin-top: 18px; border: 1px solid var(--line-2); border-radius: 10px; background: #060708; }
+.momento .mapa { margin-top: 18px; }
+.cierre-seccion { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 28px; }
+.cierre-seccion p { max-width: 620px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.cierre-seccion .btn { flex: none; }
+
+/* ---- Integraciones: lo que no cabe en la tabla ---- */
+.mas-conexiones { margin: 24px 0 0; font-size: 14px; line-height: 1.55; }
+.mas-conexiones > div { display: grid; grid-template-columns: 20% 1fr; padding: 6px 0; }
+.mas-conexiones dt { color: var(--muted); }
+.mas-conexiones dd { margin: 0; color: #c6c9cf; }
+
+@media (max-width: 960px) {
+  .fuentes { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .fuentes li:nth-child(3) { border-left: 0; }
+  .fuentes li:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
+  .pasos li { gap: 28px; }
+}
+
+@media (max-width: 640px) {
+  .fuentes { grid-template-columns: 1fr; margin-top: 36px; }
+  .fuentes li { row-gap: 10px; padding: 18px 16px; }
+  .fuentes li + li { border-left: 0; border-top: 1px solid var(--line-2); }
+  .fuentes__no { padding-top: 0; border-top: 0; }
+  .pasos { margin-top: 36px; }
+  .pasos li { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+  .pasos p { justify-self: start; }
+  .momento > p { min-height: 0; }
+  .cierre-seccion { flex-direction: column; align-items: flex-start; }
+  .mas-conexiones > div { grid-template-columns: 1fr; gap: 4px; }
+}

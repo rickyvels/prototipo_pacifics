@@ -8,3 +8,7 @@ tests/
 requirements-dev.txt
 Dockerfile
 .dockerignore
+.laboratorio/
+.ruff_cache/
+media/
+ejemplos/

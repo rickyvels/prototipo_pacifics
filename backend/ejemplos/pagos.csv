@@ -1,0 +1,4 @@
+caso,cuenta,recurso,accion,estado
+R01,svc-cobros,conciliacion,lectura,retirado
+R02,svc-cobros,archivo,lectura,retirado
+R03,svc-informes,archivo,lectura,retirado

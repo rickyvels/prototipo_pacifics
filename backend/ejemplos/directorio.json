@@ -1,0 +1,5 @@
+[
+  {"cuenta":"svc-cobros", "recurso":"conciliacion", "accion":"lectura", "estado":"vigente"},
+  {"cuenta":"svc-cobros", "recurso":"archivo", "accion":"escritura", "estado":"retirado"},
+  {"cuenta":"svc-informes", "recurso":"archivo", "accion":"lectura", "estado":"retirado"}
+]

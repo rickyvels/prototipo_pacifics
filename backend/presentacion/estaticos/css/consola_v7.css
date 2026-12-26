@@ -278,7 +278,7 @@
 /* ---------- Adaptación ---------- */
 @media (max-width: 1280px) {
   #app .topbar .v6-dock #v6-live span, #app .topbar .v6-dock #v6-play span { display: none; }
-  #app.app .topbar .search-trigger { min-width: 0; }
+  #app.app .topbar .search-trigger { flex: 0 0 34px; width: 34px; min-width: 34px; padding: 0; justify-content: center; }
   #app .search-copy, #app .search-trigger kbd { display: none; }
 }
 @media (max-width: 1100px) {
@@ -286,15 +286,27 @@
   #app .v7-api-cards, #app .v7-ai-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #app .v7-ai-chain li::after { display: none; }
 }
+@media (min-width: 701px) and (max-width: 935px) {
+  #app .topbar-page, #app .topbar .v6-dock :is(#v6-live, #v6-q), #app #v6-print { display: none !important; }
+  #app.app .topbar { padding-inline: 12px; gap: 6px; }
+}
 @media (max-width: 700px) {
   #app.app, #app.app.nav-collapsed { grid-template-columns: minmax(0, 1fr); }
   #app .collapse-nav, #app .topbar-page, #app .topbar .v6-dock :is(#v6-live, #v6-play, #v6-q), #app #v6-print, #app .core-load { display: none !important; }
   #app.app .topbar { padding: 0 12px; gap: 6px; }
   #app.app.nav-collapsed .brand > div, #app.app.nav-collapsed .navlabel, #app.app.nav-collapsed .v3-nav-name { display: revert; }
-  #app .workspace-select { max-width: 140px; }
+  #app .workspace-select { max-width: 154px; padding-inline: 6px; font-size: 12px; }
+  #app.app .topbar .topbar-left, #app.app .topbar .right { gap: 4px; }
+  #app.app .topbar .account-chip { max-width: 28vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   #app .v7-api-cards, #app .v7-ai-chain, #app .v7-validators { grid-template-columns: minmax(0, 1fr); }
   #app .v7-facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   #app .account-pop { right: -8px; width: min(260px, calc(100vw - 24px)); }
+}
+@media (max-width: 379px) {
+  #app.app .topbar .account-chip { font-size: 0; width: 48px; padding: 0; justify-content: center; }
+  #app.app .topbar .account-chip::before { display: none; }
+  #app.app .topbar .account-chip::after { content: "Cuenta"; font-size: 11px; }
+  #app.app .topbar { padding-inline: 5px; gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #app.app { transition: none; }
@@ -302,4 +314,142 @@
 @media print {
   #app .v7-tabs, #app .heading button, #app .notice { display: none !important; }
   #app .v7-report { max-width: none; padding: 0; border: 0; }
+}
+
+/* El plano resume las dos rutas de Andina Pay. Los controles abren su evidencia. */
+#app .mapa-lectura {
+  --azul-ruta: #83beff;
+  --trazo: #4985ac;
+  --permiso: #ff97a7;
+  --rol: #f4c577;
+  --mapa: #0b1828;
+  --tenue: #a9bdce;
+  margin-bottom: 16px;
+  border: 1px solid #293544;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--workspace-panel);
+  container-type: inline-size;
+}
+#app .mapa-lectura :is(header,footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 18px;
+}
+#app .mapa-lectura h3 { margin: 0; font-size: 16px; }
+#app .mapa-lectura [role=group] { display: flex; gap: 4px; }
+#app .mapa-lectura [data-modo] {
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--tenue);
+  background: transparent;
+  border: 1px solid transparent;
+}
+#app .mapa-lectura [aria-pressed=true] {
+  color: #eaf5ff;
+  border-color: #36516e;
+  background: #172c42;
+}
+#app .mapa-lectura button:focus-visible { outline: 2px solid var(--azul-ruta); outline-offset: 2px; }
+#app .mapa-lectura button:hover { border-color: var(--azul-ruta); }
+#app .lectura-plano {
+  display: grid;
+  grid-template-columns: minmax(214px, 26%) 1fr 66px 1.45fr 66px;
+  padding: 24px max(84px, 11%) 24px 4%;
+  align-items: center;
+  background: radial-gradient(#1b3248 1px, transparent 1px) 0 0/19px 19px var(--mapa);
+  border-block: 1px solid #233548;
+}
+#app .lectura-rutas {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  height: 164px;
+  align-items: center;
+}
+#app .lectura-rutas button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  background: #102337;
+  color: #eff6ff;
+  border: 1px solid #31526f;
+  padding: 9px 14px;
+  gap: 12px;
+  text-align: left;
+}
+#app .lectura-rutas :is(svg, span:last-child) { color: var(--azul-ruta); width: 20px; height: 20px; font-size: 22px; line-height: 17px; }
+#app .lectura-plano b { font-size: 14px; font-weight: 600; }
+#app .lectura-plano small { display: block; font-size: 12px; font-weight: 400; color: var(--tenue); }
+#app .lectura-union { width: 100%; height: 164px; fill: none; stroke: var(--trazo); }
+#app .lectura-union path { vector-effect: non-scaling-stroke; stroke-width: 1.6; }
+#app .lectura-union .pulso-ruta { stroke: #bdeaff; stroke-width: 3; stroke-dasharray: 6 94; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #app .mapa-lectura:not(.sin-lectura) .pulso-ruta { animation: recorrer-lectura 1.8s ease-in-out 2; }
+}
+@keyframes recorrer-lectura {
+  0% { stroke-dashoffset: 6; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+#app .lectura-nodo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--rol);
+}
+#app .lectura-nodo.destino { color: var(--permiso); }
+#app .lectura-nodo span {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  aspect-ratio: 1;
+  border: 1.5px solid;
+  border-radius: 50%;
+  background: #111f2d;
+  box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 10%, transparent);
+}
+#app .lectura-nodo svg { width: 28px; height: 28px; }
+#app .lectura-nodo :is(b,small) { position: absolute; white-space: nowrap; }
+#app .lectura-nodo b { top: calc(100% + 10px); color: #f3f8ff; }
+#app .lectura-nodo small { top: calc(100% + 32px); }
+#app .lectura-enlace {
+  display: grid;
+  place-items: center;
+  color: var(--permiso);
+  position: relative;
+  border-top: 2px solid;
+}
+#app .lectura-enlace span {
+  position: absolute;
+  padding: 3px 10px;
+  background: var(--mapa);
+  font-size: 13px;
+  font-weight: 600;
+}
+#app .mapa-lectura.sin-lectura { --permiso: #6edac7; }
+#app .sin-lectura .lectura-enlace { border-top-style: dashed; }
+#app .mapa-lectura:not(.sin-lectura) .sin-permiso,
+#app .sin-lectura .con-permiso { display: none; }
+#app .mapa-lectura output { color: var(--tenue); font-size: 14px; }
+#app .sin-lectura output { color: var(--permiso); }
+@container (max-width: 725px) {
+  #app .lectura-plano { grid-template-columns: 66px 1fr 66px; padding: 16px 12% 68px; }
+  #app .lectura-rutas { grid-column: 1/-1; height: auto; gap: 8px; margin-inline: -8%; }
+  #app .lectura-union { display: none; }
+  #app .lectura-nodo.rol { margin-top: 24px; }
+  #app .lectura-nodo.rol::before { content: ''; position: absolute; bottom: 100%; height: 24px; border-left: 1px solid var(--trazo); }
+  #app .lectura-nodo.destino, #app .lectura-enlace { margin-top: 24px; }
+  #app .lectura-nodo b { font-size: 12px; }
+}
+@container (max-width: 365px) {
+  #app .lectura-plano { padding-inline: 15%; }
+  #app .lectura-nodo b { white-space: normal; text-align: center; width: 116px; }
+  #app .lectura-nodo small { display: none; }
+  #app .lectura-enlace span { font-size: 11px; padding: 2px; white-space: nowrap; }
+  #app .lectura-rutas button { padding: 9px; gap: 6px; }
+  #app .lectura-rutas { margin-inline: -14%; }
+  #app .mapa-lectura footer button { font-size: 12px; padding-inline: 8px; }
 }

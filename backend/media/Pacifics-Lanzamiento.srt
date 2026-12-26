@@ -1,0 +1,87 @@
+1
+00:00:00,220 --> 00:00:01,360
+¿Y si el acceso
+
+2
+00:00:01,360 --> 00:00:02,460
+que cerraste
+
+3
+00:00:02,460 --> 00:00:03,690
+sigue activo?
+
+4
+00:00:04,000 --> 00:00:05,590
+Reúne el inventario
+
+5
+00:00:05,590 --> 00:00:07,600
+y los permisos de tu equipo.
+
+6
+00:00:08,310 --> 00:00:09,380
+Abre el grafo
+
+7
+00:00:09,380 --> 00:00:10,580
+y sigue la conexión
+
+8
+00:00:10,580 --> 00:00:11,480
+hasta los datos
+
+9
+00:00:11,480 --> 00:00:12,720
+que quieres proteger.
+
+10
+00:00:13,120 --> 00:00:15,580
+Aquí, dos rutas distintas
+
+11
+00:00:15,580 --> 00:00:17,800
+dependen del mismo permiso de lectura.
+
+12
+00:00:18,200 --> 00:00:20,340
+Simula el cambio antes de aprobarlo
+
+13
+00:00:20,340 --> 00:00:21,890
+y asigna un responsable.
+
+14
+00:00:22,130 --> 00:00:23,130
+Ahora mira esto.
+
+15
+00:00:23,130 --> 00:00:24,680
+Una fuente confirma la retirada,
+
+16
+00:00:24,680 --> 00:00:26,620
+pero otra todavía muestra el acceso.
+
+17
+00:00:27,000 --> 00:00:28,630
+El cierre queda pendiente
+
+18
+00:00:28,630 --> 00:00:30,210
+hasta que la nueva evidencia
+
+19
+00:00:30,210 --> 00:00:31,530
+confirma el cambio.
+
+20
+00:00:31,910 --> 00:00:32,830
+Pacifics.
+
+21
+00:00:32,830 --> 00:00:33,970
+Del primer aviso
+
+22
+00:00:33,970 --> 00:00:35,780
+al cambio verificado.

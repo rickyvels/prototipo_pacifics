@@ -1,8 +1,41 @@
-# Consola Pacifics
+# Pacifics · Demo pública de la consola
 
-Esta carpeta contiene la consola autenticada de Pacifics y su API en Python. El escenario de Andina Pay sirve para recorrer una investigación con datos ficticios, desde el resumen de riesgos hasta la evidencia de un hallazgo y las relaciones de su activo en el grafo.
+Dos rutas de Andina Pay llegan a la misma copia de transacciones. ¿Qué pasa si se retira la lectura al rol que comparten?
 
-El sitio público y su demo viven en [`frontend/`](../frontend/). El backend se ejecuta en local con FastAPI, Uvicorn y SQLite.
+[![Centro de mando de Andina Pay con dos rutas que comparten un permiso de lectura](media/centro-de-mando.png)](media/centro-de-mando.png)
+
+**[Ver el video de Pacifics · 36 segundos](https://raw.githubusercontent.com/rickyvels/prototipo_pacifics/main/backend/media/Pacifics-Lanzamiento.mp4)** · [Subtítulos en español](media/Pacifics-Lanzamiento.srt) · [Instalar la consola](#levantar-la-consola)
+
+El video muestra la demo y funciones de Pacifics Core con datos ficticios. Esta versión pública incluye la consola de Andina Pay con FastAPI, Uvicorn y SQLite, y un ejercicio independiente de Bahía Sur. La [web pública](../frontend/) se ejecuta por separado.
+
+## Recorrer Andina Pay
+
+1. En **Centro de mando**, abre **Aplicación de pagos** o **Identidad directa** para consultar la fuente de cada relación.
+2. Vuelve al centro y compara **Actual** con **Sin lectura**. La proyección pasa de dos rutas a cero. Los indicadores conservan el estado actual del escenario.
+3. Abre **Ver grafo** para explorar las entidades o **Simular impacto** para evaluar el cambio. La vista previa no guarda decisiones ni modifica permisos externos.
+
+## Probar una decisión de acceso en 30 segundos
+
+El equipo de Pagos informa que retiró el permiso de lectura del servicio de cobros. El directorio todavía lo muestra vigente. ¿Qué evidencia falta para cerrar el caso?
+
+Desde la raíz del repositorio, ejecuta el [ejemplo de Bahía Sur](ejemplos/contraste.py) con Python 3.10 o superior. Solo usa la biblioteca estándar y datos ficticios.
+
+```powershell
+python backend/ejemplos/contraste.py
+python -m unittest backend.tests.test_contraste -v
+```
+
+| Caso | Pagos | Directorio | Resultado esperado |
+| --- | --- | --- | --- |
+| R01 | Retirado | Vigente | Pendiente por discrepancia |
+| R02 | Retirado | Sin registro de lectura | Falta evidencia |
+| R03 | Retirado | Retirado | Retirada confirmada en la muestra |
+
+El ejemplo compara la cuenta, el recurso y la acción. En R02 hay evidencia sobre escritura, que no permite concluir si alguien aún puede leer. Para probar otra combinación, cambia el [CSV de Pagos](ejemplos/pagos.csv) o el [JSON del directorio](ejemplos/directorio.json) en una copia local.
+
+### Alcance de esta versión
+
+La consola de Andina Pay usa SQLite. El ejemplo de Bahía Sur se ejecuta por separado y solo lee los dos archivos de muestra. Pacifics Core se desarrolla en privado con PostgreSQL y Neo4j. Esta demo no modifica permisos externos ni acredita una corrección en producción.
 
 ## Levantar la consola
 
@@ -24,14 +57,7 @@ Desde `backend/`, crea las cuentas que quieras usar:
 .\.venv\Scripts\python.exe sever.py create-user analista-ae8b@andina.example --org andina-pruebas --role analyst
 ```
 
-Cada comando te pide elegir y confirmar una contraseña. Si estás preparando una base nueva para una demo en tu equipo, puedes usar estas claves de ejemplo:
-
-| Usuario | Organización | Rol | Contraseña de ejemplo |
-| --- | --- | --- | --- |
-| `admin@andina.example` | `andina-demo` | `admin` | `PacificsDemo-Admin-2026!` |
-| `analista-ae8b@andina.example` | `andina-pruebas` | `analyst` | `PacificsDemo-Analista-2026!` |
-
-Las cuentas se crean en el SQLite de cada equipo. Si ya existen en tu copia, inicia sesión con la contraseña que les asignaste al crearlas. Reserva las claves de ejemplo para demos en `localhost`.
+Elige una contraseña distinta para cada cuenta cuando la terminal la solicite. Las cuentas se guardan en el SQLite local. Si ya habías creado una, usa la contraseña que le asignaste.
 
 ```powershell
 .\.venv\Scripts\python.exe sever.py
@@ -99,7 +125,7 @@ Crea las cuentas desde la pestaña **Shell** del servicio. Cada comando pide la 
 python sever.py create-user persona@cliente.com --org cliente --role analyst
 ```
 
-Usa contraseñas nuevas, de al menos 12 caracteres. Las claves de ejemplo de la demo local no deben usarse en el servidor publicado. Cada organización ve su propio estado del escenario y su auditoría.
+Usa contraseñas nuevas, de al menos 12 caracteres. Cada organización ve su propio estado del escenario y su auditoría.
 
 La consola publicada sigue mostrando el escenario ficticio de Andina Pay: todavía no importa datos reales de un cliente.
 

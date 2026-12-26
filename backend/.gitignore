@@ -5,3 +5,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
+/.laboratorio/
+/.ruff_cache/
+*.db
+*.sqlite*
+*.dump
+*.sql.gz

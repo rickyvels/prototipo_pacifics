@@ -44,6 +44,58 @@ function hallazgosDeRuta(ruta) {
   return findings.filter(hallazgo => nombres.has(hallazgo[2]));
 }
 
+// Comparación visual de la demo. El cambio no se guarda en el escenario.
+function compararLectura(boton) {
+  const mapa = boton.closest('.mapa-lectura');
+  const simular = boton.dataset.modo === 'retirada';
+  mapa.classList.toggle('sin-lectura', simular);
+  for (const opcion of mapa.querySelectorAll('[data-modo]')) {
+    opcion.setAttribute('aria-pressed', String(opcion === boton));
+  }
+  mapa.querySelector('output').textContent = simular ? mapa.dataset.proyeccion : mapa.dataset.actual;
+}
+
+function mapaLectura(rutas, corte) {
+  const actual = corte
+    ? `${corte.interrumpe} rutas activas comparten este permiso de lectura.`
+    : 'La verificación del modelo confirma la retirada del permiso.';
+  const proyeccion = corte
+    ? `Simulación · Quedarían ${corte.restantes} rutas activas. El escenario sigue intacto.`
+    : '';
+  const rol = activoPorId('A-05');
+  const destino = activoPorId('A-06');
+  return `<section class="mapa-lectura ${corte ? '' : 'sin-lectura'}" aria-label="Acceso a la copia de transacciones"
+      data-actual="${esc(actual)}" data-proyeccion="${esc(proyeccion)}">
+    <header>
+      <h3>Acceso a la copia de transacciones</h3>
+      ${corte ? `<div role="group" aria-label="Comparar acceso">
+        <button type="button" data-modo="actual" aria-pressed="true" onclick="compararLectura(this)">Actual</button>
+        <button type="button" data-modo="retirada" aria-pressed="false" onclick="compararLectura(this)">Sin lectura</button>
+      </div>` : badge('Verificado en la demo', 'green')}
+    </header>
+    <div class="lectura-plano">
+      <div class="lectura-rutas">${rutas.map(r => `<button type="button" onclick="rutaSeleccionada='${r.id}';show('paths')">
+        ${ico(r.trail.includes('A-03') ? 'assets' : 'identities')}
+        <span><b>${esc(r.nombre)}</b><small>${r.id} · ${r.relaciones.length} relaciones</small></span>
+        <span aria-hidden="true">›</span></button>`).join('')}</div>
+      <svg class="lectura-union" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 25 C44 25 60 50 100 50 M0 75 C44 75 60 50 100 50"/>
+        <path class="pulso-ruta" pathLength="200" d="M0 25 C44 25 60 50 100 50 M0 75 C44 75 60 50 100 50"/>
+      </svg>
+      <div class="lectura-nodo rol"><span>${ico('key')}</span><b>${esc(rol.name)}</b><small>Rol compartido</small></div>
+      <div class="lectura-enlace"><span class="con-permiso">Lectura</span><span class="sin-permiso">${corte ? 'Sin lectura' : 'Retirado'}</span></div>
+      <div class="lectura-nodo destino"><span>${ico('data')}</span><b>${esc(destino.name)}</b><small>Datos críticos</small></div>
+    </div>
+    <footer>
+      <output aria-live="polite">${esc(actual)}</output>
+      <div class="v7-actions"><button onclick="show('graph')">${ico('graph')} Ver grafo</button>
+        ${corte ? `<button class="primary" onclick="show('simulation')">Simular impacto</button>`
+          : `<button class="primary" onclick="show('verification')">Ver verificación</button>`}
+      </div>
+    </footer>
+  </section>`;
+}
+
 function centroDeMando() {
   const rutas = rutasModelo();
   const activas = rutas.filter(ruta => ruta.activa);
@@ -62,32 +114,25 @@ function centroDeMando() {
   const estadoPlan = state.verified ? ['Verificada en la demo', 'green'] : state.approved ? ['Aprobada · falta verificar', ''] : decision.status === 'awaiting_evidence' ? ['Evidencia solicitada', 'amber'] : ['Pendiente de revisión', 'amber'];
   const inicial = rutas[0];
 
-  return heading('Centro de mando', 'Qué atender primero en Andina Pay y por qué.',
+  return heading('Centro de mando', 'Andina Pay · Escenario ficticio con rutas de acceso simuladas.',
     `<div class="v7-actions"><button onclick="show('cloud')">${ico('cloud')} Resumen cloud</button><button onclick="abrirGuia()">${ico('future')} Guía de la consola</button></div>`) +
-    `<div class="notice">Escenario ficticio. Las rutas son hipótesis calculadas sobre relaciones de demostración, no pruebas de explotación.</div>` +
+    mapaLectura(rutas, corte) +
     kpis([
       ['Rutas activas', activas.length, 'hacia datos críticos', activas.length ? 'is-danger' : 'is-ok'],
-      ['Hallazgos críticos', criticos, 'por contexto, no por CVSS'],
+      ['Hallazgos críticos', criticos, 'por prioridad contextual'],
       ['Activos críticos', activosCriticos, 'en el inventario'],
       ['Rutas interrumpidas', rutas.length - activas.length, 'verificadas en el modelo', rutas.length - activas.length ? 'is-ok' : '']
     ]) +
     `<div class="v7-grid v7-grid-command">
-      ${panel('Rutas prioritarias hacia datos críticos', `<div class="panelbody v7-route-list">${activas.length ? activas.map((ruta, i) => `
-        <article class="v7-route-card">
-          <header><span class="v7-rank">#${i + 1}</span><div><b>${ruta.id} · ${esc(ruta.nombre)}</b><small>${ruta.relaciones.length} relaciones · fuentes: ${esc([...new Set(ruta.relaciones.map(r => r[3]))].join(', '))}</small></div>${badge('IMPACTO CRÍTICO', 'red')}</header>
-          ${cadenaIconos(ruta, true)}
-          <footer><button class="primary" onclick="rutaSeleccionada='${ruta.id}';show('paths')">Investigar ruta</button><button onclick="show('graph')">${ico('graph')} Ver grafo</button></footer>
-        </article>`).join('') : `<p class="v7-empty">No quedan rutas activas hacia datos críticos en el modelo. Revisa la verificación en <button class="v7-link" onclick="show('verification')">Remediación</button>.</p>`}</div>`)}
+      ${panel('Hallazgos de la ruta inicial', `<ul class="v7-list">${hallazgosDeRuta(inicial).map(h => `<li><button class="v7-row-button" onclick="v3OpenFindingDetail('${h[0]}')"><span>${sev(prioritized(h))}</span><span><b>${esc(h[0])} · ${esc(h[1])}</b><small>${esc(h[2])} · ${esc(h[5])}</small></span></button></li>`).join('')}</ul>`, `<small>${inicial.id} · ${esc(inicial.nombre)}</small>`)}
       <div class="v7-stack">
         ${panel('Priorización de hallazgos', `<div class="panelbody"><ol class="v7-funnel" aria-label="De hallazgos detectados a críticos por contexto">${embudo.map(([label, n]) => `<li title="${esc(label)}: ${n}"><span>${label}</span><span class="v7-funnel-bar"><i style="width:${(n / maximo) * 100}%"></i></span><b>${n}</b></li>`).join('')}</ol><p class="v7-foot">Cada paso filtra lo que no tiene contexto de ataque.</p></div>`)}
-        ${panel('Punto de corte compartido', corte ? `<div class="panelbody v7-cut"><div class="v7-cut-node">${ico('key')}<div><b>${esc(corte.origen.name)}</b><small>${esc(corte.origen.owner)} · ${esc(corte.relacion[2])} ${esc(activoPorId(corte.relacion[1]).name)}</small></div></div><p>Retirar la lectura interrumpiría <b>${corte.interrumpe} de ${corte.interrumpe}</b> ${corte.interrumpe === 1 ? 'ruta activa' : 'rutas activas'}. Quedarían <b>${corte.restantes}</b>.</p><button onclick="show('simulation')">${ico('simulation')} Comparar escenarios</button></div>` : `<div class="panelbody"><p class="v7-empty">Sin rutas activas, no hay punto de corte que proponer.</p></div>`)}
-      </div>
-      ${panel('Hallazgos de la ruta inicial', `<ul class="v7-list">${hallazgosDeRuta(inicial).map(h => `<li><button class="v7-row-button" onclick="v3OpenFindingDetail('${h[0]}')"><span>${sev(prioritized(h))}</span><span><b>${esc(h[0])} · ${esc(h[1])}</b><small>${esc(h[2])} · ${esc(h[5])}</small></span></button></li>`).join('')}</ul>`, `<small>${inicial.id} · ${esc(inicial.nombre)}</small>`)}
       ${panel('Remediación R-001', `<div class="panelbody"><p><b>Restringir el permiso de lectura de payment-read-role</b></p><ol class="v7-steps">
         <li class="${['approved', 'rejected'].includes(decision.status) || state.approved ? 'is-done' : 'is-current'}"><b>Revisión humana</b><small>DEC-0042 · ${state.approved ? 'aprobada' : 'pendiente'}</small></li>
         <li class="${state.verified ? 'is-done' : state.approved ? 'is-current' : ''}"><b>Cambio en el modelo</b><small>Retirar A-05 · lee · A-06</small></li>
         <li class="${state.verified ? 'is-done' : ''}"><b>Verificación</b><small>${state.verified ? 'Rutas recalculadas' : 'Recalcular rutas'}</small></li>
       </ol><button class="primary" onclick="show('remediation')">${ico('remediation')} Abrir remediación</button></div>`, badge(estadoPlan[0], estadoPlan[1]))}
+      </div>
     </div>`;
 }
 

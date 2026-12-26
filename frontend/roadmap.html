@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap — Pacifics</title>
+  <meta name="description" content="Qué funciona hoy en Pacifics, qué estamos construyendo y las seis etapas que vienen, sin fechas comprometidas.">
+  <meta name="theme-color" content="#0c1118">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/caso.css">
+  <script src="assets/js/idioma.js"></script>
+  <script src="assets/js/en-comun.js" defer></script>
+  <script src="assets/js/en-roadmap.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Inicio de Pacifics">
+        <img class="brand__mark" src="assets/img/pacifics-logo.png" alt="" width="26" height="26">
+        <span>Pacifics</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <div class="nav__item" data-dropdown>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-plataforma">
+            Plataforma <span class="ico" data-icon="chevron"></span>
+          </button>
+          <div class="dropdown" id="dd-plataforma">
+            <a class="dropdown__link" href="index.html#como-funciona">
+              <span class="dropdown__icon"><span class="ico" data-icon="route"></span></span>
+              <span><span class="dropdown__title">Cómo funciona</span><span class="dropdown__desc">Cinco pasos, de tus herramientas a una corrección comprobada.</span></span>
+            </a>
+            <a class="dropdown__link" href="index.html#producto">
+              <span class="dropdown__icon"><span class="ico" data-icon="grid"></span></span>
+              <span><span class="dropdown__title">La consola</span><span class="dropdown__desc">Capturas reales con datos ficticios.</span></span>
+            </a>
+            <a class="dropdown__link" href="index.html#integraciones">
+              <span class="dropdown__icon"><span class="ico" data-icon="plug"></span></span>
+              <span><span class="dropdown__title">Integraciones</span><span class="dropdown__desc">Qué aporta cada herramienta y en qué estado está la conexión.</span></span>
+            </a>
+            <a class="dropdown__link" href="tecnologia.html">
+              <span class="dropdown__icon"><span class="ico" data-icon="code"></span></span>
+              <span><span class="dropdown__title">Detalles técnicos</span><span class="dropdown__desc">Capacidades, fuentes, escenarios y seguridad de IA.</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav__item"><a class="nav__link" href="index.html#caso">Caso práctico</a></div>
+        <div class="nav__item"><a class="nav__link" href="roadmap.html">Roadmap</a></div>
+
+        <div class="nav__item" data-dropdown>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-empresa">
+            Empresa <span class="ico" data-icon="chevron"></span>
+          </button>
+          <div class="dropdown dropdown--sm" id="dd-empresa">
+            <a class="dropdown__link" href="empresa.html">
+              <span class="dropdown__icon"><span class="ico" data-icon="compass"></span></span>
+              <span><span class="dropdown__title">Sobre Pacifics</span><span class="dropdown__desc">Misión, visión y por qué empezamos en Latinoamérica.</span></span>
+            </a>
+            <a class="dropdown__link" href="index.html#confianza">
+              <span class="dropdown__icon"><span class="ico" data-icon="lock"></span></span>
+              <span><span class="dropdown__title">Seguridad y confianza</span><span class="dropdown__desc">Cómo protegemos la información que nos confías.</span></span>
+            </a>
+            <a class="dropdown__link" href="tecnologia.html#faq">
+              <span class="dropdown__icon"><span class="ico" data-icon="list"></span></span>
+              <span><span class="dropdown__title">Preguntas frecuentes</span><span class="dropdown__desc">Diferencias, precio, datos y disponibilidad.</span></span>
+            </a>
+            <a class="dropdown__link" href="https://www.linkedin.com/company/pacificsai" target="_blank" rel="noopener">
+              <span class="dropdown__icon"><span class="ico" data-icon="linkedin"></span></span>
+              <span><span class="dropdown__title">LinkedIn</span><span class="dropdown__desc">Síguenos para novedades del producto.</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav__item"><a class="nav__link" href="index.html#piloto">Programa piloto</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="idioma" role="group" aria-label="Idioma">
+          <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button>
+          <button type="button" data-idioma="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--outline" href="plataforma.html">Ver la demo</a>
+        <a class="btn btn--primary" href="registro.html?ref=cabecera">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+          <span class="ico ico--open" data-icon="menu"></span>
+          <span class="ico ico--close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación móvil -->
+  <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav__group">
+        <p class="mobile-nav__label">Plataforma</p>
+        <a class="mobile-nav__link" href="index.html#como-funciona">Cómo funciona</a>
+        <a class="mobile-nav__link" href="index.html#producto">La consola</a>
+        <a class="mobile-nav__link" href="index.html#caso">Caso práctico</a>
+        <a class="mobile-nav__link" href="index.html#integraciones">Integraciones</a>
+        <a class="mobile-nav__link" href="tecnologia.html">Detalles técnicos</a>
+      </div>
+      <div class="mobile-nav__group">
+        <p class="mobile-nav__label">Empresa</p>
+        <a class="mobile-nav__link" href="index.html#piloto">Programa piloto</a>
+        <a class="mobile-nav__link" href="index.html#confianza">Seguridad y confianza</a>
+        <a class="mobile-nav__link" href="roadmap.html">Roadmap</a>
+        <a class="mobile-nav__link" href="empresa.html">Sobre Pacifics</a>
+        <a class="mobile-nav__link" href="tecnologia.html#faq">Preguntas frecuentes</a>
+      </div>
+      <div class="mobile-nav__actions">
+        <a class="btn btn--primary btn--lg" href="registro.html?ref=menu">Registrarme <span class="ico ico--arrow" data-icon="arrow"></span></a>
+        <a class="btn btn--dark btn--lg" href="plataforma.html">Ver la demo</a>
+      </div>
+  </div>
+
+  <main id="contenido">
+    <div class="rails-wrap rails-wrap--pagina">
+      <div class="rails">
+        <!-- Qué funciona hoy -->
+        <section class="sec" id="hoy" aria-labelledby="hoy-title">
+          <div class="sec-head reveal">
+            <h1 class="h2" id="hoy-title">Qué funciona hoy<span class="dim">y qué falta.</span></h1>
+            <p class="lead">Preferimos decírtelo aquí a que lo descubras en la demo.</p>
+          </div>
+          <div class="hoy reveal">
+            <div>
+              <h3><span class="status status--impl">Se puede probar</span>Con datos de ejemplo</h3>
+              <ul>
+                <li><a href="caso-php.html">El caso de PHP completo, del aviso a la comprobación</a></li>
+                <li><a href="plataforma.html">La demo interactiva de la consola</a></li>
+                <li>Una consola con organizaciones separadas, roles y segundo factor. Todavía no es pública: la enseñamos en una llamada</li>
+                <li>El registro de quién hizo cada cosa y cuándo</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span class="status status--dev">En desarrollo</span>Lo que construimos ahora</h3>
+              <ul>
+                <li>Leer hallazgos de Qualys y Tenable</li>
+                <li>Reconocer el mismo servidor con nombres distintos</li>
+                <li>API para tus propias integraciones</li>
+              </ul>
+            </div>
+            <div>
+              <h3><span class="status status--plan">Planificado</span>Lo que viene después</h3>
+              <ul>
+                <li>Cuentas y grupos de Entra ID</li>
+                <li>Buscar caminos sobre datos reales</li>
+                <li>Explicaciones con IA a partir de la evidencia</li>
+                <li>CrowdStrike, BloodHound y MITRE CALDERA</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
+          <div class="sec-head reveal">
+            <h2 class="h2" id="roadmap-title">Seis etapas,<span class="dim">ordenadas por dependencia.</span></h2>
+            <p class="lead">Sin fechas comprometidas: cada etapa se considera completa cuando cumple sus criterios de validación, no cuando pasa un plazo.</p>
+          </div>
+
+          <div class="stages reveal" role="tablist" aria-label="Etapas del roadmap">
+            <button class="stage" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true" tabindex="0"><span class="stage__n">1</span><span class="stage__name">Consolidación del MVP</span><span class="stage__now">En curso</span></button>
+            <button class="stage" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1"><span class="stage__n">2</span><span class="stage__name">Integraciones y correlación</span></button>
+            <button class="stage" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1"><span class="stage__n">3</span><span class="stage__name">Context Graph y Attack Paths</span></button>
+            <button class="stage" role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1"><span class="stage__n">4</span><span class="stage__name">Automatización y remediación</span></button>
+            <button class="stage" role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1"><span class="stage__n">5</span><span class="stage__name">Cloud y AI Security</span></button>
+            <button class="stage" role="tab" id="st-6" aria-controls="sp-6" aria-selected="false" tabindex="-1"><span class="stage__n">6</span><span class="stage__name">Expansión y ecosistema</span></button>
+          </div>
+
+          <div class="stage-panel" role="tabpanel" id="sp-1" aria-labelledby="st-1">
+            <div><h3>Objetivo</h3><p>Un producto mínimo estable, demostrable y comprensible que valide la propuesta central.</p></div>
+            <div><h3>Entregables</h3><p>Autenticación y organizaciones, ingesta de al menos una fuente de vulnerabilidades, inventario básico de activos, vistas de consulta y documentación inicial.</p></div>
+            <div><h3>Validación</h3><p>Una demostración reproducible de extremo a extremo con datos de prueba, y revisión de usabilidad con personas del sector.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden>
+            <div><h3>Objetivo</h3><p>Conectar varias fuentes y relacionar sus datos de forma fiable.</p></div>
+            <div><h3>Entregables</h3><p>Conectores para Qualys y Tenable, resolución de entidades entre fuentes, deduplicación, enriquecimiento de activos y API documentada.</p></div>
+            <div><h3>Validación</h3><p>Tasa de correlación correcta medida sobre un conjunto etiquetado y pilotos con datos reales anonimizados.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden>
+            <div><h3>Objetivo</h3><p>Representar el entorno como grafo y descubrir rutas de ataque con evidencia.</p></div>
+            <div><h3>Entregables</h3><p>Modelo de grafo, consultas de alcance, rutas priorizadas con evidencia por eslabón, visualización y puntos de corte.</p></div>
+            <div><h3>Validación</h3><p>¿Encuentra las rutas ya probadas en evaluaciones ofensivas conocidas? Revisión por especialistas.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-4" aria-labelledby="st-4" hidden>
+            <div><h3>Objetivo</h3><p>Pasar de identificar a actuar y verificar, con las personas siempre en el circuito.</p></div>
+            <div><h3>Entregables</h3><p>Integración con tickets, flujos de aprobación, guías de remediación, reevaluación tras cambios y registro de reducción de riesgo.</p></div>
+            <div><h3>Validación</h3><p>Casos en los que una acción recomendada elimina la ruta y la verificación lo confirma.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-5" aria-labelledby="st-5" hidden>
+            <div><h3>Objetivo</h3><p>Profundizar el contexto cloud e incorporar agentes y aplicaciones de IA al modelo de riesgo.</p></div>
+            <div><h3>Entregables</h3><p>Conectores cloud adicionales, identidades de agentes, mapeo a OWASP, NIST AI RMF y MITRE ATLAS, y rutas que atraviesan agentes.</p></div>
+            <div><h3>Validación</h3><p>Pruebas con agentes reales en entornos controlados y revisión externa de la metodología.</p></div>
+          </div>
+          <div class="stage-panel" role="tabpanel" id="sp-6" aria-labelledby="st-6" hidden>
+            <div><h3>Objetivo</h3><p>Llevar la plataforma a nuevos mercados y abrir un ecosistema de integraciones.</p></div>
+            <div><h3>Entregables</h3><p>Localización, programa de socios, SDK de conectores, mercado de integraciones y prácticas de cumplimiento regionales.</p></div>
+            <div><h3>Validación</h3><p>Adopción sostenida en un mercado inicial antes de replicar en otro.</p></div>
+          </div>
+
+          <div class="horizon reveal">
+            <div class="horizon__item"><span class="horizon__when">Hoy</span><p>MVP y primeras integraciones.</p></div>
+            <div class="horizon__item"><span class="horizon__when">A 5 años</span><p>Plataforma de contexto con grafo, rutas y automatización; presencia sólida en Latinoamérica y primeros pasos en seguridad de IA.</p></div>
+            <div class="horizon__item"><span class="horizon__when">A 10 años</span><p>Una plataforma global de inteligencia de seguridad con un ecosistema abierto de integraciones.</p></div>
+          </div>
+          <p class="fineprint reveal">Una visión a diez años en un campo que cambia cada trimestre es una brújula, no un mapa. La revisamos con regularidad.</p>
+        </section>
+
+        <section class="piloto" aria-labelledby="piloto-title">
+          <div>
+            <h2 id="piloto-title">¿Quieres probarlo con un caso tuyo?</h2>
+            <p>Buscamos organizaciones para el programa piloto, sobre todo en Latinoamérica.</p>
+          </div>
+          <div class="piloto__accion">
+            <a class="btn btn--claro btn--lg" href="registro.html?ref=roadmap">Ser cliente piloto <span class="ico ico--arrow" data-icon="arrow"></span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="rails footer">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="Inicio de Pacifics">
+            <img class="brand__mark" src="assets/img/pacifics-logo.png" alt="" width="26" height="26">
+            <span>Pacifics</span>
+          </a>
+          <p class="footer__tag">Pacificamos el caos de la seguridad.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Plataforma</h3>
+          <ul class="footer__list">
+            <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+            <li><a href="index.html#producto">La consola</a></li>
+            <li><a href="index.html#integraciones">Integraciones</a></li>
+            <li><a href="plataforma.html">Demo interactiva</a></li>
+            <li><a href="caso-php.html">El caso del CVE de PHP</a></li>
+            <li><a href="tecnologia.html">Detalles técnicos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Empresa</h3>
+          <ul class="footer__list">
+            <li><a href="empresa.html">Sobre Pacifics</a></li>
+            <li><a href="index.html#confianza">Seguridad y confianza</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="tecnologia.html#faq">Preguntas frecuentes</a></li>
+            <li><a href="index.html#piloto">Programa piloto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Legal</h3>
+          <ul class="footer__list">
+            <li><a href="privacidad.html">Privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Pacifics</span>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/company/pacificsai" target="_blank" rel="noopener" aria-label="Pacifics en LinkedIn"><span class="ico" data-icon="linkedin"></span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

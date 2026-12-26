@@ -19,7 +19,10 @@ Páginas principales:
 
 | Archivo | Qué es |
 | --- | --- |
-| `frontend/index.html` | Sitio principal |
+| `frontend/index.html` | Portada, en ocho secciones: presentación, problema, cómo funciona, consola, caso práctico, integraciones, confianza y programa piloto |
+| `frontend/tecnologia.html` | Detalles técnicos: capacidades y su estado, fuentes, escenarios, casos de uso, seguridad de IA y preguntas |
+| `frontend/roadmap.html` | Qué funciona hoy y las seis etapas del roadmap |
+| `frontend/empresa.html` | Misión, visión, principios y Latinoamérica |
 | `frontend/plataforma.html` | Demo interactiva de la consola, con datos ficticios de «Andina Pay» |
 | `frontend/caso-php.html` | Caso guiado: un CVE real de PHP en seis servidores ficticios |
 | `frontend/registro.html` | Registro con una encuesta de 2 minutos; guarda en Supabase |
